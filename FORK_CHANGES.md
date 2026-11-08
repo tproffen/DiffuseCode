@@ -26,6 +26,7 @@ tested or reverted on its own. The two branches touch different source files (on
 | 4 | Debye-Waller table cache: wrong size check, table rebuilt every run, incomplete cache key | bug fix | `temp use` | `87c8346` |
 | 5 | 3D-PDF FFT real-to-complex and multithreaded (output identical, 4× less memory) | speed-up | `value 3DPDF` | `ba1cf16` |
 | 6 | Full-volume regression suite, benchmarks and validation guide (`discus/benchmarks/`) | tooling | not part of the build | `80922b3`, `edc8011`, `bd4b738`, `b1761c0`, `41bd9d0` |
+| 7 | CMake: `DISCUS_BLAS` and `DIFFUSE_FFTW_OMP` set as compile definitions, so the Makefile generator builds `four_strucf_gemm_mod` before `four_strucf_OMP_mod` (reported by R. Neder) | build fix | `-DDISCUS_BLAS=ON` with the Makefile generator | `84d5ee8` |
 
 Measured on an 8-core Ryzen, 16 384 atoms, 101³ grid (wall clock): 35.0 s → 2.65 s on
 one thread and 2.21 s → 1.23 s at 8 threads with the BLAS build. Without
