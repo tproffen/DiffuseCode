@@ -154,7 +154,7 @@ endif (DEBUG)
 
 # Multithreaded FFTW (3D-PDF) if OpenMP is on and FFTW's OpenMP library was found
 if (DISCUS_OMP AND FFTW_DOUBLE_OPENMP_LIB)
-  set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -DDIFFUSE_FFTW_OMP")
+  add_compile_definitions(DIFFUSE_FFTW_OMP)
 endif ()
 
 # Option to use BLAS (ZGEMM) for the DISCUS Fourier kernel
@@ -162,7 +162,10 @@ option(DISCUS_BLAS "Use BLAS (ZGEMM) for the DISCUS single-crystal Fourier kerne
 if (DISCUS_BLAS)
   find_package(BLAS REQUIRED)
   set (DIFFUSE_LIBS ${DIFFUSE_LIBS} ${BLAS_LIBRARIES})
-  set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -DDISCUS_BLAS")
+  # As a compile definition (not in CMAKE_Fortran_FLAGS) so that the Makefile
+  # generator's Fortran dependency scanner sees it and builds
+  # four_strucf_gemm_mod before four_strucf_OMP_mod
+  add_compile_definitions(DISCUS_BLAS)
   message (status " DISCUS Fourier kernel uses BLAS: ${BLAS_LIBRARIES}")
 endif (DISCUS_BLAS)
 
