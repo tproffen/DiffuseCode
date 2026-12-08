@@ -3,6 +3,7 @@
 **Branch:** [`perf/gemm-fourier`](https://github.com/jmsweng/DiffuseCode/tree/perf/gemm-fourier) on `jmsweng/DiffuseCode`, a fork of `tproffen/DiffuseCode`
 **Base:** `master` @ `19a214a` (DiffuseCode 6.23.01)
 **Status (29 Oct 2026):** validated on a cloud VM and on a Ryzen 7 4800HS workstation. All 82 regression checks pass for both build variants.
+**Upstream sync (on `master` @ `54753e1`):** none of items 1–7 have been merged into `tproffen/DiffuseCode:master` yet.
 
 ## Summary
 
