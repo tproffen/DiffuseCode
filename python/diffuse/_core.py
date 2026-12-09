@@ -33,7 +33,8 @@ def _folders() -> list[tuple[Path, bool]]:
     """
     folders = []
     if os.environ.get("DIFFUSE_PYTHON_PATH"):
-        folders.append((Path(os.environ["DIFFUSE_PYTHON_PATH"]), False))
+        # absolute: DISCUS's "cd" changes the working directory of the process
+        folders.append((Path(os.environ["DIFFUSE_PYTHON_PATH"]).resolve(), False))
     folders.append((Path(__file__).resolve().parent, True))
     return folders
 

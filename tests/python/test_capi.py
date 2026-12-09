@@ -27,7 +27,8 @@ def find_library() -> Path | None:
     installed diffuse package."""
     folders = []
     if os.environ.get("DIFFUSE_PYTHON_PATH"):
-        folders.append(Path(os.environ["DIFFUSE_PYTHON_PATH"]))
+        # absolute: the script below runs in a temporary folder
+        folders.append(Path(os.environ["DIFFUSE_PYTHON_PATH"]).resolve())
     else:
         import importlib.util
         spec = importlib.util.find_spec("diffuse")
@@ -35,7 +36,7 @@ def find_library() -> Path | None:
             folders.append(Path(spec.origin).parent)
     for folder in folders:
         if (folder / NAME).exists():
-            return folder / NAME
+            return (folder / NAME).resolve()
     return None
 
 

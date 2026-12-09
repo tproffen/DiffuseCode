@@ -5,6 +5,50 @@ crystal in DISCUS from an asymmetric unit and a space group given in Python,
 and the option E pilot (a core kernel rebuilt outside Fortran), with its
 benchmarks against the Fortran.
 
+## Handover: start here (Dec 2026)
+
+For a new session picking up the migration. Update this section when a step
+is finished.
+
+**Done (all merged into `claude-python-app` unless noted):**
+* WP0 test baseline, WP1 packaging (`pip install .`, conda, docs online),
+  WP2 core (library mode, errors, output capture, reset, random state).
+* Option B: Python reaches DISCUS only through the C interface
+  `libdiffuse_core` (`python/diffuse_capi.f90`, `diffuse_core.h`, version 4)
+  and ctypes (`python/diffuse/_core.py`); no f2py, one `py3` wheel.
+* WP3 so far: crystal arrays out (`atoms`, `atom_types`, `adps`,
+  `molecules`) and in (`make_crystal`, `from_ase`, `to_ase`);
+  `Crystal.save()` / `export()` (PR #62, open until merged).
+
+**Next, in this order** (details in the sections below):
+1. `crystal_from_sites` (asymmetric unit + space group from Python, through
+   DISCUS's own symmetry code), with `asymmetric_unit()` and
+   `composition()` (section 1, section 3).
+2. `cut()`, `replace()`, `remove()`, `thermal_displacements()`, then the
+   chem analysis (section 3).
+3. The option E pilot with benchmarks (section 2).
+4. WP4: single-crystal Fourier as the first vertical slice.
+
+**Watch out for:**
+* The DISCUS bugs in the table below (crystal I/O). In short: do not trust
+  a saved and re-read `.stru` with anisotropic ADPs in a supercell; export
+  CIF in P1.
+* `dc.session()._c` (the C interface) acts on whatever crystal DISCUS holds
+  *now*; a `Crystal` method may load another crystal first. In tests, read
+  what you need right after loading.
+* A new C function needs: the Fortran in `diffuse_capi.f90`, the
+  declaration in `diffuse_core.h`, an entry in `_SIGNATURES` in `_core.py`,
+  a call in `tests/python/test_capi.py` (a wrong signature crashes rather
+  than raising), and the API version raised in all three places.
+* Every behaviour change is checked against DISCUS doing the same from a
+  file (round trips, identical calculations); bugs found go in as strict
+  xfail tests.
+
+**Environment:** the DiffuseCode cloud environment's setup script installs
+the compilers, libraries and Python packages and builds DISCUS in
+`DiffuseCode/build` (log in `/tmp/diffuse_build.log`), so the commands in
+`CLAUDE.md` work at once. If the build failed there, run them by hand.
+
 ## Where WP3 stands
 
 Through the C interface (`python/diffuse_capi.f90`, `python/diffuse_core.h`,
