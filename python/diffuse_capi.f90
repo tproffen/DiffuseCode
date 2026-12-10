@@ -22,7 +22,7 @@ IMPLICIT NONE
 !
 PRIVATE
 !
-INTEGER(C_INT), PARAMETER :: API_VERSION = 4   ! 2: crystal out, 3: in, 4: ADPs, molecules (WP3)
+INTEGER(C_INT), PARAMETER :: API_VERSION = 5   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites (WP3)
 !
 CONTAINS
 !
@@ -60,6 +60,26 @@ DO i = 1, MIN(n, INT(LEN(s), C_INT64_T))
 ENDDO
 !
 END SUBROUTINE to_c
+!
+!*******************************************************************************
+!
+SUBROUTINE errlist_discus
+!
+!  errlist for an error raised by DISCUS code called from here: outside a
+!  "discus" section the suite's own table would be used for APPL errors
+!  ("No error message for error no."), so point to DISCUS's while listing.
+!
+USE set_sub_generic_mod, ONLY: p_errlist_appl
+USE discus_errlist_mod,  ONLY: discus_errlist_appl
+USE lib_errlist_func,    ONLY: errlist
+PROCEDURE(discus_errlist_appl), POINTER :: saved
+!
+saved => p_errlist_appl
+p_errlist_appl => discus_errlist_appl
+CALL errlist
+p_errlist_appl => saved
+!
+END SUBROUTINE errlist_discus
 !
 !*******************************************************************************
 !
@@ -519,7 +539,7 @@ LOGICAL :: lout
 ok = -1
 CALL set_it
 IF(ier_num /= 0) THEN
-   CALL errlist                      ! records the error for dc_last_error
+   CALL errlist_discus               ! records the error for dc_last_error
    RETURN
 ENDIF
 ok = 0
@@ -663,6 +683,246 @@ four_last = FOUR_NN
 END SUBROUTINE set_it
 !
 END FUNCTION capi_set_crystal
+!
+!*******************************************************************************
+!  A crystal from an asymmetric unit and a space group (WP3, sites)
+!*******************************************************************************
+!
+FUNCTION capi_set_cell(lattice, spcgr, nsp, origin, setting, icc, ntypes, names, biso, occ, &
+                       has_anis, anis, nsites, pos, types, tolerance, occupancy)              &
+         BIND(C, NAME='dc_set_cell') RESULT(ok)
+!
+!  Replace the crystal DISCUS holds, as "read cell" does for a file, from
+!  arrays: lattice (a, b, c, alpha, beta, gamma), space group symbol, origin
+!  choice (1 or 2), setting (3 characters: abc, bac, cab, cba, bca, acb;
+!  orthorhombic groups only), unit cells along a, b, c, the atom types
+!  1..ntypes (names: 4 characters each in one block, B in A^2, occupancy;
+!  if has_anis /= 0 also anis(6, ntypes): U11, U22, U33, U23, U13, U12 in
+!  A^2), and the sites of the asymmetric unit (pos(3, nsites) fractional,
+!  i.e. C/NumPy order nsites rows of x, y, z; type 1..ntypes).
+!
+!  The steps follow readcell and do_readcell in discus/prog/structur.f90:
+!  header, space group, lattice and symmetry matrices; per site firstcell
+!  and DISCUS's own symmetry expansion; test_identical with radius
+!  tolerance (A); the shift by -int(icc/2) of read cell; then the same
+!  readcell_supercell as read cell (unit cells, symmetry operation per atom,
+!  ADPs). occupancy: 0 clear (all 1, as read cell's default), 1 apply
+!  (random vacancies), -1 keep. Returns 0, or -1 (an error is recorded for
+!  dc_last_error).
+!
+USE crystal_mod
+USE chem_mod,       ONLY: chem_period, chem_quick
+USE discus_allocate_appl_mod, ONLY: alloc_crystal_scat, alloc_crystal_nmax
+USE discus_config_mod, ONLY: NMAX, MAXSCAT
+USE guess_atoms_mod, ONLY: guess_atom_all
+USE spcgr_apply,    ONLY: setup_lattice, get_symmetry_matrices, symmetry, firstcell
+USE wyckoff_mod,    ONLY: spc_n
+USE structur,       ONLY: rese_cr, spcgr_no, test_identical, readcell_supercell
+USE errlist_mod,    ONLY: ier_num, ier_typ, ier_msg, ER_APPL
+USE lib_errlist_func, ONLY: errlist
+USE precision_mod,  ONLY: PREC_DP
+!
+REAL(C_DOUBLE),         DIMENSION(6),            INTENT(IN) :: lattice
+INTEGER(C_INT64_T),                     VALUE                :: nsp
+CHARACTER(KIND=C_CHAR), DIMENSION(nsp),          INTENT(IN) :: spcgr
+INTEGER(C_INT),                         VALUE                :: origin
+CHARACTER(KIND=C_CHAR), DIMENSION(3),            INTENT(IN) :: setting
+INTEGER(C_INT64_T),     DIMENSION(3),            INTENT(IN) :: icc
+INTEGER(C_INT),                         VALUE                :: ntypes
+CHARACTER(KIND=C_CHAR), DIMENSION(4*ntypes),     INTENT(IN) :: names
+REAL(C_DOUBLE),         DIMENSION(ntypes),       INTENT(IN) :: biso, occ
+INTEGER(C_INT),                         VALUE                :: has_anis
+REAL(C_DOUBLE),         DIMENSION(6, ntypes),    INTENT(IN) :: anis
+INTEGER(C_INT64_T),                     VALUE                :: nsites
+REAL(C_DOUBLE),         DIMENSION(3, nsites),    INTENT(IN) :: pos
+INTEGER(C_INT),         DIMENSION(nsites),       INTENT(IN) :: types
+REAL(C_DOUBLE),                         VALUE                :: tolerance
+INTEGER(C_INT),                         VALUE                :: occupancy
+INTEGER(C_INT) :: ok
+!
+ok = -1
+CALL set_it
+IF(ier_num /= 0) THEN
+   CALL errlist_discus               ! records the error for dc_last_error
+   RETURN
+ENDIF
+ok = 0
+!
+CONTAINS
+!
+SUBROUTINE set_it
+INTEGER, PARAMETER :: MAXW = 1
+REAL(KIND=PREC_DP), DIMENSION(MAXW) :: werte
+REAL(KIND=PREC_DP), DIMENSION(3) :: y
+INTEGER :: ianz, i, k, j
+LOGICAL :: lout
+!
+IF(ntypes < 1 .OR. nsites < 1 .OR. MINVAL(icc) < 1) THEN
+   ier_num = -6
+   ier_typ = ER_APPL
+   ier_msg(1) = 'dc_set_cell: no sites, or bad cell counts'
+   RETURN
+ENDIF
+IF(MINVAL(types) < 1 .OR. MAXVAL(types) > ntypes) THEN
+   ier_num = -6
+   ier_typ = ER_APPL
+   ier_msg(1) = 'dc_set_cell: atom type out of range'
+   RETURN
+ENDIF
+IF(origin < 1 .OR. origin > 2) THEN
+   ier_num = -7
+   ier_typ = ER_APPL
+   ier_msg(1) = 'dc_set_cell: origin choice must be 1 or 2'
+   RETURN
+ENDIF
+IF(occupancy < -1 .OR. occupancy > 1) THEN
+   ier_num = -6
+   ier_typ = ER_APPL
+   ier_msg(1) = 'dc_set_cell: occupancy mode must be 0, 1 or -1'
+   RETURN
+ENDIF
+!
+CALL rese_cr
+IF(ntypes + 2 > MAXSCAT .OR. nsites + 2 > MAXSCAT) THEN
+   CALL alloc_crystal_scat(MAX(INT(ntypes) + 2, INT(nsites) + 2, MAXSCAT))
+   IF(ier_num /= 0) RETURN
+ENDIF
+!
+!  Header: name, space group, lattice, atom types (stru_readheader)
+cr_newtype = .TRUE.                            ! as "read cell"
+cr_name  = 'from Python'
+cr_spcgr = from_c(spcgr, MIN(nsp, 16_C_INT64_T))
+cr_set   = from_c(setting, 3_C_INT64_T)
+cr_a0    = lattice(1:3)
+cr_win   = lattice(4:6)
+IF(ANY(cr_a0 <= 0.0_PREC_DP) .OR. ANY(cr_win <= 0.0_PREC_DP) .OR. ANY(cr_win >= 180.0_PREC_DP)) THEN
+   ier_num = -93
+   ier_typ = ER_APPL
+   ier_msg(1) = 'Error reading unit cell parameters'
+   RETURN
+ENDIF
+cr_nscat = ntypes
+cr_at_lis(0) = 'VOID'
+cr_dw(0)  = 0.0_PREC_DP
+cr_occ(0) = 1.0_PREC_DP
+DO i = 1, ntypes
+   cr_at_lis(i) = ' '
+   DO k = 1, 4
+      cr_at_lis(i)(k:k) = names(4*(i-1) + k)
+   ENDDO
+   cr_dw(i)  = biso(i)
+   cr_occ(i) = occ(i)
+ENDDO
+cr_anis(:, 0:ntypes) = 0.0_PREC_DP
+IF(has_anis /= 0) cr_anis(:, 1:ntypes) = anis
+spcgr_ianz = 1
+spcgr_para = origin
+werte(1) = REAL(origin, PREC_DP)
+ianz = 1
+CALL spcgr_no(ianz, MAXW, werte)               ! space group number, system, setting
+IF(ier_num /= 0) THEN
+   ier_msg(1) = 'Space group: ' // cr_spcgr
+   RETURN
+ENDIF
+!
+!  readcell: lattice, symmetry matrices
+lout = .FALSE.
+CALL setup_lattice(cr_a0, cr_ar, cr_eps, cr_gten, cr_reps, cr_rten, cr_win, cr_wrez, &
+                   cr_v, cr_vr, lout, cr_gmat, cr_fmat, cr_cartesian,                 &
+                   cr_tran_g, cr_tran_gi, cr_tran_f, cr_tran_fi)
+IF(ier_num /= 0) RETURN
+CALL get_symmetry_matrices
+IF(ier_num /= 0) RETURN
+IF(cr_syst /= 4 .AND. cr_iset /= 1) THEN       ! non-orthorhombic and non-standard setting
+   ier_num = -160
+   ier_typ = ER_APPL
+   ier_msg(3) = 'Non-standard settings are implemented only'
+   ier_msg(4) = 'for orthorhombic space groups '
+   RETURN
+ENDIF
+IF(nsites * spc_n + 10 > NMAX) THEN
+   CALL alloc_crystal_nmax(MAX(INT(nsites) * spc_n + 10, NMAX))
+   IF(ier_num /= 0) RETURN
+ENDIF
+!
+!  The sites, each expanded by the space group (readcell's atom loop)
+cr_natoms = 0
+as_natoms = 0
+cr_dim(:, 1) =  1.0D10
+cr_dim(:, 2) = -1.0D10
+DO i = 1, INT(nsites)
+   y = pos(:, i)
+   CALL firstcell(y, 3)
+   cr_natoms = cr_natoms + 1
+   cr_pos(:, cr_natoms)   = y
+   cr_iscat(1, cr_natoms) = types(i)
+   cr_iscat(2:, cr_natoms) = 1
+   cr_prop(cr_natoms)     = 1                  ! a normal atom
+   cr_mole(cr_natoms)     = 0
+   cr_surf(:, cr_natoms)  = 0
+   cr_magn(:, cr_natoms)  = 0.0_PREC_DP
+   cr_valu(cr_natoms)     = 0.0_PREC_DP
+   as_natoms = as_natoms + 1
+   as_at_lis(as_natoms) = cr_at_lis(types(i))
+   as_pos(:, as_natoms) = y
+   as_iscat(as_natoms)  = types(i)
+   as_prop(as_natoms)   = 1
+   as_dw(as_natoms)     = cr_dw(types(i))
+   as_occ(as_natoms)    = cr_occ(types(i))
+   CALL symmetry
+   IF(ier_num /= 0) RETURN
+ENDDO
+cr_icc = INT(icc)
+CALL test_identical(.TRUE., REAL(tolerance, PREC_DP))
+IF(ier_num /= 0) RETURN
+DO i = 1, cr_natoms
+   DO j = 1, 3
+      cr_pos(j, i) = cr_pos(j, i) - INT(cr_icc(j) / 2)
+      cr_dim(j, 1) = MIN(cr_dim(j, 1), cr_pos(j, i))
+      cr_dim(j, 2) = MAX(cr_dim(j, 2), cr_pos(j, i))
+   ENDDO
+ENDDO
+CALL guess_atom_all
+IF(ier_num /= 0) RETURN
+!
+!  do_readcell: the unit cell becomes the crystal
+CALL readcell_supercell(INT(occupancy), occupancy /= 0, .FALSE., .TRUE.)
+IF(ier_num > 0) CALL no_error                  ! a warning only
+chem_period(:) = .TRUE.
+chem_quick     = .TRUE.
+END SUBROUTINE set_it
+!
+SUBROUTINE no_error
+ier_num = 0
+ier_typ = 0
+END SUBROUTINE no_error
+!
+END FUNCTION capi_set_cell
+!
+!*******************************************************************************
+!
+FUNCTION capi_get_atom_symmetry(n, isym) BIND(C, NAME='dc_get_atom_symmetry') RESULT(ok)
+!
+!  Per atom, the space-group operation (1-based) that made it from its site
+!  (1: the site itself), as read cell and dc_set_cell record it. n must be
+!  the number of atoms. Returns 0, or -1 for a wrong n.
+!
+USE crystal_mod, ONLY: cr_natoms, cr_iscat
+INTEGER(C_INT64_T),                     VALUE       :: n
+INTEGER(C_INT),     DIMENSION(n),       INTENT(OUT) :: isym
+INTEGER(C_INT) :: ok
+INTEGER(C_INT64_T) :: i
+!
+ok = -1
+isym = 0
+IF(n /= cr_natoms) RETURN
+ok = 0
+IF(.NOT. ALLOCATED(cr_iscat)) RETURN
+DO i = 1, n
+   isym(i) = cr_iscat(2, i)
+ENDDO
+!
+END FUNCTION capi_get_atom_symmetry
 !
 !*******************************************************************************
 !  Displacement parameters (WP3, third slice)
@@ -840,7 +1100,7 @@ IF(SUM(INT(mlen, C_INT64_T)) /= natoms .OR. ANY(mlen < 1) .OR. ANY(mtype < 1) .O
    ier_num = -6
    ier_typ = ER_APPL
    ier_msg(1) = 'dc_set_molecules: sizes, types or atom numbers out of range'
-   CALL errlist
+   CALL errlist_discus
    RETURN
 ENDIF
 !  Forget the old molecules
@@ -854,7 +1114,7 @@ IF(nmole > MOLE_MAX_MOLE .OR. ntype > MOLE_MAX_TYPE .OR. natoms > MOLE_MAX_ATOM)
    CALL alloc_molecule(MAX(1, MOLE_MAX_GENE), MAX(1, MOLE_MAX_SYMM), MAX(INT(nmole) + 1, MOLE_MAX_MOLE), &
                        MAX(ntype + 1, MOLE_MAX_TYPE), MAX(INT(natoms) + 1, MOLE_MAX_ATOM))
    IF(ier_num /= 0) THEN
-      CALL errlist
+      CALL errlist_discus
       RETURN
    ENDIF
 ENDIF

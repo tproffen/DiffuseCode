@@ -9,12 +9,19 @@
 ```{eval-rst}
 .. autofunction:: read_structure
 
+.. autofunction:: crystal_from_sites
+
+.. autofunction:: crystal_from_cif
+
+.. autoclass:: Site
+   :members: position, b_iso, u_aniso
+
 .. autofunction:: make_crystal
 
 .. autofunction:: from_ase
 
 .. autoclass:: Crystal
-   :members: atoms, atom_types, adps, molecules, positions, cartesian, lattice_vectors, save,
+   :members: atoms, atom_types, adps, molecules, asymmetric_unit, composition, positions, cartesian, lattice_vectors, save,
              export, to_ase, view, volume, a, label
 
 .. autoclass:: StructureView

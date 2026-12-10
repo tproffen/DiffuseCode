@@ -18,12 +18,18 @@ is finished.
   and ctypes (`python/diffuse/_core.py`); no f2py, one `py3` wheel.
 * WP3 so far: crystal arrays out (`atoms`, `atom_types`, `adps`,
   `molecules`) and in (`make_crystal`, `from_ase`, `to_ase`);
-  `Crystal.save()` / `export()` (PR #62, open until merged).
+  `Crystal.save()` / `export()` (PR #62).
+* Asymmetric unit + space group from Python (Dec 2026, C API version 5):
+  `dc.crystal_from_sites` with `dc.Site`, `dc.crystal_from_cif` (gemmi, no
+  temporary file), `Crystal.asymmetric_unit()` and `composition()`. The C
+  function `dc_set_cell` runs DISCUS's own `read cell` steps in memory; the
+  second half of `do_readcell` is now the subroutine `readcell_supercell`
+  (`structur.f90`), shared by both. Tests: `tests/python/test_wp3_sites.py`.
 
 **Next, in this order** (details in the sections below):
-1. `crystal_from_sites` (asymmetric unit + space group from Python, through
-   DISCUS's own symmetry code), with `asymmetric_unit()` and
-   `composition()` (section 1, section 3).
+1. ~~`crystal_from_sites`~~ (done). Its stage B: a `dc.Structure`
+   object (asymmetric unit with `build`, `from_cif`, `to_cif`) and
+   `Crystal.find_symmetry()` through spglib (section 1, "Points to settle").
 2. `cut()`, `replace()`, `remove()`, `thermal_displacements()`, then the
    chem analysis (section 3).
 3. The option E pilot with benchmarks (section 2).
@@ -36,6 +42,9 @@ is finished.
 * `dc.session()._c` (the C interface) acts on whatever crystal DISCUS holds
   *now*; a `Crystal` method may load another crystal first. In tests, read
   what you need right after loading.
+* A C-interface function that runs DISCUS code must list its errors with
+  `errlist_discus` (`diffuse_capi.f90`), not `errlist`: outside a `discus`
+  section the suite's table is used and APPL errors read "No error message".
 * A new C function needs: the Fortran in `diffuse_capi.f90`, the
   declaration in `diffuse_core.h`, an entry in `_SIGNATURES` in `_core.py`,
   a call in `tests/python/test_capi.py` (a wrong signature crashes rather
@@ -60,6 +69,7 @@ version 4; Python in `python/diffuse/_core.py` and `crystal.py`):
 | anisotropic displacement parameters | `Crystal.adps()` (per atom, symmetry-rotated) | `make_crystal(u_aniso=...)` |
 | molecules | `Crystal.molecules()` | `make_crystal(molecules=...)` |
 | ASE | `Crystal.to_ase()` (with names and tensors) | `dc.from_ase()` |
+| asymmetric unit + space group | `Crystal.asymmetric_unit()` | `dc.crystal_from_sites()`, `dc.crystal_from_cif()` |
 
 Every direction is checked against DISCUS reading the same data from a file:
 identical arrays in round trips, and identical powder patterns, Fourier maps
@@ -79,6 +89,7 @@ test that documents the current behaviour.
 | `export cif` with `spcgr:original` lists the whole unit cell with the space group's operations | readers (DISCUS, gemmi) generate 80 atoms for anatase instead of 12 | `test_export_cif_original_space_group` |
 | `export shelx` writes the whole unit cell but keeps LATT/SYMM and occupancy 0.5 | re-imported CuO has 32 atoms instead of 8 | `test_shelx_export_import_round_trip` |
 | `.cell` files in the old format read fractions such as 1/3 as 1. | silently wrong positions | `test_cell_legacy_format_misreads_fractions` |
+| `read cell ..., occupancy:clear` given explicitly keeps the occupancies (only a missing option clears them) | partial occupancies survive although clearing was asked for | `test_read_cell_explicit_clear_clears_occupancy` |
 
 `dc.make_crystal` works around the first one. The first two together mean:
 until fixed, keep anisotropic supercells as Python arrays (or as the
@@ -89,6 +100,17 @@ symmetry, export), not applied. That is right for anything built or changed
 in Python, but it leaves out the crystallographer's usual description.
 
 ## 1. An asymmetric unit and a space group from Python
+
+**Status (Dec 2026): stage A done** as `dc.crystal_from_sites(lattice,
+space_group, sites, origin_choice=, setting=, supercell=, merge_types=,
+tolerance=, occupancy="keep"|"clear"|"apply")`, `dc.crystal_from_cif` and
+`Crystal.asymmetric_unit()` / `composition()`. Decisions taken: each site is
+its own atom type, as in a `.cell` file without types in its header
+(`merge_types=True` merges equal ones); occupancies are kept by default
+(`read cell` clears them); the supercell is centred as `read cell` does it;
+a CIF with only an H-M symbol is read in origin choice 1, as DISCUS does;
+molecules in the asymmetric unit are not taken yet. The text below is the
+original plan.
 
 ### What it is
 
