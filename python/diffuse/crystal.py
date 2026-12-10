@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import enum
 import os
 import shutil
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -33,6 +34,56 @@ def _output_path(path) -> Path:
     if not path.parent.is_dir():
         raise FileNotFoundError(f"folder {path.parent} does not exist")
     return path
+
+
+class Property(enum.IntFlag):
+    """DISCUS's per-atom properties, one bit each (``cr_prop``).
+
+    :meth:`Crystal.properties` returns them as integers per atom; test a
+    property with ``flags & dc.Property.OUTSIDE``. Methods that take
+    properties also accept their names as strings (``"outside"``).
+
+    DISCUS sets NORMAL for every real atom and clears it, for example, for
+    atoms that DISCUS's ``boundary`` (a cut) puts outside; MOLECULE
+    marks atoms in a molecule. Both follow from what DISCUS does and cannot
+    be set from Python. The others can (:meth:`Crystal.set_property`).
+    """
+
+    NORMAL = 1          #: a real atom of the crystal
+    MOLECULE = 2        #: in a molecule
+    DOMAIN = 4          #: in a domain
+    OUTSIDE = 8         #: outside a boundary (a cut)
+    EXTERNAL = 16       #: at an external surface
+    INTERNAL = 32       #: at an internal surface
+    LIGAND = 64         #: part of a ligand
+    TEMP = 128          #: a temporary mark, free for the user
+
+
+_SETTABLE = (Property.DOMAIN | Property.OUTSIDE | Property.EXTERNAL | Property.INTERNAL
+             | Property.LIGAND | Property.TEMP)
+_ALL_PROPERTIES = 0xFF   # the bits DISCUS's selections look at (MAXPROP = 8)
+
+
+def _property_bits(props) -> int:
+    """One or several properties (Property, name or int, or a sequence of
+    them) as one integer of bits."""
+    if props is None:
+        return 0
+    if isinstance(props, (str, Property, int, np.integer)):
+        props = [props]
+    bits = 0
+    for p in props:
+        if isinstance(p, str):
+            try:
+                p = Property[p.strip().upper()]
+            except KeyError:
+                names = ", ".join(m.name.lower() for m in Property)
+                raise ValueError(f"unknown property {p!r}; known: {names}") from None
+        p = int(p)
+        if p < 0 or p & ~_ALL_PROPERTIES:
+            raise ValueError(f"not a property: {p}")
+        bits |= p
+    return bits
 
 
 @dataclass(eq=False)
@@ -66,6 +117,7 @@ class Crystal:
     _atoms: tuple[np.ndarray, np.ndarray] | None = field(default=None, repr=False)
     _types: tuple[np.ndarray, np.ndarray, np.ndarray] | None = field(default=None, repr=False)
     _arrays: dict | None = field(default=None, repr=False)   # how make_crystal made it
+    _properties: np.ndarray | None = field(default=None, repr=False)  # set from Python
 
     @property
     def label(self) -> str:
@@ -318,6 +370,117 @@ class Crystal:
             total = sum(result.values())
             return {k: v / total for k, v in result.items()} if total else result
         return result
+
+    def properties(self) -> np.ndarray:
+        """The property flags of every atom.
+
+        Returns
+        -------
+        numpy.ndarray of int, shape (natoms,)
+            Per atom the sum of its :class:`Property` bits, as DISCUS holds
+            them: 1 (NORMAL) for an ordinary atom, 3 for one in a molecule,
+            8 + 16 for an atom outside a cut but near its surface, ...
+
+        Examples
+        --------
+        >>> import diffuse as dc
+        >>> cr = dc.read_structure("nickel.cell", supercell=(2, 2, 2))  # doctest: +SKIP
+        >>> flags = cr.properties()  # doctest: +SKIP
+        >>> bool(((flags & dc.Property.NORMAL) != 0).all())  # doctest: +SKIP
+        True
+        """
+        _ensure_loaded(self)
+        return session()._c.atoms()[2].astype(int)
+
+    def select(self, names=None, *, present=(), absent=()) -> np.ndarray:
+        """Which atoms have the given names and properties.
+
+        Parameters
+        ----------
+        names : str or sequence of str, optional
+            Atom names (``"O"``, ``["TI4+", "O2-"]``); default: all.
+        present : property or sequence of properties, optional
+            Properties the atoms must have (:class:`Property` or names
+            such as ``"external"``).
+        absent : property or sequence of properties, optional
+            Properties the atoms must not have. Properties in neither list
+            are ignored: DISCUS's ``property present / absent / ignore``.
+
+        Returns
+        -------
+        numpy.ndarray of bool, shape (natoms,)
+            A mask over the atoms, usable wherever a method takes
+            ``atoms=``.
+
+        Examples
+        --------
+        >>> surface = cr.select(present="external", absent="outside")  # doctest: +SKIP
+        >>> oxygen_inside = cr.select("O2-", absent=dc.Property.OUTSIDE)  # doctest: +SKIP
+        """
+        need, avoid = _property_bits(present), _property_bits(absent)
+        if need & avoid:
+            raise ValueError(f"{Property(need & avoid)!r} is both present and absent")
+        mask = _atom_mask(self, names) if names is not None else np.ones(self.natoms, bool)
+        flags = self.properties()
+        return mask & ((flags & (need | avoid)) == need)
+
+    def set_property(self, prop, atoms=None, value: bool = True, *,
+                     inplace: bool = False) -> "Crystal":
+        """Set or clear a property of some atoms.
+
+        As DISCUS's ``property`` menu (``set`` / ``clear``). An atom that
+        becomes EXTERNAL gets its local surface normal the way DISCUS
+        works it out, which later steps such as decorating use.
+
+        Parameters
+        ----------
+        prop : Property, str or sequence of them
+            DOMAIN, OUTSIDE, EXTERNAL, INTERNAL, LIGAND or TEMP. NORMAL
+            and MOLECULE follow from what DISCUS does and cannot be set.
+        atoms : optional
+            Which atoms: atom names (str or list of str), a boolean mask
+            of length natoms (for example from :meth:`select`), or atom
+            indices (0-based). Default: all atoms.
+        value : bool, optional
+            True sets the property, False clears it. Default True.
+        inplace : bool, optional
+            Change this crystal instead of returning a new one. Default
+            False: this crystal stays as it was.
+
+        Returns
+        -------
+        Crystal
+            The crystal with the new properties (``self`` if ``inplace``).
+
+        Notes
+        -----
+        The properties belong to the returned ``Crystal``: they come back
+        when DISCUS loads it again (from its file or arrays) after working
+        on another crystal, and :meth:`save` writes them to ``.stru``.
+
+        Examples
+        --------
+        >>> marked = cr.set_property("temp", atoms=cr.select("O2-"))  # doctest: +SKIP
+        >>> int((marked.properties() & dc.Property.TEMP != 0).sum())  # doctest: +SKIP
+        """
+        bits = _property_bits(prop)
+        if bits & ~int(_SETTABLE):
+            raise ValueError(f"{Property(bits & ~int(_SETTABLE))!r} cannot be set: NORMAL and "
+                             "MOLECULE follow from what DISCUS does")
+        if bits == 0:
+            raise ValueError("no property given")
+        mask = _atom_mask(self, atoms) if atoms is not None else np.ones(self.natoms, bool)
+        flags = self.properties()
+        new = flags.copy()
+        if value:
+            new[mask] |= bits
+        else:
+            new[mask] &= ~bits
+        target = self if inplace else replace(self)
+        _apply_properties(new)
+        target._properties = new
+        session().current_crystal = target
+        return target
 
     def _read_arrays(self) -> None:
         """Fill the caches from DISCUS's crystal arrays (C interface)."""
@@ -756,7 +919,7 @@ def read_structure(path: str | os.PathLike,
 def make_crystal(lattice, names, positions, *, space_group: str = "P1",
                  b_iso=0.0, occupancy=1.0, u_aniso=None,
                  cells: tuple[int, int, int] = (1, 1, 1), types=None,
-                 molecules=None, molecule_types=None) -> Crystal:
+                 molecules=None, molecule_types=None, properties=None) -> Crystal:
     """Make a crystal in DISCUS from arrays: every atom, no file.
 
     Parameters
@@ -793,6 +956,11 @@ def make_crystal(lattice, names, positions, *, space_group: str = "P1",
         Atoms (0-based indices into ``names``) that form each molecule.
     molecule_types : sequence of int, optional
         Type (1, 2, ...) of each molecule. Default: all type 1.
+    properties : array_like of int, optional
+        Property flags per atom (sums of :class:`Property` bits), for the
+        properties :meth:`Crystal.set_property` can set (DOMAIN, OUTSIDE,
+        EXTERNAL, INTERNAL, LIGAND, TEMP); NORMAL is added and MOLECULE
+        follows from ``molecules``. Default: none.
 
     Notes
     -----
@@ -912,6 +1080,16 @@ def make_crystal(lattice, names, positions, *, space_group: str = "P1",
     crystal = Crystal(path=None, supercell=cells, natoms=s._c.crystal_size()[0],
                       lattice=lattice, space_group=space_group, _arrays=arrays)
     s.current_crystal = crystal
+    if properties is not None:
+        extra = np.asarray(properties)
+        if extra.shape != (crystal.natoms,) or not np.issubdtype(extra.dtype, np.integer):
+            raise ValueError(f"properties needs one integer per atom ({crystal.natoms})")
+        if np.any(extra & ~(int(_SETTABLE) | int(Property.NORMAL) | int(Property.MOLECULE))):
+            raise ValueError("properties holds bits that are not properties DISCUS can set")
+        flags = s._c.atoms()[2].astype(int)
+        flags = (flags & ~int(_SETTABLE)) | (extra & int(_SETTABLE))
+        _apply_properties(flags)
+        crystal._properties = flags
     return crystal
 
 
@@ -957,6 +1135,44 @@ def from_ase(atoms, *, b_iso=0.0, occupancy=1.0, u_aniso=None,
                         space_group=space_group, b_iso=b_iso, occupancy=occupancy, u_aniso=u_aniso)
 
 
+def _atom_mask(crystal: Crystal, atoms) -> np.ndarray:
+    """Atoms given as names, a boolean mask or 0-based indices, as a
+    boolean mask over the atoms of ``crystal``. The one place that reads
+    an ``atoms=`` argument."""
+    n = crystal.natoms
+    if isinstance(atoms, str) or (isinstance(atoms, (list, tuple)) and atoms
+                                  and all(isinstance(a, str) for a in atoms)):
+        wanted = {atoms.strip().upper()} if isinstance(atoms, str) else \
+            {a.strip().upper() for a in atoms}
+        names = crystal.atoms()[0]
+        known = set(str(x) for x in names)
+        if not wanted & known:
+            raise ValueError(f"no atoms named {sorted(wanted)}; the crystal has {sorted(known)}")
+        return np.isin(names, sorted(wanted))
+    arr = np.asarray(atoms)
+    if arr.dtype == bool:
+        if arr.shape != (n,):
+            raise ValueError(f"a mask needs one value per atom ({n}), not shape {arr.shape}")
+        return arr.copy()
+    if arr.size == 0:
+        return np.zeros(n, bool)
+    if not np.issubdtype(arr.dtype, np.integer) or arr.ndim > 1:
+        raise ValueError("atoms are names, a boolean mask or 0-based indices")
+    if arr.min() < -n or arr.max() >= n:
+        raise IndexError(f"atom index out of range for {n} atoms")
+    mask = np.zeros(n, bool)
+    mask[arr] = True
+    return mask
+
+
+def _apply_properties(flags) -> None:
+    """Give the atoms DISCUS holds these property flags."""
+    s = session()
+    s._c.clear_error()
+    if not s._c.set_properties(flags):
+        raise s._error("DISCUS refused the properties", "")
+
+
 def _send_arrays(arrays: dict) -> None:
     if arrays.get("kind") == "sites":           # crystal_from_sites: DISCUS expands
         from .sites import _send_sites
@@ -987,10 +1203,11 @@ def _ensure_loaded(crystal: Crystal) -> None:
         return
     if crystal._arrays is not None:
         _send_arrays(crystal._arrays)
-        s.current_crystal = crystal
-        return
-    fresh = read_structure(crystal.path, crystal.supercell)
-    if fresh.natoms != crystal.natoms:
-        raise DiffuseError(f"{crystal.path.name} now gives {fresh.natoms} atoms, "
-                           f"not {crystal.natoms}; has the file changed?")
+    else:
+        fresh = read_structure(crystal.path, crystal.supercell)
+        if fresh.natoms != crystal.natoms:
+            raise DiffuseError(f"{crystal.path.name} now gives {fresh.natoms} atoms, "
+                               f"not {crystal.natoms}; has the file changed?")
+    if crystal._properties is not None:     # set from Python: not in the file or arrays
+        _apply_properties(crystal._properties)
     s.current_crystal = crystal

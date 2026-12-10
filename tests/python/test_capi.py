@@ -79,6 +79,7 @@ sig = {
     "dc_molecule_size": ([P(i64), P(i32), P(i64)], None),
     "dc_get_molecules": ([i64, i64, i32a, i32a, i32a, i32a], i32),
     "dc_set_molecules": ([i64, i64, i32a, i32a, i32a], i32),
+    "dc_set_properties": ([i64, i32a], i32), "dc_select_atoms": ([i32a, i64, i32a], i32),
 }
 for name, (args, res) in sig.items():
     f = getattr(lib, name); f.argtypes = args; f.restype = res
@@ -227,6 +228,20 @@ r["cell_same_site"] = lib.dc_set_cell(lat, sg, len(sg), 1, b"abc", np.array([1, 
                                       2, np.zeros((2, 3)), np.array([1, 2], np.int32), 1e-5, -1)
 r["same_site_error"] = last_error()[:1]
 run("discus\n  read\n    cell " + cell + ", 2, 2, 2\nexit")
+# Properties: mark atoms 1 and 2 as outside, then select by property
+lib.dc_crystal_size(ctypes.byref(na), ctypes.byref(nt)); n = na.value
+pos = np.zeros((n, 3)); ty, pr, mo = (np.zeros(n, np.int32) for _ in range(3))
+lib.dc_get_atoms(n, pos, ty, pr, mo); r["prop_before"] = sorted(set(pr.tolist()))
+pr[:2] |= 8
+r["set_prop"] = lib.dc_set_properties(n, pr)
+lib.dc_get_atoms(n, pos, ty, pr, mo); r["prop_after"] = pr[:3].tolist()
+sel = np.zeros(n, np.int32)
+r["select"] = [lib.dc_select_atoms(np.array([8, 8], np.int32), n, sel), int(sel.sum()), sel[:3].tolist()]
+r["select_absent"] = [lib.dc_select_atoms(np.array([8, 0], np.int32), n, sel), int(sel.sum())]
+r["select_bad_n"] = lib.dc_select_atoms(np.array([8, 8], np.int32), n + 1, np.zeros(n + 1, np.int32))
+lib.dc_clear_error(); r["set_prop_bad_n"] = lib.dc_set_properties(n + 1, np.ones(n + 1, np.int32))
+bad = pr.copy(); bad[5] = 0                      # clears "normal": refused
+lib.dc_clear_error(); r["set_prop_normal"] = [lib.dc_set_properties(n, bad), last_error()[0]]
 run("discus\n  r[3] = n[1]\nexit"); r["atoms_before"] = value("r[3]")
 lib.dc_reset(); run("discus\n  r[3] = n[1]\nexit"); r["atoms_after_reset"] = value("r[3]")
 lib.dc_flush_output()
@@ -251,7 +266,7 @@ def capi(tmp_path_factory):
 
 
 def test_version_and_commands(capi):
-    assert capi["version"] == 5
+    assert capi["version"] == 6
     assert capi["run"] == 0
     assert capi["value"] == 42.0
 
@@ -358,3 +373,14 @@ def test_set_cell(capi):
 def test_reset(capi):
     assert capi["atoms_before"] == 32           # fcc, 2x2x2 cells
     assert capi["atoms_after_reset"] == 0
+
+
+def test_properties(capi):
+    """dc_set_properties changes the settable bits; dc_select_atoms applies
+    DISCUS's own property selection (check_select_status)."""
+    assert capi["prop_before"] == [1]
+    assert capi["set_prop"] == 0 and capi["prop_after"] == [9, 9, 1]
+    assert capi["select"] == [0, 2, [1, 1, 0]]
+    assert capi["select_absent"] == [0, 30]
+    assert capi["select_bad_n"] == -1 and capi["set_prop_bad_n"] == -1
+    assert capi["set_prop_normal"][0] == -1 and capi["set_prop_normal"][1] < 0

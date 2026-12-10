@@ -24,7 +24,8 @@
 extern "C" {
 #endif
 
-#define DC_API_VERSION      5     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites */
+#define DC_API_VERSION      6     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                     6: properties */
 #define DC_ERR_CLASS_LEN    4     /* "COMM", "I/O ", "FORT" ...            */
 #define DC_ERR_TEXT_LEN     45    /* standard message                      */
 #define DC_ERR_MSGS_LEN     560   /* 7 extra lines of 80 characters        */
@@ -120,6 +121,17 @@ int     dc_get_molecules(int64_t nmole, int64_t natoms, int *type, int *characte
                          int *length, int *atoms);
 int     dc_set_molecules(int64_t nmole, int64_t natoms, const int *type,
                          const int *length, const int *atoms);
+
+/* Atom properties: per atom a set of bits (0 normal, 1 molecule, 2 domain,
+ * 3 outside, 4 external surface, 5 internal surface, 6 ligand, 7 temp), as
+ * dc_get_atoms returns them. dc_set_properties sets them for all n atoms;
+ * only bits 2..7 may differ from what DISCUS has (else -1). An atom that
+ * gains "external" gets its local surface normal, as the property menu's
+ * "set external" does. dc_select_atoms: which atoms DISCUS's property
+ * selection picks (mask[0]: bits that count, mask[1]: required values);
+ * selected[n] = 1 or 0.                                                     */
+int     dc_set_properties(int64_t n, const int *prop);
+int     dc_select_atoms(const int mask[2], int64_t n, int *selected);
 
 #ifdef __cplusplus
 }

@@ -25,6 +25,15 @@ is finished.
   function `dc_set_cell` runs DISCUS's own `read cell` steps in memory; the
   second half of `do_readcell` is now the subroutine `readcell_supercell`
   (`structur.f90`), shared by both. Tests: `tests/python/test_wp3_sites.py`.
+* Atom properties (Dec 2026, C API version 6): `dc.Property` (DISCUS's
+  `cr_prop` bits), `Crystal.properties()`, `Crystal.select(names, present=,
+  absent=)` (DISCUS's present/absent/ignore rule, checked against its own
+  `check_select_status` through `dc_select_atoms`), `Crystal.set_property()`
+  (new Crystal by default, `inplace=True`) and `make_crystal(properties=)`.
+  `dc_set_properties` changes only the settable bits (domain ... temp);
+  "external" gets DISCUS's local surface normal (`surf_set_local`). Tests:
+  `tests/python/test_wp3_properties.py`; notebook
+  `python/examples/atom_properties.ipynb`.
 
 **Next, in this order** (details in the sections below):
 1. ~~`crystal_from_sites`~~ and its stage B (done): `dc.Structure`
@@ -50,6 +59,14 @@ is finished.
   declaration in `diffuse_core.h`, an entry in `_SIGNATURES` in `_core.py`,
   a call in `tests/python/test_capi.py` (a wrong signature crashes rather
   than raising), and the API version raised in all three places.
+* Properties set from Python live on the `Crystal` (`_properties`) and are
+  applied again by `_ensure_loaded` after it reloads a file or arrays. A
+  `Crystal` backed by something that already holds `cr_prop` (DISCUS
+  internal storage, planned for the editing methods) must not apply them a
+  second time. `_atom_mask()` in `crystal.py` is the one reader of an
+  `atoms=` argument (names, boolean mask, 0-based indices): editing
+  methods use it too. DISCUS's powder, PDF and Fourier do not filter by
+  property; `save`, `export`, `plot`, `find`, MMC and decorate do.
 * Each new feature gets a notebook in `python/examples/` that shows it
   (Thomas, Dec 2026), committed without outputs.
 * Every behaviour change is checked against DISCUS doing the same from a
@@ -390,7 +407,7 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 | chem `corr`, `homo`, `disp` | `crystal.correlations(...)`, `crystal.displacement_correlations(...)` | occupancy and displacement correlations: the core of short-range-order analysis | **P1** |
 | chem `aver` | `crystal.average_structure()` | the average unit cell of a disordered crystal | P2 |
 | `connectivity` | `crystal.connectivity(...)` | DISCUS connectivity definitions (used by MMC and chem) | P2 |
-| `property` | `crystal.properties()`, selection by property | the per-atom flags (normal, molecule, surface, inside, outside ...) | P2 |
+| `property` | `crystal.properties()`, `select()`, `set_property()` | the per-atom flags (normal, molecule, surface, inside, outside ...); user properties by connectivity wait for WP8 | **done** |
 | `d2r`, `r2d`, `vprod` | `crystal.to_reciprocal(v)`, `to_direct(v)`, `cross(u, v)` | vector maths in the crystal metric (could be pure Python) | P3 |
 | `project` | `crystal.project(...)` | projections in real and reciprocal space | P3 |
 
