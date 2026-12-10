@@ -118,6 +118,7 @@ class Crystal:
     _types: tuple[np.ndarray, np.ndarray, np.ndarray] | None = field(default=None, repr=False)
     _arrays: dict | None = field(default=None, repr=False)   # how make_crystal made it
     _properties: np.ndarray | None = field(default=None, repr=False)  # set from Python
+    _stored: object | None = field(default=None, repr=False)  # editing._Stored: kept in DISCUS
 
     @property
     def label(self) -> str:
@@ -130,8 +131,9 @@ class Crystal:
     def __repr__(self) -> str:
         cell = ", ".join(f"{v:g}" for v in self.lattice)
         sc = f", supercell={self.supercell}" if self.supercell else ""
+        kept = ", in DISCUS memory" if self._stored is not None else ""
         return (f"Crystal('{self.label}'{sc}, natoms={self.natoms}, lattice=({cell}), "
-                f"space_group='{self.space_group}')")
+                f"space_group='{self.space_group}'{kept})")
 
     @property
     def a(self) -> float:
@@ -1201,7 +1203,9 @@ def _ensure_loaded(crystal: Crystal) -> None:
     s = session()
     if s.current_crystal is crystal:
         return
-    if crystal._arrays is not None:
+    if crystal._stored is not None:             # edited or a snapshot: DISCUS's memory
+        crystal._stored.load()
+    elif crystal._arrays is not None:
         _send_arrays(crystal._arrays)
     else:
         fresh = read_structure(crystal.path, crystal.supercell)
@@ -1211,3 +1215,6 @@ def _ensure_loaded(crystal: Crystal) -> None:
     if crystal._properties is not None:     # set from Python: not in the file or arrays
         _apply_properties(crystal._properties)
     s.current_crystal = crystal
+
+
+from . import editing as _editing  # noqa: E402,F401  (adds cut, replace, ... to Crystal)

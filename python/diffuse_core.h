@@ -24,8 +24,8 @@
 extern "C" {
 #endif
 
-#define DC_API_VERSION      6     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
-                                     6: properties */
+#define DC_API_VERSION      7     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                     6: properties, 7: atom types */
 #define DC_ERR_CLASS_LEN    4     /* "COMM", "I/O ", "FORT" ...            */
 #define DC_ERR_TEXT_LEN     45    /* standard message                      */
 #define DC_ERR_MSGS_LEN     560   /* 7 extra lines of 80 characters        */
@@ -132,6 +132,14 @@ int     dc_set_molecules(int64_t nmole, int64_t natoms, const int *type,
  * selected[n] = 1 or 0.                                                     */
 int     dc_set_properties(int64_t n, const int *prop);
 int     dc_select_atoms(const int mask[2], int64_t n, int *selected);
+
+/* Atom types: dc_set_atom_types sets the type (0 = vacancy, 1 .. number of
+ * types) of all n atoms, as "replace <index>,<atom>" and "remove" do: an
+ * atom that becomes a vacancy loses the property normal, one that stops
+ * being a vacancy gains it. An atom that changes to an isotropic type gets
+ * that type's B as its displacement tensor. -1 for a wrong n or type
+ * (nothing changed).                                                        */
+int     dc_set_atom_types(int64_t n, const int *types);
 
 #ifdef __cplusplus
 }

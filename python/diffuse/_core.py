@@ -19,7 +19,7 @@ import numpy as np
 
 LIBRARY = {"darwin": "libdiffuse_core.dylib", "win32": "diffuse_core.dll"}.get(
     sys.platform, "libdiffuse_core.so")
-API_VERSION = 6              # DC_API_VERSION in diffuse_core.h
+API_VERSION = 7              # DC_API_VERSION in diffuse_core.h
 ERR_LENGTHS = (4, 45, 560)   # DC_ERR_CLASS_LEN, DC_ERR_TEXT_LEN, DC_ERR_MSGS_LEN
 SPCGR_LEN = 16               # DC_SPCGR_LEN
 NAME_LEN = 4                 # DC_NAME_LEN
@@ -128,6 +128,7 @@ _SIGNATURES = {
     "dc_set_molecules": ([_i64, _i64, _i32a, _i32a, _i32a], _i32),
     "dc_set_properties": ([_i64, _i32a], _i32),
     "dc_select_atoms": ([_i32a, _i64, _i32a], _i32),
+    "dc_set_atom_types": ([_i64, _i32a], _i32),
 }
 
 
@@ -367,6 +368,12 @@ class CtypesCore:
         False on a DISCUS error."""
         prop = np.ascontiguousarray(properties, dtype=np.int32)
         return self._lib.dc_set_properties(len(prop), prop) == 0
+
+    def set_atom_types(self, types) -> bool:
+        """Set the atom type of every atom (0: vacancy; the property normal
+        follows). False on a DISCUS error."""
+        t = np.ascontiguousarray(types, dtype=np.int32)
+        return self._lib.dc_set_atom_types(len(t), t) == 0
 
     def select_atoms(self, mask: int, values: int) -> np.ndarray:
         """Which atoms DISCUS's property selection picks: the bits in

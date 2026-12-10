@@ -58,6 +58,9 @@ nscat = 0
 nscat_start = lb
 !
 do i=1, cr_natoms
+   if(cr_iscat(1,i)==0) cycle                ! A vacancy stays a vacancy, whatever B and
+                                             ! occupancy type 0 carries (else it becomes a
+                                             ! new type 'VOID' once cr_dw(0) /= 0)
    nw_name = cr_at_lis(cr_iscat(1,i))         ! Use present atom name
    nw_dw   = cr_dw(cr_iscat(1,i))             ! use present ADP
    nw_occ  = cr_occ(cr_iscat(1,i))            ! use present ADP
