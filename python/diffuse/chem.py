@@ -493,7 +493,7 @@ def bond_lengths(self, center=None, neighbour=None, *, rmax: float, rmin: float 
 
     Parameters
     ----------
-    center, neighbour : names, mask or indices, optional
+    center, neighbour : str, list of str, mask or indices, optional
         As for :meth:`neighbours`. ``bond_lengths("TI4+", "O2-", rmax=2.2)``
         is ``chem blen TI4+, O2-`` with ``set blen, 0, 2.2``.
     rmax, rmin : float
@@ -531,7 +531,7 @@ def bond_angles(self, center=None, neighbour1=None, neighbour2=None, *, rmax: fl
 
     Parameters
     ----------
-    center, neighbour1, neighbour2 : names, mask or indices, optional
+    center, neighbour1, neighbour2 : str, list of str, mask or indices, optional
         The centre and the two ends; ``neighbour2`` defaults to
         ``neighbour1``. ``bond_angles("TI4+", "O2-", rmax=2.2)`` is ``chem
         bang TI4+, O2-, O2-`` with ``set blen, 0, 2.2``.
@@ -730,7 +730,7 @@ def bond_valence(self, rmax: float = 3.0, *, atoms=None, oxidation_states: dict 
     ----------
     rmax : float
         Largest bond length in Å.
-    atoms : names, mask or indices, optional
+    atoms : str, list of str, mask or indices, optional
         The atoms to analyse. Default: every atom.
     oxidation_states : dict, optional
         ``{atom name: oxidation state}`` for names that do not carry one

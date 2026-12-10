@@ -1721,8 +1721,10 @@ else
 endif
 !
    IF(chem_ncor >= CHEM_MAX_COR) THEN      ! Need to allocate more correlations
-      n_cor = CHEM_MAX_COR + 10
+      n_cor = MAX(CHEM_MAX_COR + 10, chem_ncor + 1)
       CALL alloc_chem_correlation(n_cor)
+      CALL alloc_chem_dist(n_cor)          ! was never grown: "dis" beyond the first wrote out of bounds
+      IF(n_cor > UBOUND(chem_dir, 3)) CALL alloc_chem_dir(n_cor)
 !     IF(MAXVAL(chem_nvec) > 0) THEN       ! Need to allocate vectors
       if(chem_ndef(CHEM_VEC)>0) then       ! Need to allocate vectors
          n_vec = CHEM_MAX_VEC
@@ -1764,8 +1766,10 @@ IF(cpara(1)(1:2) == 'AD' .AND. ianz == 1) THEN
       ENDIF 
    ENDIF 
    IF(chem_ncor >= CHEM_MAX_COR) THEN      ! Need to allocate more correlations
-      n_cor = CHEM_MAX_COR + 10
+      n_cor = MAX(CHEM_MAX_COR + 10, chem_ncor + 1)
       CALL alloc_chem_correlation(n_cor)
+      CALL alloc_chem_dist(n_cor)          ! was never grown: "dis" beyond the first wrote out of bounds
+      IF(n_cor > UBOUND(chem_dir, 3)) CALL alloc_chem_dir(n_cor)
       IF(MAXVAL(chem_nvec) > 0) THEN       ! Need to allocate vectors
          n_vec = CHEM_MAX_VEC
          CALL alloc_chem_vec(n_vec, n_cor)
@@ -4131,7 +4135,7 @@ corr_loop: DO ic = 1, chem_ncor
                ELSE 
                   rdj = 1.0 
                ENDIF 
-               dpi = 1.0 
+               dpi = SQRT(skalpro (di, di, cr_gten))   ! |di| (was 1.0: perfectly correlated displacements gave 0.92)
             ELSE 
                dpi = skalpro (di, idir, cr_gten) / rdi 
             ENDIF 
@@ -4147,7 +4151,11 @@ corr_loop: DO ic = 1, chem_ncor
                dpj = skalpro (dj, jdir, cr_gten) / rdj 
                xij = xij + dpi * dpj 
                xi2 = xi2 + dpi**2 
-               xj2 = xj2 + dpj**2 
+               IF (chem_ldall (ic) ) then   ! all directions: <di.dj>/sqrt(<|di|^2><|dj|^2>)
+                  xj2 = xj2 + skalpro (dj, dj, cr_gten) 
+               ELSE 
+                  xj2 = xj2 + dpj**2 
+               ENDIF 
                nn = nn + 1 
 !DBGDISPwrite(*,*) ' ACCUM ', dj(1), dpj, dpj**2, nn, xij, rdj
             ENDIF 
@@ -4352,7 +4360,7 @@ USE precision_mod
                ELSE 
                   rdj = 1.0 
                ENDIF 
-               dpi = 1.0 
+               dpi = SQRT(skalpro (di, di, cr_gten))   ! |di| (was 1.0: perfectly correlated displacements gave 0.92)
             ELSE 
                dpi = skalpro (di, idir, cr_gten) / rdi 
             ENDIF 
@@ -4369,7 +4377,11 @@ USE precision_mod
                dpj = skalpro (dj, jdir, cr_gten) / rdj 
                xij = xij + dpi * dpj 
                xi2 = xi2 + dpi**2 
-               xj2 = xj2 + dpj**2 
+               IF (chem_ldall (ic) ) then   ! all directions: <di.dj>/sqrt(<|di|^2><|dj|^2>)
+                  xj2 = xj2 + skalpro (dj, dj, cr_gten) 
+               ELSE 
+                  xj2 = xj2 + dpj**2 
+               ENDIF 
                nn = nn + 1 
             ENDIF 
             ENDDO 

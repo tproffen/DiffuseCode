@@ -63,8 +63,17 @@ is finished.
   Tests: `tests/python/test_wp3_chem.py` (against `chem blen`, `bang`,
   `bval` and a brute-force search); notebook
   `python/examples/bonds_and_bond_valence.ipynb`, gallery
-  `chem_analysis.py`. Next: correlations (`corr occ`/`disp`, part 2) and
-  `average_structure()` (`chem aver`, part 3).
+  `chem_analysis.py`.
+* Chem analysis, parts 2 and 3 (Dec 2026, no new C function):
+  `dc.Neighbourhood.by_vectors()` / `by_distance()` (DISCUS `set vec`,
+  `set neig`), `Crystal.correlations()` (`corr occ`),
+  `displacement_correlations()` (`corr disp`) and `average_structure()`
+  (`chem aver`, with `to_crystal()`), in `python/diffuse/disorder.py`:
+  macros, results from `res[]` and the printed table. Two more DISCUS
+  fixes (bug table). Tests: `tests/python/test_wp3_correlations.py`
+  (against NumPy counts and exact cases); notebooks
+  `short_range_order.ipynb` and `average_structure.ipynb`. Not wrapped yet:
+  connectivity, angle, range and environment neighbourhoods, molecule mode.
 
 **Next, in this order** (details in the sections below):
 1. ~~`crystal_from_sites`~~ and its stage B (done): `dc.Structure`
@@ -157,6 +166,8 @@ test that documents the current behaviour.
 | **Fixed** (Dec 2026, `do_find_mod.f90`): `do_find_env` sorted the neighbour list (`atom_env`, `atom_pos`, `atom_dis`) by distance but left `res[]` (the distances) in the old order | every caller reading `res_para(k)` with `atom_env(k)` paired a neighbour with another neighbour's distance: `chem blen` mixed up the atom-type pairs (wrong means and counts per pair; the total was right) | `test_bond_lengths_match_chem_blen` |
 | **Fixed** (Dec 2026, `chem.f90`): `chem blen` started the minimum bond length at 0 | the reported minimum was always 0 | `test_bond_lengths_match_chem_blen` |
 | **Fixed** (Dec 2026, `chem.f90`): `chem bval` set error -75 before the element lookup and never cleared it, took the neighbour's element from the centre atom, and found no parameters for an anion centre (the table lists the cation first) | `bval` failed for every atom | `test_bond_valence_matches_chem_bval` |
+| **Fixed** (Dec 2026, `chem.f90`): `chem_set_neig` grew the correlation arrays but never the arrays of distance definitions (`alloc_chem_dist`: `chem_rmin`, `chem_rmax`, `chem_cang` ...), nor `chem_dir` | a second `set neig, dis` (or `number:2`) wrote past their end: heap corruption and a crash some commands later | `test_many_distance_neighbourhoods` |
+| **Fixed** (Dec 2026, `chem.f90`): `corr disp` with `dir, all` divided by the displacement projected on the other atom's instead of the whole displacement (and used 1 for the first atom) | perfectly correlated displacements gave 0.92 instead of 1; not the correlation coefficient the help describes | `test_displacement_correlations_exact`, `test_thermal_snapshot_matches_numpy` |
 | DISCUS `replace` changes an atom's type but not its displacement-tensor entry (worked around: `dc_set_atom_types` sets it for isotropic types) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors` |
 
 `dc.make_crystal` works around the first one. The first two together mean:
@@ -452,8 +463,8 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 | chem `neig`, `env`, `coordination` | `crystal.neighbours(...)`, `crystal.coordination(...)` | neighbour lists and coordination numbers, DISCUS's definitions | **done** |
 | chem `blen`, `bang` | `crystal.bond_lengths(...)`, `crystal.bond_angles(...)` | bond-length and bond-angle distributions | **done** |
 | chem `bval` | `crystal.bond_valence(...)` | bond-valence sums (IUCr bvparm2020) | **done** |
-| chem `corr`, `homo`, `disp` | `crystal.correlations(...)`, `crystal.displacement_correlations(...)` | occupancy and displacement correlations: the core of short-range-order analysis | **P1** |
-| chem `aver` | `crystal.average_structure()` | the average unit cell of a disordered crystal | P2 |
+| chem `corr`, `homo`, `disp` | `crystal.correlations(...)`, `crystal.displacement_correlations(...)` | occupancy and displacement correlations: the core of short-range-order analysis | **done** (`corr`; `homo`, `disp` not yet) |
+| chem `aver` | `crystal.average_structure()` | the average unit cell of a disordered crystal | **done** |
 | `connectivity` | `crystal.connectivity(...)` | DISCUS connectivity definitions (used by MMC and chem) | P2 |
 | `property` | `crystal.properties()`, `select()`, `set_property()` | the per-atom flags (normal, molecule, surface, inside, outside ...); user properties by connectivity wait for WP8 | **done** |
 | `d2r`, `r2d`, `vprod` | `crystal.to_reciprocal(v)`, `to_direct(v)`, `cross(u, v)` | vector maths in the crystal metric (could be pure Python) | P3 |
