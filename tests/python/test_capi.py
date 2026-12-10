@@ -81,6 +81,8 @@ sig = {
     "dc_set_molecules": ([i64, i64, i32a, i32a, i32a], i32),
     "dc_set_properties": ([i64, i32a], i32), "dc_select_atoms": ([i32a, i64, i32a], i32),
     "dc_set_atom_types": ([i64, i32a], i32),
+    "dc_find_neighbours": ([i64, i32a, i32a, f64, f64, i32, i32a], i64),
+    "dc_get_neighbours": ([i64, i64a, i64a, f64a, f64a], i32),
 }
 for name, (args, res) in sig.items():
     f = getattr(lib, name); f.argtypes = args; f.restype = res
@@ -252,6 +254,19 @@ big = nt.copy(); big[1] = 99
 lib.dc_clear_error(); r["set_types_bad"] = [lib.dc_set_atom_types(n, big), last_error()[0]]
 lib.dc_clear_error(); r["set_types_bad_n"] = lib.dc_set_atom_types(n + 1, np.ones(n + 1, np.int32))
 lib.dc_get_atoms(n, pos, ty, pr, mo); r["types_unchanged"] = ty[:4].tolist()
+# Neighbours: fcc Ni 2x2x2, periodic, nearest neighbours only; atom 1 is not a neighbour
+ones = np.ones(n, np.int32); neig = ones.copy(); neig[0] = 0
+per = np.ones(3, np.int32)
+m = lib.dc_find_neighbours(n, ones, neig, 0.0, 2.6, 1, per)
+ni, nj = np.zeros(m, np.int64), np.zeros(m, np.int64)
+nd, npos = np.zeros(m), np.zeros((m, 3))
+r["neig"] = [int(m), lib.dc_get_neighbours(m, ni, nj, nd, npos)]
+r["neig_d"] = [float(nd.min()), float(nd.max())]
+r["neig_ij"] = [int((ni == 1).sum()), int((nj == 1).sum()), int((ni == nj).sum())]
+r["neig_vec"] = float(np.abs(np.linalg.norm((npos - pos[ni - 1]) * 3.5234, axis=1) - nd).max())
+r["neig_again"] = lib.dc_get_neighbours(m, ni, nj, nd, npos)   # freed
+lib.dc_clear_error(); r["neig_bad_n"] = [lib.dc_find_neighbours(n + 1, np.ones(n + 1, np.int32),
+                                         np.ones(n + 1, np.int32), 0.0, 2.6, 1, per), last_error()[0]]
 run("discus\n  r[3] = n[1]\nexit"); r["atoms_before"] = value("r[3]")
 lib.dc_reset(); run("discus\n  r[3] = n[1]\nexit"); r["atoms_after_reset"] = value("r[3]")
 lib.dc_flush_output()
@@ -276,7 +291,7 @@ def capi(tmp_path_factory):
 
 
 def test_version_and_commands(capi):
-    assert capi["version"] == 7
+    assert capi["version"] == 8
     assert capi["run"] == 0
     assert capi["value"] == 42.0
 
@@ -406,3 +421,14 @@ def test_set_atom_types(capi):
     assert capi["set_types_bad"][0] == -1 and capi["set_types_bad"][1] < 0
     assert capi["set_types_bad_n"] == -1
     assert capi["types_unchanged"] == [0, 1, 1, 1]
+
+
+def test_neighbours(capi):
+    """dc_find_neighbours / dc_get_neighbours: DISCUS's neighbour search
+    over the whole crystal (fcc: 12 nearest neighbours at a/sqrt(2))."""
+    assert capi["neig"] == [32 * 12 - 12, 0]
+    assert capi["neig_d"] == pytest.approx([3.5234 / 2 ** 0.5] * 2, abs=1e-6)
+    assert capi["neig_ij"] == [12, 0, 0]
+    assert capi["neig_vec"] < 1e-9
+    assert capi["neig_again"] == -1
+    assert capi["neig_bad_n"][0] == -1 and capi["neig_bad_n"][1] < 0

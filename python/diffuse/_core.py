@@ -19,7 +19,7 @@ import numpy as np
 
 LIBRARY = {"darwin": "libdiffuse_core.dylib", "win32": "diffuse_core.dll"}.get(
     sys.platform, "libdiffuse_core.so")
-API_VERSION = 7              # DC_API_VERSION in diffuse_core.h
+API_VERSION = 8              # DC_API_VERSION in diffuse_core.h
 ERR_LENGTHS = (4, 45, 560)   # DC_ERR_CLASS_LEN, DC_ERR_TEXT_LEN, DC_ERR_MSGS_LEN
 SPCGR_LEN = 16               # DC_SPCGR_LEN
 NAME_LEN = 4                 # DC_NAME_LEN
@@ -129,6 +129,8 @@ _SIGNATURES = {
     "dc_set_properties": ([_i64, _i32a], _i32),
     "dc_select_atoms": ([_i32a, _i64, _i32a], _i32),
     "dc_set_atom_types": ([_i64, _i32a], _i32),
+    "dc_find_neighbours": ([_i64, _i32a, _i32a, _f64, _f64, _i32, _i32a], _i64),
+    "dc_get_neighbours": ([_i64, _i64a, _i64a, _f64a, _f64a], _i32),
 }
 
 
@@ -383,3 +385,23 @@ class CtypesCore:
         if self._lib.dc_select_atoms(np.array([mask, values], np.int32), n, out):
             raise RuntimeError("dc_select_atoms: the number of atoms changed")
         return out.astype(bool)
+
+    # -- neighbours ----------------------------------------------------------------
+    def neighbours(self, center, neighbour, rmin: float, rmax: float, quick: bool,
+                   periodic) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray] | None:
+        """DISCUS's neighbour search over the whole crystal: per pair the
+        centre and neighbour (0-based), distance (A) and the neighbour's
+        fractional position as found (periodic image). None on a DISCUS
+        error."""
+        n = self.crystal_size()[0]
+        c = np.ascontiguousarray(center, dtype=np.int32)
+        nb = np.ascontiguousarray(neighbour, dtype=np.int32)
+        m = self._lib.dc_find_neighbours(n, c, nb, float(rmin), float(rmax), int(bool(quick)),
+                                         np.ascontiguousarray(periodic, dtype=np.int32))
+        if m < 0:
+            return None
+        i, j = np.zeros(m, np.int64), np.zeros(m, np.int64)
+        d, pos = np.zeros(m), np.zeros((m, 3))
+        if self._lib.dc_get_neighbours(m, i, j, d, pos):
+            raise RuntimeError("dc_get_neighbours: the number of pairs changed")
+        return i - 1, j - 1, d, pos

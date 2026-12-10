@@ -26,7 +26,8 @@
 .. autoclass:: Crystal
    :members: atoms, atom_types, adps, molecules, asymmetric_unit, composition, find_symmetry, positions, cartesian, lattice_vectors, save,
              export, to_ase, view, volume, a, label, properties, select, set_property,
-             cut, replace, remove, thermal_displacements, transform, snapshot, restore
+             cut, replace, remove, thermal_displacements, transform, snapshot, restore,
+             neighbours, coordination, bond_lengths, bond_angles, bond_valence
 
 .. autoclass:: Property
    :members:
@@ -34,6 +35,31 @@
 
 .. autoclass:: StructureView
    :members: show, write_html
+```
+
+## Analysing a crystal
+
+Results of :meth:`Crystal.neighbours`, :meth:`Crystal.coordination`,
+:meth:`Crystal.bond_lengths`, :meth:`Crystal.bond_angles` and
+:meth:`Crystal.bond_valence`.
+
+```{eval-rst}
+.. autoclass:: diffuse.chem.Neighbours
+   :members: counts, coordination, plot
+
+.. autoclass:: diffuse.chem.Coordination
+   :members: as_dict, plot
+
+.. autoclass:: diffuse.chem.BondLengths
+   :members: as_dict, plot
+
+.. autoclass:: diffuse.chem.BondAngles
+   :members: as_dict, plot
+
+.. autoclass:: diffuse.chem.BondValence
+   :members: as_dict, plot
+
+.. autofunction:: diffuse.chem.bond_valence_table
 ```
 
 ## Powder diffraction

@@ -1218,3 +1218,4 @@ def _ensure_loaded(crystal: Crystal) -> None:
 
 
 from . import editing as _editing  # noqa: E402,F401  (adds cut, replace, ... to Crystal)
+from . import chem as _chem  # noqa: E402,F401  (adds neighbours, bond_lengths, ... to Crystal)

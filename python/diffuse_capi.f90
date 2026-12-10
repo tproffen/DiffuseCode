@@ -22,8 +22,14 @@ IMPLICIT NONE
 !
 PRIVATE
 !
-INTEGER(C_INT), PARAMETER :: API_VERSION = 7   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
-                                                ! 6: properties, 7: atom types (WP3)
+INTEGER(C_INT), PARAMETER :: API_VERSION = 8   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                                ! 6: properties, 7: atom types, 8: neighbours (WP3)
+!
+!  Neighbour pairs found by dc_find_neighbours, until dc_get_neighbours
+INTEGER(C_INT64_T)                              :: nb_count = 0
+INTEGER(C_INT64_T), DIMENSION(:),   ALLOCATABLE :: nb_i, nb_j
+REAL(C_DOUBLE),     DIMENSION(:),   ALLOCATABLE :: nb_d
+REAL(C_DOUBLE),     DIMENSION(:,:), ALLOCATABLE :: nb_pos
 !
 CONTAINS
 !
@@ -1317,5 +1323,146 @@ ENDDO
 ok = 0
 !
 END FUNCTION capi_select_atoms
+!
+!*******************************************************************************
+!
+FUNCTION capi_find_neighbours(n, center, neighbour, rmin, rmax, quick, periodic) &
+         BIND(C, NAME='dc_find_neighbours') RESULT(npairs)
+!
+!  All neighbour pairs of the crystal with DISCUS's own search (do_find_env,
+!  as chem env, blen, bang and bval use it): for each atom i with
+!  center(i) /= 0, every atom j with neighbour(j) /= 0 at a distance
+!  rmin <= d <= rmax. quick /= 0: DISCUS's quick search (neighbouring unit
+!  cells, "set mode, quick"); periodic(1:3) /= 0: periodic boundaries along
+!  a, b, c ("set mode, ..., period"). An atom is not its own neighbour at
+!  distance 0; a periodic image of itself is. Property selections are
+!  ignored. Keeps the pairs for dc_get_neighbours; returns their number, or
+!  -1 (error recorded, e.g. a wrong n).
+!
+USE crystal_mod,     ONLY: cr_natoms, cr_pos, cr_sel_prop
+USE atom_env_mod,    ONLY: atom_env, atom_pos, atom_dis
+USE do_find_mod,     ONLY: do_find_env
+USE errlist_mod,     ONLY: ier_num, ier_typ, ier_msg, ER_APPL
+USE precision_mod,   ONLY: PREC_DP
+INTEGER(C_INT64_T),                  VALUE      :: n
+INTEGER(C_INT),     DIMENSION(n),    INTENT(IN) :: center, neighbour
+REAL(C_DOUBLE),                      VALUE      :: rmin, rmax
+INTEGER(C_INT),                      VALUE      :: quick
+INTEGER(C_INT),     DIMENSION(3),    INTENT(IN) :: periodic
+INTEGER(C_INT64_T) :: npairs
+INTEGER, PARAMETER :: MAXW = 1
+REAL(KIND=PREC_DP), DIMENSION(MAXW) :: werte
+REAL(KIND=PREC_DP), DIMENSION(3)    :: x
+LOGICAL,            DIMENSION(3)    :: fp
+LOGICAL                             :: fq
+INTEGER, DIMENSION(0:1)             :: sel_saved
+INTEGER(C_INT64_T) :: cap, m
+INTEGER :: i, k, j
+!
+npairs = -1
+nb_count = 0
+IF(n /= cr_natoms .OR. rmax < rmin .OR. rmax <= 0.0_C_DOUBLE) THEN
+   ier_num = -6
+   ier_typ = ER_APPL
+   ier_msg(1) = 'dc_find_neighbours: wrong number of atoms or distance range'
+   CALL errlist_discus
+   RETURN
+ENDIF
+fq = quick /= 0
+fp = periodic /= 0
+werte = -1.0_PREC_DP                     ! every atom type
+sel_saved = cr_sel_prop
+cr_sel_prop = 0                          ! ignore property selections
+cap = MAX(1024_C_INT64_T, 16_C_INT64_T * n)
+CALL nb_alloc(cap)
+m = 0
+DO i = 1, cr_natoms
+   IF(center(i) == 0) CYCLE
+   x = cr_pos(:, i)
+   CALL do_find_env(1, werte, MAXW, x, REAL(rmin, PREC_DP), REAL(rmax, PREC_DP), fq, fp)
+   IF(ier_num /= 0) THEN
+      cr_sel_prop = sel_saved
+      CALL errlist_discus
+      RETURN
+   ENDIF
+   DO k = 1, atom_env(0)
+      j = atom_env(k)
+      IF(neighbour(j) == 0) CYCLE
+      IF(j == i .AND. atom_dis(k) < 1.0E-8_PREC_DP) CYCLE
+      IF(m == cap) THEN
+         cap = 2 * cap
+         CALL nb_grow(cap, m)
+      ENDIF
+      m = m + 1
+      nb_i(m) = i
+      nb_j(m) = j
+      nb_d(m) = atom_dis(k)
+      nb_pos(:, m) = atom_pos(:, k)
+   ENDDO
+ENDDO
+cr_sel_prop = sel_saved
+nb_count = m
+npairs = m
+!
+CONTAINS
+!
+SUBROUTINE nb_alloc(size)
+INTEGER(C_INT64_T), INTENT(IN) :: size
+IF(ALLOCATED(nb_i)) DEALLOCATE(nb_i, nb_j, nb_d, nb_pos)
+ALLOCATE(nb_i(size), nb_j(size), nb_d(size), nb_pos(3, size))
+END SUBROUTINE nb_alloc
+!
+SUBROUTINE nb_grow(size, used)
+INTEGER(C_INT64_T), INTENT(IN) :: size, used
+INTEGER(C_INT64_T), DIMENSION(:),   ALLOCATABLE :: ti, tj
+REAL(C_DOUBLE),     DIMENSION(:),   ALLOCATABLE :: td
+REAL(C_DOUBLE),     DIMENSION(:,:), ALLOCATABLE :: tp
+ALLOCATE(ti(size), tj(size), td(size), tp(3, size))
+ti(1:used) = nb_i(1:used)
+tj(1:used) = nb_j(1:used)
+td(1:used) = nb_d(1:used)
+tp(:, 1:used) = nb_pos(:, 1:used)
+CALL MOVE_ALLOC(ti, nb_i)
+CALL MOVE_ALLOC(tj, nb_j)
+CALL MOVE_ALLOC(td, nb_d)
+CALL MOVE_ALLOC(tp, nb_pos)
+END SUBROUTINE nb_grow
+!
+END FUNCTION capi_find_neighbours
+!
+!*******************************************************************************
+!
+FUNCTION capi_get_neighbours(n, i, j, d, pos) BIND(C, NAME='dc_get_neighbours') RESULT(ok)
+!
+!  The pairs of the last dc_find_neighbours: centre i and neighbour j
+!  (1-based atom numbers), distance d in A, and the neighbour's position
+!  pos(3, n) in fractional coordinates as found (with the periodic offset
+!  added, so pos - position of i is the bond vector). n must be the number
+!  dc_find_neighbours returned. Returns 0, or -1 for a wrong n. Frees the
+!  pairs.
+!
+INTEGER(C_INT64_T),                  VALUE       :: n
+INTEGER(C_INT64_T), DIMENSION(n),    INTENT(OUT) :: i, j
+REAL(C_DOUBLE),     DIMENSION(n),    INTENT(OUT) :: d
+REAL(C_DOUBLE),     DIMENSION(3, n), INTENT(OUT) :: pos
+INTEGER(C_INT) :: ok
+!
+ok = -1
+i = 0
+j = 0
+d = 0.0_C_DOUBLE
+pos = 0.0_C_DOUBLE
+IF(n /= nb_count) RETURN
+ok = 0
+IF(n > 0) THEN
+   i = nb_i(1:n)
+   j = nb_j(1:n)
+   d = nb_d(1:n)
+   pos = nb_pos(:, 1:n)
+ENDIF
+IF(ALLOCATED(nb_i)) DEALLOCATE(nb_i, nb_j, nb_d, nb_pos)
+nb_count = 0
+!
+END FUNCTION capi_get_neighbours
 !
 END MODULE diffuse_capi

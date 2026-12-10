@@ -2321,8 +2321,8 @@ USE str_comp_mod
                ENDDO 
                latom = .true. 
             ELSE 
-               ier_typ = - 10 
-               ier_num = ER_CHEM 
+               ier_num = - 10 
+               ier_typ = ER_CHEM 
             ENDIF 
          ELSE 
             ier_num = - 6 
@@ -2347,8 +2347,8 @@ USE str_comp_mod
                ENDDO 
                latom = .true. 
             ELSE 
-               ier_typ = - 10 
-               ier_num = ER_CHEM 
+               ier_num = - 10 
+               ier_typ = ER_CHEM 
             ENDIF 
          ELSE 
             ier_num = - 6 
@@ -2366,12 +2366,15 @@ USE str_comp_mod
 !------ Find neighbours and calculate BV sum                            
 !---------------------------------------------------------------------  
 !                                                                       
-      ier_num = - 75 
-      ier_typ = ER_APPL 
+      IF (ier_num.ne.0) return 
       ie_1    = 0
       el_name = cr_at_lis (cr_iscat (1,iatom))
       CALL symbf ( el_name, ie_1)
-      IF (ier_num.ne.0) return 
+      IF (ie_1 == 0) THEN       ! was: error -75 set before and never cleared
+         ier_num = - 75 
+         ier_typ = ER_APPL 
+         return 
+      ENDIF 
 !                                                                       
       dummy = - 1 
       CALL do_find_env (1, dummy, 1, pos, 0.01D0, radius, chem_quick,     &
@@ -2381,19 +2384,18 @@ USE str_comp_mod
       IF (atom_env (0) .gt.0) then 
          bval = 0.0 
          DO ianz = 1, atom_env (0) 
-            ier_num = - 75 
-            ier_typ = ER_APPL 
             ie_2    = 0
-            el_name = cr_at_lis (cr_iscat (1,iatom))
+            el_name = cr_at_lis (cr_iscat (1,atom_env (ianz)))   ! the neighbour (was: the centre atom)
             CALL symbf ( el_name, ie_2)
             CALL bv_lookup ( ie_1, ie_2, ilook )
+            IF (ilook == 0) CALL bv_lookup ( ie_2, ie_1, ilook )   ! anion centre: table lists cation first
             IF (ie_2 == 0 .or. ilook == 0 ) THEN
                ier_num = - 75 
                ier_typ = ER_APPL 
                RETURN 
             ELSE 
                iii  = bv_target(ilook)
-               bval = bval + exp ( (bv_r0 (iii) - res_para (ianz) )        &
+               bval = bval + exp ( (bv_r0 (iii) - atom_dis (ianz) )        &
                / bv_b (iii) )
             ENDIF 
          ENDDO 
@@ -5175,7 +5177,7 @@ REAL(KIND=PREC_DP) :: bl_min (0:maxscat, 0:maxscat)
 REAL(KIND=PREC_DP) :: bl_max (0:maxscat, 0:maxscat) 
 REAL(KIND=PREC_DP) :: bl_sum (0:maxscat, 0:maxscat) 
 REAL(KIND=PREC_DP) :: bl_s2 (0:maxscat, 0:maxscat) 
-REAL(KIND=PREC_DP) :: bl_ave, bl_sig 
+REAL(KIND=PREC_DP) :: bl_ave, bl_sig, bl_mn
 logical, dimension(0:maxscat, 0:maxscat) :: lprint   ! Print this pair
 !                                                                       
 CHARACTER(9) at_name_i 
@@ -5198,7 +5200,7 @@ endif
 bl_sum = 0.0
 bl_s2  = 0.0
 bl_anz = 0
-bl_min = 0.0
+bl_min = HUGE(1.0_PREC_DP)   ! was 0.0: the minimum was always reported as 0
 bl_max = 0.0
 chem_hist = 0
 lprint = .TRUE.     ! Print all pairs
@@ -5283,8 +5285,10 @@ loop_fst: DO i = 0, cr_nscat
             ENDIF 
             btottot = btottot + btot 
 !                                                                       
+            bl_mn = min(bl_min(i, j), bl_min(j, i))
+            IF(bl_anz(i, j) + bl_anz(j, i) == 0) bl_mn = 0.0_PREC_DP
             WRITE (output_io, 1000) at_name_i, at_name_j, bl_ave, bl_sig,          &
-            min(bl_min(i, j), bl_min(j, i)), max(bl_max(i, j), bl_max(j, i)), btot
+            bl_mn, max(bl_max(i, j), bl_max(j, i)), btot
 !                                                                       
             IF ( (l + 3) <=  MAXPAR_RES) then 
                res_para (l + 1) = bl_ave 

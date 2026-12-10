@@ -24,8 +24,8 @@
 extern "C" {
 #endif
 
-#define DC_API_VERSION      7     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
-                                     6: properties, 7: atom types */
+#define DC_API_VERSION      8     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                     6: properties, 7: atom types, 8: neighbours */
 #define DC_ERR_CLASS_LEN    4     /* "COMM", "I/O ", "FORT" ...            */
 #define DC_ERR_TEXT_LEN     45    /* standard message                      */
 #define DC_ERR_MSGS_LEN     560   /* 7 extra lines of 80 characters        */
@@ -140,6 +140,20 @@ int     dc_select_atoms(const int mask[2], int64_t n, int *selected);
  * that type's B as its displacement tensor. -1 for a wrong n or type
  * (nothing changed).                                                        */
 int     dc_set_atom_types(int64_t n, const int *types);
+
+/* Neighbours with DISCUS's own search (do_find_env, as chem env, blen,
+ * bang and bval use it): dc_find_neighbours finds, for every atom i with
+ * center[i] != 0, the atoms j with neighbour[j] != 0 at rmin <= d <= rmax
+ * (quick != 0: DISCUS's quick search; periodic[3]: periodic boundaries
+ * along a, b, c; property selections ignored; an atom is not its own
+ * neighbour at distance 0). Returns the number of pairs, or -1 (error
+ * recorded). dc_get_neighbours then copies them: i, j 1-based, d in A,
+ * pos[n][3] the neighbour's fractional position with the periodic offset
+ * (pos - position of i is the bond vector); n must be that number. Frees
+ * the pairs; returns 0, or -1 for a wrong n.                               */
+int64_t dc_find_neighbours(int64_t n, const int *center, const int *neighbour,
+                           double rmin, double rmax, int quick, const int periodic[3]);
+int     dc_get_neighbours(int64_t n, int64_t *i, int64_t *j, double *d, double *pos);
 
 #ifdef __cplusplus
 }

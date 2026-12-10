@@ -204,6 +204,7 @@ IF(atom_env(0)>0) THEN
       atom_env(i)   = tmp_env(  tmp_ind(i))
       atom_pos(:,i) = tmp_pos(:,tmp_ind(i))
       atom_dis(i)   = tmp_dis(  tmp_ind(i))
+      res_para(i)   = atom_dis(i)   ! keep res[] in the same order as atom_env (was left unsorted)
    ENDDO
    DEALLOCATE(tmp_ind)
    DEALLOCATE(tmp_env)
