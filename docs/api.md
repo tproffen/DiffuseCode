@@ -25,7 +25,11 @@
 
 .. autoclass:: Crystal
    :members: atoms, atom_types, adps, molecules, asymmetric_unit, composition, find_symmetry, positions, cartesian, lattice_vectors, save,
-             export, to_ase, view, volume, a, label
+             export, to_ase, view, volume, a, label, properties, select, set_property
+
+.. autoclass:: Property
+   :members:
+   :undoc-members:
 
 .. autoclass:: StructureView
    :members: show, write_html

@@ -7,7 +7,8 @@ documentation is built, so the output and plots here are real results.
 To run them (and the notebooks ``interactive_plots.ipynb``,
 ``crystals_and_ase.ipynb``, crystals in Python and ASE, and
 ``asymmetric_unit_and_symmetry.ipynb``, crystals from an asymmetric unit and
-finding their symmetry) yourself, copy the
+finding their symmetry, and ``atom_properties.ipynb``, marking and selecting
+atoms by property) yourself, copy the
 folder ``python/examples`` out of your DiffuseCode clone first, for example
 ``cp -r python/examples ~/diffuse-examples``: Jupyter saves a notebook with
 its results, which would change the file in the clone and block ``git pull``.

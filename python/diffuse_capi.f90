@@ -22,7 +22,8 @@ IMPLICIT NONE
 !
 PRIVATE
 !
-INTEGER(C_INT), PARAMETER :: API_VERSION = 5   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites (WP3)
+INTEGER(C_INT), PARAMETER :: API_VERSION = 6   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                                ! 6: properties (WP3)
 !
 CONTAINS
 !
@@ -1146,5 +1147,97 @@ ENDIF
 ok = 0
 !
 END FUNCTION capi_set_molecules
+!
+!*******************************************************************************
+!  Atom properties (WP3)
+!*******************************************************************************
+!
+FUNCTION capi_set_properties(n, prop) BIND(C, NAME='dc_set_properties') RESULT(ok)
+!
+!  Set the property flags of every atom (n = number of atoms), as the
+!  property menu's "set" and "clear" do: only the bits domain, outside,
+!  external, internal, ligand and temp (2..7) may change; normal, molecule
+!  and higher bits must be as DISCUS has them. An atom that gains
+!  "external" gets its local surface normal (surf_set_local); one that
+!  loses it forgets its surface. Returns 0, or -1 (error recorded).
+!
+USE crystal_mod,      ONLY: cr_natoms, cr_prop, cr_surf
+USE prop_para_mod,    ONLY: PROP_DOMAIN, PROP_TEMP, PROP_SURFACE_EXT
+USE surface_func_mod, ONLY: surf_set_local
+USE errlist_mod,      ONLY: ier_num, ier_typ, ier_msg, ER_APPL
+INTEGER(C_INT64_T),                VALUE      :: n
+INTEGER(C_INT),     DIMENSION(n),  INTENT(IN) :: prop
+INTEGER(C_INT) :: ok
+INTEGER :: settable, i
+LOGICAL :: had, has
+!
+ok = -1
+settable = 0
+DO i = PROP_DOMAIN, PROP_TEMP
+   settable = IBSET(settable, i)
+ENDDO
+IF(n /= cr_natoms) THEN
+   ier_num = -6
+   ier_typ = ER_APPL
+   ier_msg(1) = 'dc_set_properties: n is not the number of atoms'
+   CALL errlist_discus
+   RETURN
+ENDIF
+DO i = 1, cr_natoms
+   IF(IAND(prop(i), NOT(settable)) /= IAND(cr_prop(i), NOT(settable))) THEN
+      ier_num = -6
+      ier_typ = ER_APPL
+      WRITE(ier_msg(1), '(a,i0)') 'dc_set_properties: normal/molecule flag changed, atom ', i
+      ier_msg(2) = 'only domain, outside, external, internal, ligand, temp can be set'
+      CALL errlist_discus
+      RETURN
+   ENDIF
+ENDDO
+DO i = 1, cr_natoms
+   had = BTEST(cr_prop(i), PROP_SURFACE_EXT)
+   has = BTEST(prop(i),    PROP_SURFACE_EXT)
+   IF(has .AND. .NOT. had) THEN
+      CALL surf_set_local(i, i)            ! as "property set external" does
+      IF(ier_num /= 0) THEN
+         CALL errlist_discus
+         RETURN
+      ENDIF
+   ELSEIF(had .AND. .NOT. has) THEN
+      IF(ALLOCATED(cr_surf)) cr_surf(:, i) = 0
+   ENDIF
+   cr_prop(i) = prop(i)
+ENDDO
+ok = 0
+!
+END FUNCTION capi_set_properties
+!
+!*******************************************************************************
+!
+FUNCTION capi_select_atoms(mask, n, selected) BIND(C, NAME='dc_select_atoms') RESULT(ok)
+!
+!  Which atoms DISCUS's property selection picks (check_select_status, as
+!  "property present/absent/ignore" in the menus): mask(0) the bits that
+!  count, mask(1) the values they must have. n = number of atoms.
+!  selected(i) = 1 or 0. Returns 0, or -1 for a wrong n.
+!
+USE crystal_mod,     ONLY: cr_natoms, cr_prop
+USE modify_func_mod, ONLY: check_select_status
+INTEGER(C_INT),     DIMENSION(0:1), INTENT(IN)  :: mask
+INTEGER(C_INT64_T),                 VALUE       :: n
+INTEGER(C_INT),     DIMENSION(n),   INTENT(OUT) :: selected
+INTEGER(C_INT) :: ok
+INTEGER :: i
+INTEGER, DIMENSION(0:1) :: m
+!
+ok = -1
+selected = 0
+IF(n /= cr_natoms) RETURN
+m = mask
+DO i = 1, cr_natoms
+   IF(check_select_status(i, .TRUE., cr_prop(i), m)) selected(i) = 1
+ENDDO
+ok = 0
+!
+END FUNCTION capi_select_atoms
 !
 END MODULE diffuse_capi

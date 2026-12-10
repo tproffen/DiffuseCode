@@ -19,7 +19,7 @@ import numpy as np
 
 LIBRARY = {"darwin": "libdiffuse_core.dylib", "win32": "diffuse_core.dll"}.get(
     sys.platform, "libdiffuse_core.so")
-API_VERSION = 5              # DC_API_VERSION in diffuse_core.h
+API_VERSION = 6              # DC_API_VERSION in diffuse_core.h
 ERR_LENGTHS = (4, 45, 560)   # DC_ERR_CLASS_LEN, DC_ERR_TEXT_LEN, DC_ERR_MSGS_LEN
 SPCGR_LEN = 16               # DC_SPCGR_LEN
 NAME_LEN = 4                 # DC_NAME_LEN
@@ -126,6 +126,8 @@ _SIGNATURES = {
     "dc_molecule_size": ([_P(_i64), _P(_i32), _P(_i64)], None),
     "dc_get_molecules": ([_i64, _i64, _i32a, _i32a, _i32a, _i32a], _i32),
     "dc_set_molecules": ([_i64, _i64, _i32a, _i32a, _i32a], _i32),
+    "dc_set_properties": ([_i64, _i32a], _i32),
+    "dc_select_atoms": ([_i32a, _i64, _i32a], _i32),
 }
 
 
@@ -358,3 +360,19 @@ class CtypesCore:
         lengths = np.ascontiguousarray(lengths, dtype=np.int32)
         atoms = np.ascontiguousarray(atoms, dtype=np.int32)
         return self._lib.dc_set_molecules(len(types), len(atoms), types, lengths, atoms) == 0
+
+    # -- atom properties -----------------------------------------------------
+    def set_properties(self, properties) -> bool:
+        """Set the property flags of every atom (bits 2..7 may change).
+        False on a DISCUS error."""
+        prop = np.ascontiguousarray(properties, dtype=np.int32)
+        return self._lib.dc_set_properties(len(prop), prop) == 0
+
+    def select_atoms(self, mask: int, values: int) -> np.ndarray:
+        """Which atoms DISCUS's property selection picks: the bits in
+        ``mask`` must have the values in ``values``. Boolean, per atom."""
+        n = self.crystal_size()[0]
+        out = np.zeros(n, np.int32)
+        if self._lib.dc_select_atoms(np.array([mask, values], np.int32), n, out):
+            raise RuntimeError("dc_select_atoms: the number of atoms changed")
+        return out.astype(bool)
