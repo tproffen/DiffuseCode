@@ -280,14 +280,8 @@ def crystal_from_cif(source, *, block: str | None = None, supercell=(1, 1, 1),
     >>> import diffuse as dc
     >>> cr = dc.crystal_from_cif("anatase.cif", supercell=(4, 4, 2))  # doctest: +SKIP
     """
-    try:
-        import gemmi
-    except ImportError as err:
-        raise ImportError("crystal_from_cif needs gemmi: pip install gemmi") from err
-    lattice, space_group, origin, sites = _read_cif(gemmi, source, block)
-    return crystal_from_sites(lattice, space_group, sites, origin_choice=origin,
-                              supercell=supercell, occupancy=occupancy,
-                              tolerance=tolerance, merge_types=merge_types)
+    return Structure.from_cif(source, block=block).build(
+        supercell, occupancy=occupancy, tolerance=tolerance, merge_types=merge_types)
 
 
 def _read_cif(gemmi, source, block_name):
@@ -346,3 +340,324 @@ def _read_cif(gemmi, source, block_name):
             sites.append(Site(name, x, y, z, b=_U_TO_B * site.u_iso, occupancy=site.occ,
                               label=site.label))
     return lattice, sg.short_name(), origin, sites
+
+
+# ----------------------------------------------------------------------------
+# The asymmetric unit as an object
+# ----------------------------------------------------------------------------
+@dataclass
+class Structure:
+    """An asymmetric unit: lattice, space group and sites.
+
+    The editable, crystallographic description of a structure, kept in
+    Python. :meth:`build` lets DISCUS expand it into a :class:`Crystal`
+    (:func:`crystal_from_sites`); :meth:`from_cif` and :meth:`to_cif` read
+    and write CIF through gemmi; :meth:`Crystal.find_symmetry` finds it for
+    a crystal given atom by atom.
+
+    Parameters
+    ----------
+    lattice : sequence of 6 float
+        ``(a, b, c, alpha, beta, gamma)`` in Å and degrees.
+    space_group : str
+        Hermann-Mauguin symbol as DISCUS knows it, for example ``"I41/amd"``.
+    sites : list of Site
+        The asymmetric unit.
+    origin_choice : int, optional
+        1 (default) or 2.
+    setting : str, optional
+        Axis setting of an orthorhombic group, default ``"abc"``.
+
+    Examples
+    --------
+    >>> import diffuse as dc
+    >>> s = dc.Structure((3.785, 3.785, 9.514, 90, 90, 90), "I41/amd",
+    ...                  [dc.Site("TI4+", 0, 0, 0, b=0.4), dc.Site("O2-", 0, 0, 0.2081, b=0.6)])
+    >>> cr = s.build((4, 4, 2))  # doctest: +SKIP
+    >>> text = s.to_cif()  # doctest: +SKIP
+    """
+
+    lattice: tuple
+    space_group: str
+    sites: list
+    origin_choice: int = 1
+    setting: str = "abc"
+
+    def __post_init__(self):
+        self.lattice = tuple(float(v) for v in self.lattice)
+        if len(self.lattice) != 6:
+            raise ValueError("lattice must be (a, b, c, alpha, beta, gamma)")
+        self.sites = list(self.sites)
+        if not all(isinstance(s, Site) for s in self.sites):
+            raise ValueError("sites must be dc.Site objects")
+        self.space_group = str(self.space_group).strip()
+
+    def __repr__(self) -> str:
+        cell = ", ".join(f"{v:g}" for v in self.lattice)
+        extra = f", origin_choice={self.origin_choice}" if self.origin_choice != 1 else ""
+        extra += f", setting='{self.setting}'" if self.setting != "abc" else ""
+        return (f"Structure(lattice=({cell}), space_group='{self.space_group}'{extra}, "
+                f"sites=[{', '.join(s.name for s in self.sites)}])")
+
+    def build(self, supercell=(1, 1, 1), *, merge_types: bool = False,
+              tolerance: float = 1e-5, occupancy: str = "keep"):
+        """Let DISCUS expand the asymmetric unit into a crystal.
+
+        Parameters
+        ----------
+        supercell, merge_types, tolerance, occupancy
+            As for :func:`crystal_from_sites`.
+
+        Returns
+        -------
+        Crystal
+        """
+        return crystal_from_sites(self.lattice, self.space_group, self.sites,
+                                  origin_choice=self.origin_choice, setting=self.setting,
+                                  supercell=supercell, merge_types=merge_types,
+                                  tolerance=tolerance, occupancy=occupancy)
+
+    @classmethod
+    def from_cif(cls, source, *, block: str | None = None) -> "Structure":
+        """Read the asymmetric unit of a CIF (file or text) through gemmi.
+
+        See :func:`crystal_from_cif` for how the names, displacement
+        parameters and the origin choice are taken.
+
+        Returns
+        -------
+        Structure
+        """
+        try:
+            import gemmi
+        except ImportError as err:
+            raise ImportError("Structure.from_cif needs gemmi: pip install gemmi") from err
+        lattice, space_group, origin, sites = _read_cif(gemmi, source, block)
+        return cls(lattice, space_group, sites, origin_choice=origin)
+
+    def to_cif(self, path=None, *, name: str = "diffuse") -> str:
+        """Write the asymmetric unit as a CIF, through gemmi.
+
+        Parameters
+        ----------
+        path : str or os.PathLike, optional
+            File to write; the text is returned either way.
+        name : str, optional
+            The data block name. Default ``"diffuse"``.
+
+        Returns
+        -------
+        str
+            The CIF: cell, space group (H-M symbol, Hall symbol and the
+            operations), and per site label, type symbol, coordinates,
+            occupancy and U_iso, with the anisotropic U where given.
+
+        Raises
+        ------
+        ImportError
+            If gemmi is not installed.
+        DiffuseError
+            If gemmi does not know the space group, or the setting is not
+            ``"abc"`` (give the space group by its name in that setting).
+        """
+        try:
+            import gemmi
+        except ImportError as err:
+            raise ImportError("Structure.to_cif needs gemmi: pip install gemmi") from err
+        if self.setting != "abc":
+            raise DiffuseError("to_cif writes the standard setting only; give the space "
+                               "group by its name in the other setting instead")
+        sg = _gemmi_spacegroup(gemmi, self.space_group, self.origin_choice)
+        st = gemmi.SmallStructure()
+        st.name = name
+        st.cell = gemmi.UnitCell(*self.lattice)
+        st.spacegroup_hm = sg.xhm()
+        st.spacegroup_hall = sg.hall
+        st.spacegroup_number = sg.number
+        used: set = set()
+        for i, s in enumerate(self.sites, 1):
+            site = gemmi.SmallStructure.Site()
+            element = _element_of(s.name)
+            label = s.label or f"{element}{i}"
+            while label in used:
+                label += "_"
+            used.add(label)
+            site.label = label
+            site.type_symbol = s.name[0] + s.name[1:].lower()
+            site.element = gemmi.Element(element)
+            site.fract = gemmi.Fractional(s.x, s.y, s.z)
+            site.occ = s.occupancy
+            if s.u_aniso is not None:
+                u11, u22, u33, u23, u13, u12 = s.u_aniso
+                site.aniso = gemmi.SMat33d(u11, u22, u33, u12, u13, u23)
+                site.u_iso = (u11 + u22 + u33) / 3.0       # informative only
+            else:
+                site.u_iso = s.b_iso / _U_TO_B
+            st.add_site(site)
+        st.setup_cell_images()
+        block = st.make_cif_block()
+        ops = block.init_loop("_space_group_symop_", ["operation_xyz"])
+        for op in sg.operations():
+            ops.add_row([gemmi.cif.quote(op.triplet())])
+        text = block.as_string()
+        if path is not None:
+            Path(path).expanduser().write_text(text)
+        return text
+
+
+def _element_of(name: str) -> str:
+    """'TI4+' -> 'Ti'."""
+    letters = "".join(ch for ch in name if ch.isalpha())[:2]
+    if len(letters) == 2 and letters.title() not in _ELEMENTS:
+        letters = letters[0]
+    return letters.title()
+
+
+_ELEMENTS = set("""H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu
+Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm
+Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np
+Pu Am Cm Bk Cf Es Fm Md No Lr D""".split())
+
+
+def _gemmi_spacegroup(gemmi, symbol: str, origin: int):
+    """gemmi's space group for a DISCUS symbol and origin choice."""
+    sym = symbol.strip()
+    sg = None
+    if origin == 2:
+        sg = gemmi.find_spacegroup_by_name(sym + ":2")
+    if sg is None:
+        sg = gemmi.find_spacegroup_by_name(sym if ":" in sym or origin == 2 else sym + ":1") \
+            or gemmi.find_spacegroup_by_name(sym)
+    if sg is None:
+        raise DiffuseError(f"gemmi does not know the space group {symbol!r}")
+    return sg
+
+
+# ----------------------------------------------------------------------------
+# Finding the symmetry of a crystal (spglib)
+# ----------------------------------------------------------------------------
+def _cif_u_to_cart(lattice_rows: np.ndarray, u6) -> np.ndarray:
+    """U (CIF convention, on the axes scaled by |a*|, |b*|, |c*|) as a
+    Cartesian 3x3 tensor; lattice vectors as rows."""
+    a = np.asarray(lattice_rows, dtype=float)
+    n = np.diag(np.linalg.norm(np.linalg.inv(a).T, axis=1))
+    u11, u22, u33, u23, u13, u12 = u6
+    u = np.array([[u11, u12, u13], [u12, u22, u23], [u13, u23, u33]])
+    return a.T @ n @ u @ n @ a
+
+
+def _cart_to_cif_u(lattice_rows: np.ndarray, ucart: np.ndarray) -> tuple:
+    a = np.asarray(lattice_rows, dtype=float)
+    n_inv = np.diag(1.0 / np.linalg.norm(np.linalg.inv(a).T, axis=1))
+    ai = np.linalg.inv(a)
+    u = n_inv @ ai.T @ ucart @ ai @ n_inv
+    return (u[0, 0], u[1, 1], u[2, 2], u[1, 2], u[0, 2], u[0, 1])
+
+
+def _cell_parameters(rows: np.ndarray) -> tuple:
+    """(a, b, c, alpha, beta, gamma) of lattice vectors (rows), with lengths
+    and angles that are equal to rounding made exactly equal, and angles of
+    90 and 120 degrees exact (DISCUS compares them exactly)."""
+    a, b, c = (float(np.linalg.norm(v)) for v in rows)
+
+    def angle(u, v):
+        return float(np.degrees(np.arccos(np.clip(u @ v / np.linalg.norm(u) / np.linalg.norm(v),
+                                                  -1, 1))))
+    al, be, ga = angle(rows[1], rows[2]), angle(rows[0], rows[2]), angle(rows[0], rows[1])
+    lengths, angles = [a, b, c], [al, be, ga]
+    for i in range(3):
+        for j in range(i):
+            if abs(lengths[i] - lengths[j]) < 1e-8 * lengths[j]:
+                lengths[i] = lengths[j]
+            if abs(angles[i] - angles[j]) < 1e-6:
+                angles[i] = angles[j]
+    angles = [90.0 if abs(x - 90) < 1e-6 else 120.0 if abs(x - 120) < 1e-6 else x for x in angles]
+    return tuple(lengths) + tuple(angles)
+
+
+def _spglib_dataset(spglib, cell, symprec, angle_tolerance):
+    """spglib's dataset, or None; quiet about spglib's change of error
+    handling (2.5: a warning, later: an exception)."""
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        try:
+            return spglib.get_symmetry_dataset(cell, symprec=symprec,
+                                               angle_tolerance=angle_tolerance)
+        except Exception as err:                    # spglib.error.SpglibError
+            if type(err).__name__ == "SpglibError":
+                return None
+            raise
+
+
+def find_symmetry(crystal, *, symprec: float = 1e-3, angle_tolerance: float = -1.0) -> Structure:
+    """Space group and asymmetric unit of a periodic crystal, found by spglib.
+
+    See :meth:`Crystal.find_symmetry`.
+    """
+    try:
+        import spglib
+    except ImportError as err:
+        raise ImportError("find_symmetry needs spglib: pip install spglib "
+                          "(or pip install .[symmetry])") from err
+    from .crystal import _ensure_loaded
+
+    _ensure_loaded(crystal)
+    core = session()._c
+    pos, types, _prop, _mole = core.atoms()
+    names, b_iso, occ = core.atom_types()
+    type_anis = core.type_anis()
+    _lat, _sg, cells, per_cell = core.cell()
+    if len(pos) != int(np.prod(cells)) * per_cell:
+        raise DiffuseError("find_symmetry needs a periodic crystal: whole unit cells "
+                           f"({len(pos)} atoms in {cells} cells of {per_cell})")
+    keep = types > 0                                   # vacancies are left out
+    if not np.any(keep):
+        raise DiffuseError("the crystal has no atoms")
+    uij, _prin, index = core.adps()
+    adps = uij[index - 1] if len(uij) else np.zeros((len(pos), 6))
+    unit = crystal.lattice_vectors()
+    super_rows = unit * np.asarray(cells, dtype=float)[:, None]
+    frac = np.mod(pos[keep] / np.asarray(cells, dtype=float), 1.0)
+    # Atoms are told apart by name, B and occupancy: DISCUS may give atoms of
+    # one site several types (one per tensor), which are equivalent here.
+    classes: dict = {}
+    of_type = np.array([classes.setdefault((str(names[t]), float(b_iso[t]), float(occ[t])),
+                                           len(classes) + 1) for t in range(len(names))])
+    numbers = of_type[types[keep]]
+    first_type = {c: t for t, c in reversed(list(enumerate(of_type)))}
+    aniso_class = {c: bool(np.any(type_anis[of_type == c][:, 1:])) for c in classes.values()}
+    data = _spglib_dataset(spglib, (super_rows, frac, numbers), symprec, angle_tolerance)
+    if data is None:
+        raise DiffuseError("spglib found no symmetry (try a larger symprec)")
+    std_rows = np.asarray(data.std_lattice)
+    std_pos = np.mod(np.asarray(data.std_positions), 1.0)
+    std_types = np.asarray(data.std_types)
+    # The orbits of the standardised cell
+    std_data = _spglib_dataset(spglib, (std_rows, std_pos, std_types), symprec, angle_tolerance)
+    if std_data is None:
+        raise DiffuseError("spglib could not analyse its own standard cell")
+    reps = sorted(set(int(e) for e in std_data.equivalent_atoms),
+                  key=lambda i: (int(std_types[i]), i))
+    # Each atom of the standard cell came from an input atom (the same
+    # atom of the primitive cell); its tensor turns with the cell.
+    to_prim = np.asarray(data.mapping_to_primitive)
+    std_to_prim = np.asarray(data.std_mapping_to_primitive)
+    rot = np.asarray(data.std_rotation_matrix)
+    kept_adps = adps[keep]
+    sites = []
+    for i in reps:
+        cls = int(std_types[i])
+        t = first_type[cls]
+        x, y, z = (float(v) for v in np.round(std_pos[i], 10) % 1.0)
+        if aniso_class[cls]:
+            j = int(np.flatnonzero(to_prim == std_to_prim[i])[0])
+            ucart = rot @ _cif_u_to_cart(unit, kept_adps[j]) @ rot.T
+            u = tuple(float(v) for v in np.round(_cart_to_cif_u(std_rows, ucart), 12))
+            sites.append(Site(str(names[t]), x, y, z, u=u, occupancy=float(occ[t])))
+        else:
+            sites.append(Site(str(names[t]), x, y, z, b=float(b_iso[t]),
+                              occupancy=float(occ[t])))
+    origin = 2 if str(data.choice) == "2" else 1
+    symbol = str(data.international).replace("_", "")
+    return Structure(_cell_parameters(std_rows), symbol, sites, origin_choice=origin)

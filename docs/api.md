@@ -16,12 +16,15 @@
 .. autoclass:: Site
    :members: position, b_iso, u_aniso
 
+.. autoclass:: Structure
+   :members: build, from_cif, to_cif
+
 .. autofunction:: make_crystal
 
 .. autofunction:: from_ase
 
 .. autoclass:: Crystal
-   :members: atoms, atom_types, adps, molecules, asymmetric_unit, composition, positions, cartesian, lattice_vectors, save,
+   :members: atoms, atom_types, adps, molecules, asymmetric_unit, composition, find_symmetry, positions, cartesian, lattice_vectors, save,
              export, to_ase, view, volume, a, label
 
 .. autoclass:: StructureView

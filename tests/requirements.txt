@@ -2,6 +2,7 @@
 # the system or your environment). gemmi gives independent crystallographic
 # references: space-group operations and International Tables form factors.
 gemmi>=0.6
+spglib>=2.0                      # Crystal.find_symmetry() (optional for users)
 py3Dmol                          # Crystal.view() (a dependency of the package)
 ase                              # Crystal.to_ase(), dc.from_ase() (a dependency too)
 tomli; python_version < "3.11"   # reads tests/manifest.toml on Python 3.10

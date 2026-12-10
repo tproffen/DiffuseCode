@@ -18,11 +18,11 @@ from .crystal import Crystal, StructureView, from_ase, make_crystal, read_struct
 from .fourier import FourierMap, fourier
 from .pdf import PDFPattern, pdf
 from .powder import PowderPattern, powder
-from .sites import Site, crystal_from_cif, crystal_from_sites
+from .sites import Site, Structure, crystal_from_cif, crystal_from_sites
 
 __all__ = [
     "Crystal", "DiffuseError", "FourierMap", "MacroError", "PDFPattern",
-    "PowderPattern", "Session", "Site", "StructureView",
+    "PowderPattern", "Session", "Site", "Structure", "StructureView",
     "crystal_from_cif", "crystal_from_sites", "fourier", "from_ase", "make_crystal", "pdf", "powder", "read_structure", "reset", "run_macro", "seed",
     "session",
 ]
