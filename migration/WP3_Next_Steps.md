@@ -27,9 +27,10 @@ is finished.
   (`structur.f90`), shared by both. Tests: `tests/python/test_wp3_sites.py`.
 
 **Next, in this order** (details in the sections below):
-1. ~~`crystal_from_sites`~~ (done). Its stage B: a `dc.Structure`
-   object (asymmetric unit with `build`, `from_cif`, `to_cif`) and
-   `Crystal.find_symmetry()` through spglib (section 1, "Points to settle").
+1. ~~`crystal_from_sites`~~ and its stage B (done): `dc.Structure`
+   (`build`, `from_cif`, `to_cif` through gemmi) and
+   `Crystal.find_symmetry()` through spglib (optional dependency, extra
+   `symmetry`); notebook `python/examples/asymmetric_unit_and_symmetry.ipynb`.
 2. `cut()`, `replace()`, `remove()`, `thermal_displacements()`, then the
    chem analysis (section 3).
 3. The option E pilot with benchmarks (section 2).
@@ -49,6 +50,8 @@ is finished.
   declaration in `diffuse_core.h`, an entry in `_SIGNATURES` in `_core.py`,
   a call in `tests/python/test_capi.py` (a wrong signature crashes rather
   than raising), and the API version raised in all three places.
+* Each new feature gets a notebook in `python/examples/` that shows it
+  (Thomas, Dec 2026), committed without outputs.
 * Every behaviour change is checked against DISCUS doing the same from a
   file (round trips, identical calculations); bugs found go in as strict
   xfail tests.
@@ -109,7 +112,11 @@ its own atom type, as in a `.cell` file without types in its header
 (`merge_types=True` merges equal ones); occupancies are kept by default
 (`read cell` clears them); the supercell is centred as `read cell` does it;
 a CIF with only an H-M symbol is read in origin choice 1, as DISCUS does;
-molecules in the asymmetric unit are not taken yet. The text below is the
+molecules in the asymmetric unit are not taken yet. **Stage B done** too:
+`dc.Structure` and `Crystal.find_symmetry()` (spglib; atoms are told apart
+by name, B and occupancy; tensors are turned into spglib's standard cell;
+tests in `tests/python/test_wp3_structure_symmetry.py`, where the golden
+structures built back must give the same interatomic distances). The text below is the
 original plan.
 
 ### What it is

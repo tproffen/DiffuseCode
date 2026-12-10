@@ -24,7 +24,8 @@ dependencies = ["numpy", "matplotlib", "py3Dmol", "ase"]   # plot(), Crystal.vie
 
 [project.optional-dependencies]
 plot = []                        # kept so that "pip install .[plot]" still works
-test = ["pytest", "matplotlib", "gemmi>=0.6", "tomli; python_version < '3.11'"]
+test = ["pytest", "matplotlib", "gemmi>=0.6", "spglib>=2.0", "tomli; python_version < '3.11'"]
+symmetry = ["spglib>=2.0", "gemmi>=0.6"]   # Crystal.find_symmetry(), Structure.from_cif/to_cif
 jupyter = ["jupyterlab", "ipympl"]  # interactive plots: %matplotlib widget
 docs = ["sphinx>=7.2", "myst-parser>=2.0", "pydata-sphinx-theme>=0.15", "sphinx-gallery>=0.15", "matplotlib"]
 

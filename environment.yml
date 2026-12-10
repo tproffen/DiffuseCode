@@ -34,3 +34,4 @@ dependencies:
   # tests (optional)
   - pytest
   - gemmi
+  - spglib        # Crystal.find_symmetry() (optional)

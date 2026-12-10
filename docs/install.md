@@ -35,7 +35,8 @@ the package (or add it to `~/.bashrc`). Keeping the environment outside the
 DiffuseCode folder means a fresh clone or `git clean` does not touch it.
 
 This also installs NumPy, matplotlib and py3Dmol (3D views of structures). Use `.[test]` for what the tests
-need, `.[docs]` for the documentation tools. The build takes a few minutes. Set
+need, `.[docs]` for the documentation tools, `.[symmetry]` for spglib and gemmi
+(`Crystal.find_symmetry()`, CIF reading and writing through `dc.Structure`). The build takes a few minutes. Set
 `CMAKE_BUILD_PARALLEL_LEVEL` to the number of CPU cores to make it faster,
 for example `CMAKE_BUILD_PARALLEL_LEVEL=4 pip install .`.
 

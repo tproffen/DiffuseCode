@@ -223,6 +223,61 @@ class Crystal:
                             occupancy=float(occ[t]), label=label))
         return out
 
+    def find_symmetry(self, *, symprec: float = 1e-3, angle_tolerance: float = -1.0):
+        """Find the space group and asymmetric unit of this crystal (spglib).
+
+        For a crystal known atom by atom, for example from ASE, a relaxation
+        or :func:`make_crystal` in P1. spglib looks at the whole periodic
+        crystal (every unit cell) and returns its standard description:
+        the conventional cell, the space group in its standard setting and
+        one site per orbit.
+
+        Parameters
+        ----------
+        symprec : float, optional
+            Distance tolerance in Å for two atoms to count as equivalent.
+            Default 1e-3.
+        angle_tolerance : float, optional
+            Angle tolerance in degrees; -1 (default) lets spglib choose.
+
+        Returns
+        -------
+        Structure
+            Lattice, space group (Hermann-Mauguin symbol as DISCUS knows it,
+            with the origin choice spglib uses), and per site the name, B or
+            the anisotropic tensor (turned into the new cell), and
+            occupancy of its atom type. ``structure.build(...)`` gives the
+            crystal back from DISCUS.
+
+        Raises
+        ------
+        ImportError
+            If spglib is not installed (``pip install spglib``, or
+            ``pip install .[symmetry]``).
+        DiffuseError
+            If the crystal is not made of whole unit cells (a nanoparticle,
+            a crystal with atoms removed), or spglib finds no symmetry.
+
+        Notes
+        -----
+        Atoms are told apart by name, B and occupancy, not by their tensors,
+        which differ between equivalent atoms (DISCUS may hold one atom type
+        per tensor). Vacancies
+        are left out. The standard cell may be another cell than DISCUS's
+        (a conventional cell instead of a primitive one, axes in another
+        order) and its origin may differ.
+
+        Examples
+        --------
+        >>> import diffuse as dc
+        >>> from ase.build import bulk
+        >>> cr = dc.from_ase(bulk("Si", "diamond", a=5.431, cubic=True) * 2)  # doctest: +SKIP
+        >>> cr.find_symmetry()  # doctest: +SKIP
+        Structure(lattice=(5.431, 5.431, 5.431, 90, 90, 90), space_group='Fd-3m', sites=[SI])
+        """
+        from .sites import find_symmetry
+        return find_symmetry(self, symprec=symprec, angle_tolerance=angle_tolerance)
+
     def composition(self, *, fractions: bool = False,
                     include_vacancies: bool = False) -> dict:
         """Atoms per name in the whole crystal.
