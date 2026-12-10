@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
@@ -36,10 +36,10 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -889,6 +889,94 @@ right-handed set.</p>
 <dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.save" title="Link to this definition">#</a></dt>
+<dd><p>Save the crystal in DISCUS’s own format.</p>
+<p>Everything DISCUS holds about the crystal is written: cell, space
+group, atom types with B, occupancy and anisotropic ADPs, every atom
+with its property flags, molecules, and the number of unit cells.
+<a class="reference internal" href="#diffuse.read_structure" title="diffuse.read_structure"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_structure()</span></code></a> reads the file back.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – Output file. <code class="docutils literal notranslate"><span class="pre">.stru</span></code> (text, the default) or <code class="docutils literal notranslate"><span class="pre">.h5</span></code> /
+<code class="docutils literal notranslate"><span class="pre">.hdf5</span></code> (DISCUS’s NeXus-like binary format, compact for large
+crystals, also read by RMCProfile, Yell and Scatty).</p></li>
+<li><p><strong>format</strong> (<em>{&quot;stru&quot;</em><em>, </em><em>&quot;nexus&quot;}</em><em>, </em><em>optional</em>) – Instead of the suffix.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>pathlib.Path</em> – The file written.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A known DISCUS limitation: atom types that differ only in their
+symmetry-rotated displacement tensors are told apart when saved but
+not when read back (all atoms of a name then get the first type’s
+tensor). Crystals with isotropic or unrotated tensors read back
+exactly.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"anatase.cif"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"anatase_442.stru"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"anatase_442.stru"</span><span class="p">)</span><span class="o">.</span><span class="n">natoms</span>
+<span class="go">384</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.export">
+<span class="sig-name descname"><span class="pre">export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'average'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">shelx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.export"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.export" title="Link to this definition">#</a></dt>
+<dd><p>Write the crystal for another program (DISCUS <code class="docutils literal notranslate"><span class="pre">export</span></code>).</p>
+<p>All formats hold every atom of the crystal; the whole crystal is one
+cell (a supercell of 4 x 4 x 2 unit cells is written as one cell of
+that size), except Scatty, which keeps the unit cell and the number
+of cells.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – Output file; the suffix picks the format: <code class="docutils literal notranslate"><span class="pre">.cif</span></code>, <code class="docutils literal notranslate"><span class="pre">.ins</span></code>
+(SHELX), <code class="docutils literal notranslate"><span class="pre">.rmc6f</span></code> (RMCProfile), <code class="docutils literal notranslate"><span class="pre">.vasp</span></code> / <code class="docutils literal notranslate"><span class="pre">.poscar</span></code> or a
+file named <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> (VASP).</p></li>
+<li><p><strong>format</strong> (<em>{&quot;cif&quot;</em><em>, </em><em>&quot;shelx&quot;</em><em>, </em><em>&quot;rmcprofile&quot;</em><em>, </em><em>&quot;vasp&quot;</em><em>, </em><em>&quot;scatty&quot;}</em><em>, </em><em>optional</em>) – Instead of the suffix; Scatty needs it (its files end in
+<code class="docutils literal notranslate"><span class="pre">_atoms_01.txt</span></code>).</p></li>
+<li><p><strong>space_group</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – CIF only: <code class="docutils literal notranslate"><span class="pre">&quot;P1&quot;</span></code> (default, every atom listed) or
+<code class="docutils literal notranslate"><span class="pre">&quot;original&quot;</span></code>, the crystal’s space group, meant for a crystal
+of one unit cell. Known DISCUS bug: with <code class="docutils literal notranslate"><span class="pre">&quot;original&quot;</span></code> the
+file lists every atom of the unit cell together with the
+symmetry operations, so readers generate too many atoms; use
+<code class="docutils literal notranslate"><span class="pre">&quot;P1&quot;</span></code> until this is fixed.</p></li>
+<li><p><strong>version</strong> (<em>{6</em><em>, </em><em>7}</em><em>, </em><em>optional</em>) – RMCProfile file version.</p></li>
+<li><p><strong>site</strong> (<em>{&quot;average&quot;</em><em>, </em><em>&quot;indiv&quot;}</em><em>, </em><em>optional</em>) – Scatty only: sites of the average unit cell, or one per atom.</p></li>
+<li><p><strong>**shelx</strong> – SHELX only: <code class="docutils literal notranslate"><span class="pre">cycles</span></code> (least-squares cycles), <code class="docutils literal notranslate"><span class="pre">force</span></code>
+(bool, allow atoms outside the unit cell), <code class="docutils literal notranslate"><span class="pre">origin</span></code> (“no”,
+“yes” or “shift”: move a centre of symmetry to 0,0,0, which
+changes the crystal), <code class="docutils literal notranslate"><span class="pre">wavelength</span></code> (a symbol such as
+<code class="docutils literal notranslate"><span class="pre">&quot;MOA1&quot;</span></code> or a value in Å).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>pathlib.Path</em> – The file written.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>CIF files hold isotropic displacement parameters (U_iso). The SHELX
+export has a known DISCUS bug (atoms of the whole unit cell together
+with the space-group symmetry); check the file before using it.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"anatase.cif"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"anatase.rmc6f"</span><span class="p">)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -1781,6 +1869,8 @@ concerned).</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.positions"><code class="docutils literal notranslate"><span class="pre">Crystal.positions()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.lattice_vectors"><code class="docutils literal notranslate"><span class="pre">Crystal.lattice_vectors()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.cartesian"><code class="docutils literal notranslate"><span class="pre">Crystal.cartesian()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.save"><code class="docutils literal notranslate"><span class="pre">Crystal.save()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.export"><code class="docutils literal notranslate"><span class="pre">Crystal.export()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.view"><code class="docutils literal notranslate"><span class="pre">Crystal.view()</span></code></a></li>
 </ul>
 </li>
@@ -1890,8 +1980,8 @@ concerned).</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1924,7 +2014,7 @@ concerned).</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

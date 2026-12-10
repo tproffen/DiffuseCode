@@ -25,8 +25,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
@@ -35,10 +35,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -507,7 +507,25 @@
 <span class="c1"># Files that DISCUS reads as an asymmetric unit (then applies the space</span>
 <span class="c1"># group and builds the supercell) and files it reads as a whole crystal.</span>
 <span class="n">_CELL_SUFFIXES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".cell"</span><span class="p">,</span> <span class="s2">".cif"</span><span class="p">}</span>
-<span class="n">_STRU_SUFFIXES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".stru"</span><span class="p">}</span>
+<span class="n">_STRU_SUFFIXES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".stru"</span><span class="p">,</span> <span class="s2">".h5"</span><span class="p">,</span> <span class="s2">".hdf5"</span><span class="p">}</span>     <span class="c1"># .h5/.hdf5: DISCUS's NeXus-like format</span>
+
+<span class="c1"># Crystal.save: DISCUS's own formats, by file suffix</span>
+<span class="n">_SAVE_FORMATS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".stru"</span><span class="p">:</span> <span class="s2">"stru"</span><span class="p">,</span> <span class="s2">".h5"</span><span class="p">:</span> <span class="s2">"nexus"</span><span class="p">,</span> <span class="s2">".hdf5"</span><span class="p">:</span> <span class="s2">"nexus"</span><span class="p">}</span>
+<span class="c1"># Crystal.export: other programs' formats (DISCUS "export"), by file suffix</span>
+<span class="n">_EXPORT_FORMATS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".cif"</span><span class="p">:</span> <span class="s2">"cif"</span><span class="p">,</span> <span class="s2">".ins"</span><span class="p">:</span> <span class="s2">"shelx"</span><span class="p">,</span> <span class="s2">".rmc6f"</span><span class="p">:</span> <span class="s2">"rmcprofile"</span><span class="p">,</span>
+                   <span class="s2">".vasp"</span><span class="p">:</span> <span class="s2">"vasp"</span><span class="p">,</span> <span class="s2">".poscar"</span><span class="p">:</span> <span class="s2">"vasp"</span><span class="p">}</span>
+<span class="n">_EXPORT_SUFFIX</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cif"</span><span class="p">:</span> <span class="s2">".cif"</span><span class="p">,</span> <span class="s2">"shelx"</span><span class="p">:</span> <span class="s2">".ins"</span><span class="p">,</span> <span class="s2">"rmcprofile"</span><span class="p">:</span> <span class="s2">".rmc6f"</span><span class="p">}</span>  <span class="c1"># DISCUS adds these</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_output_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An absolute output path whose name DISCUS's command line can take."""</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">ch</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s1">',"</span><span class="se">\'</span><span class="s1">'</span> <span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DISCUS cannot write a file named </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> "</span>
+                         <span class="s2">"(no commas or quotes in the name)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"folder </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="si">}</span><span class="s2"> does not exist"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span>
 
 
 <div class="viewcode-block" id="Crystal">
@@ -723,6 +741,160 @@
 <span class="w">        </span><span class="sd">"""Atom positions in Å, shape (natoms, 3), in the orientation of</span>
 <span class="sd">        :meth:`lattice_vectors`."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">positions</span><span class="p">()</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">lattice_vectors</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Crystal.save">
+<a class="viewcode-back" href="../../api.html#diffuse.Crystal.save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Save the crystal in DISCUS's own format.</span>
+
+<span class="sd">        Everything DISCUS holds about the crystal is written: cell, space</span>
+<span class="sd">        group, atom types with B, occupancy and anisotropic ADPs, every atom</span>
+<span class="sd">        with its property flags, molecules, and the number of unit cells.</span>
+<span class="sd">        :func:`read_structure` reads the file back.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str or os.PathLike</span>
+<span class="sd">            Output file. ``.stru`` (text, the default) or ``.h5`` /</span>
+<span class="sd">            ``.hdf5`` (DISCUS's NeXus-like binary format, compact for large</span>
+<span class="sd">            crystals, also read by RMCProfile, Yell and Scatty).</span>
+<span class="sd">        format : {"stru", "nexus"}, optional</span>
+<span class="sd">            Instead of the suffix.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pathlib.Path</span>
+<span class="sd">            The file written.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        A known DISCUS limitation: atom types that differ only in their</span>
+<span class="sd">        symmetry-rotated displacement tensors are told apart when saved but</span>
+<span class="sd">        not when read back (all atoms of a name then get the first type's</span>
+<span class="sd">        tensor). Crystals with isotropic or unrotated tensors read back</span>
+<span class="sd">        exactly.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; cr = dc.read_structure("anatase.cif", supercell=(4, 4, 2))  # doctest: +SKIP</span>
+<span class="sd">        &gt;&gt;&gt; cr.save("anatase_442.stru")  # doctest: +SKIP</span>
+<span class="sd">        &gt;&gt;&gt; dc.read_structure("anatase_442.stru").natoms  # doctest: +SKIP</span>
+<span class="sd">        384</span>
+<span class="sd">        """</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_output_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="nb">format</span> <span class="ow">or</span> <span class="n">_SAVE_FORMATS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="s2">"stru"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"stru"</span><span class="p">,</span> <span class="s2">"nexus"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"save writes 'stru' or 'nexus' (use export() for </span><span class="si">{</span><span class="n">fmt</span><span class="si">!r}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="n">_ensure_loaded</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"discus"</span><span class="p">,</span> <span class="s2">"  save"</span><span class="p">,</span> <span class="s2">"    reset"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"    outfile </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"nexus"</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"    format nexus"</span><span class="p">)</span>
+        <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"    write all"</span><span class="p">,</span> <span class="s2">"    run"</span><span class="p">,</span> <span class="s2">"  exit"</span><span class="p">,</span> <span class="s2">"exit"</span><span class="p">]</span>
+        <span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="n">cwd</span><span class="o">=</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DISCUS did not write </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+
+
+<div class="viewcode-block" id="Crystal.export">
+<a class="viewcode-back" href="../../api.html#diffuse.Crystal.export">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">space_group</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"P1"</span><span class="p">,</span>
+               <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="n">site</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"average"</span><span class="p">,</span> <span class="o">**</span><span class="n">shelx</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write the crystal for another program (DISCUS ``export``).</span>
+
+<span class="sd">        All formats hold every atom of the crystal; the whole crystal is one</span>
+<span class="sd">        cell (a supercell of 4 x 4 x 2 unit cells is written as one cell of</span>
+<span class="sd">        that size), except Scatty, which keeps the unit cell and the number</span>
+<span class="sd">        of cells.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str or os.PathLike</span>
+<span class="sd">            Output file; the suffix picks the format: ``.cif``, ``.ins``</span>
+<span class="sd">            (SHELX), ``.rmc6f`` (RMCProfile), ``.vasp`` / ``.poscar`` or a</span>
+<span class="sd">            file named ``POSCAR`` (VASP).</span>
+<span class="sd">        format : {"cif", "shelx", "rmcprofile", "vasp", "scatty"}, optional</span>
+<span class="sd">            Instead of the suffix; Scatty needs it (its files end in</span>
+<span class="sd">            ``_atoms_01.txt``).</span>
+<span class="sd">        space_group : str, optional</span>
+<span class="sd">            CIF only: ``"P1"`` (default, every atom listed) or</span>
+<span class="sd">            ``"original"``, the crystal's space group, meant for a crystal</span>
+<span class="sd">            of one unit cell. Known DISCUS bug: with ``"original"`` the</span>
+<span class="sd">            file lists every atom of the unit cell together with the</span>
+<span class="sd">            symmetry operations, so readers generate too many atoms; use</span>
+<span class="sd">            ``"P1"`` until this is fixed.</span>
+<span class="sd">        version : {6, 7}, optional</span>
+<span class="sd">            RMCProfile file version.</span>
+<span class="sd">        site : {"average", "indiv"}, optional</span>
+<span class="sd">            Scatty only: sites of the average unit cell, or one per atom.</span>
+<span class="sd">        **shelx</span>
+<span class="sd">            SHELX only: ``cycles`` (least-squares cycles), ``force``</span>
+<span class="sd">            (bool, allow atoms outside the unit cell), ``origin`` ("no",</span>
+<span class="sd">            "yes" or "shift": move a centre of symmetry to 0,0,0, which</span>
+<span class="sd">            changes the crystal), ``wavelength`` (a symbol such as</span>
+<span class="sd">            ``"MOA1"`` or a value in Å).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pathlib.Path</span>
+<span class="sd">            The file written.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        CIF files hold isotropic displacement parameters (U_iso). The SHELX</span>
+<span class="sd">        export has a known DISCUS bug (atoms of the whole unit cell together</span>
+<span class="sd">        with the space-group symmetry); check the file before using it.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; cr = dc.read_structure("anatase.cif", supercell=(4, 4, 2))  # doctest: +SKIP</span>
+<span class="sd">        &gt;&gt;&gt; cr.export("anatase.rmc6f")  # doctest: +SKIP</span>
+<span class="sd">        """</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_output_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="nb">format</span> <span class="ow">or</span> <span class="p">(</span><span class="s2">"vasp"</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"POSCAR"</span> <span class="k">else</span>
+                         <span class="n">_EXPORT_FORMATS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()))</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cif"</span><span class="p">,</span> <span class="s2">"shelx"</span><span class="p">,</span> <span class="s2">"rmcprofile"</span><span class="p">,</span> <span class="s2">"vasp"</span><span class="p">,</span> <span class="s2">"scatty"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot tell the export format of </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: use format= "</span>
+                             <span class="s2">"'cif', 'shelx', 'rmcprofile', 'vasp' or 'scatty'"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">_EXPORT_SUFFIX</span> <span class="ow">and</span> <span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">_EXPORT_SUFFIX</span><span class="p">[</span><span class="n">fmt</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DISCUS writes </span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2"> files with the suffix </span><span class="si">{</span><span class="n">_EXPORT_SUFFIX</span><span class="p">[</span><span class="n">fmt</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"cif"</span><span class="p">:</span>
+            <span class="n">sg</span> <span class="o">=</span> <span class="n">space_group</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+            <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"spcgr:</span><span class="si">{</span><span class="s1">'original'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">sg</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'original'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">sg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"rmcprofile"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">version</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"RMCProfile version must be 6 or 7"</span><span class="p">)</span>
+            <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"version:</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">version</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"scatty"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">site</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"average"</span><span class="p">,</span> <span class="s2">"indiv"</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"site must be 'average' or 'indiv'"</span><span class="p">)</span>
+            <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"site:</span><span class="si">{</span><span class="n">site</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"shelx"</span><span class="p">:</span>
+            <span class="n">unknown</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">shelx</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="s2">"cycles"</span><span class="p">,</span> <span class="s2">"force"</span><span class="p">,</span> <span class="s2">"origin"</span><span class="p">,</span> <span class="s2">"wavelength"</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown SHELX options </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"cycles"</span> <span class="ow">in</span> <span class="n">shelx</span><span class="p">:</span>
+                <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cycle:</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">shelx</span><span class="p">[</span><span class="s1">'cycles'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"force"</span> <span class="ow">in</span> <span class="n">shelx</span><span class="p">:</span>
+                <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"force:</span><span class="si">{</span><span class="s1">'yes'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">shelx</span><span class="p">[</span><span class="s1">'force'</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'no'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"origin"</span> <span class="ow">in</span> <span class="n">shelx</span><span class="p">:</span>
+                <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"origin:</span><span class="si">{</span><span class="n">shelx</span><span class="p">[</span><span class="s1">'origin'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"wavelength"</span> <span class="ow">in</span> <span class="n">shelx</span><span class="p">:</span>
+                <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lambda:</span><span class="si">{</span><span class="n">shelx</span><span class="p">[</span><span class="s1">'wavelength'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">shelx</span> <span class="ow">and</span> <span class="n">fmt</span> <span class="o">!=</span> <span class="s2">"shelx"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">shelx</span><span class="p">)</span><span class="si">}</span><span class="s2"> are SHELX options, not </span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">_ensure_loaded</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">command</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">"export </span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">+</span> <span class="n">options</span><span class="p">)</span>
+        <span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">"discus</span><span class="se">\n</span><span class="s2">  </span><span class="si">{</span><span class="n">command</span><span class="si">}</span><span class="se">\n</span><span class="s2">exit"</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DISCUS did not write </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"shelx"</span> <span class="ow">and</span> <span class="n">shelx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"origin"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"yes"</span><span class="p">,</span> <span class="s2">"shift"</span><span class="p">):</span>
+            <span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">current_crystal</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># DISCUS moved the origin: reload before use</span>
+        <span class="k">return</span> <span class="n">path</span></div>
 
 
 <div class="viewcode-block" id="Crystal.view">
@@ -1238,8 +1410,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1272,7 +1444,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

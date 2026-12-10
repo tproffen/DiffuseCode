@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
@@ -36,10 +36,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -511,6 +511,52 @@
 crystal in DISCUS from an asymmetric unit and a space group given in Python,
 and the option E pilot (a core kernel rebuilt outside Fortran), with its
 benchmarks against the Fortran.</p>
+<section id="handover-start-here-dec-2026">
+<h2>Handover: start here (Dec 2026)<a class="headerlink" href="#handover-start-here-dec-2026" title="Link to this heading">#</a></h2>
+<p>For a new session picking up the migration. Update this section when a step
+is finished.</p>
+<p><strong>Done (all merged into <code class="docutils literal notranslate"><span class="pre">claude-python-app</span></code> unless noted):</strong></p>
+<ul class="simple">
+<li><p>WP0 test baseline, WP1 packaging (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code>, conda, docs online),
+WP2 core (library mode, errors, output capture, reset, random state).</p></li>
+<li><p>Option B: Python reaches DISCUS only through the C interface
+<code class="docutils literal notranslate"><span class="pre">libdiffuse_core</span></code> (<code class="docutils literal notranslate"><span class="pre">python/diffuse_capi.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">diffuse_core.h</span></code>, version 4)
+and ctypes (<code class="docutils literal notranslate"><span class="pre">python/diffuse/_core.py</span></code>); no f2py, one <code class="docutils literal notranslate"><span class="pre">py3</span></code> wheel.</p></li>
+<li><p>WP3 so far: crystal arrays out (<code class="docutils literal notranslate"><span class="pre">atoms</span></code>, <code class="docutils literal notranslate"><span class="pre">atom_types</span></code>, <code class="docutils literal notranslate"><span class="pre">adps</span></code>,
+<code class="docutils literal notranslate"><span class="pre">molecules</span></code>) and in (<code class="docutils literal notranslate"><span class="pre">make_crystal</span></code>, <code class="docutils literal notranslate"><span class="pre">from_ase</span></code>, <code class="docutils literal notranslate"><span class="pre">to_ase</span></code>);
+<code class="docutils literal notranslate"><span class="pre">Crystal.save()</span></code> / <code class="docutils literal notranslate"><span class="pre">export()</span></code> (PR #62, open until merged).</p></li>
+</ul>
+<p><strong>Next, in this order</strong> (details in the sections below):</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crystal_from_sites</span></code> (asymmetric unit + space group from Python, through
+DISCUS’s own symmetry code), with <code class="docutils literal notranslate"><span class="pre">asymmetric_unit()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">composition()</span></code> (section 1, section 3).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cut()</span></code>, <code class="docutils literal notranslate"><span class="pre">replace()</span></code>, <code class="docutils literal notranslate"><span class="pre">remove()</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal_displacements()</span></code>, then the
+chem analysis (section 3).</p></li>
+<li><p>The option E pilot with benchmarks (section 2).</p></li>
+<li><p>WP4: single-crystal Fourier as the first vertical slice.</p></li>
+</ol>
+<p><strong>Watch out for:</strong></p>
+<ul class="simple">
+<li><p>The DISCUS bugs in the table below (crystal I/O). In short: do not trust
+a saved and re-read <code class="docutils literal notranslate"><span class="pre">.stru</span></code> with anisotropic ADPs in a supercell; export
+CIF in P1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dc.session()._c</span></code> (the C interface) acts on whatever crystal DISCUS holds
+<em>now</em>; a <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> method may load another crystal first. In tests, read
+what you need right after loading.</p></li>
+<li><p>A new C function needs: the Fortran in <code class="docutils literal notranslate"><span class="pre">diffuse_capi.f90</span></code>, the
+declaration in <code class="docutils literal notranslate"><span class="pre">diffuse_core.h</span></code>, an entry in <code class="docutils literal notranslate"><span class="pre">_SIGNATURES</span></code> in <code class="docutils literal notranslate"><span class="pre">_core.py</span></code>,
+a call in <code class="docutils literal notranslate"><span class="pre">tests/python/test_capi.py</span></code> (a wrong signature crashes rather
+than raising), and the API version raised in all three places.</p></li>
+<li><p>Every behaviour change is checked against DISCUS doing the same from a
+file (round trips, identical calculations); bugs found go in as strict
+xfail tests.</p></li>
+</ul>
+<p><strong>Environment:</strong> the DiffuseCode cloud environment’s setup script installs
+the compilers, libraries and Python packages and builds DISCUS in
+<code class="docutils literal notranslate"><span class="pre">DiffuseCode/build</span></code> (log in <code class="docutils literal notranslate"><span class="pre">/tmp/diffuse_build.log</span></code>), so the commands in
+<code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code> work at once. If the build failed there, run them by hand.</p>
+</section>
 <section id="where-wp3-stands">
 <h2>Where WP3 stands<a class="headerlink" href="#where-wp3-stands" title="Link to this heading">#</a></h2>
 <p>Through the C interface (<code class="docutils literal notranslate"><span class="pre">python/diffuse_capi.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">python/diffuse_core.h</span></code>,
@@ -544,13 +590,51 @@ version 4; Python in <code class="docutils literal notranslate"><span class="pre
 </div>
 <p>Every direction is checked against DISCUS reading the same data from a file:
 identical arrays in round trips, and identical powder patterns, Fourier maps
-and PDFs. One DISCUS bug was found on the way and is kept as a strict xfail
-test (<code class="docutils literal notranslate"><span class="pre">test_save_and_read_keep_rotated_tensors</span></code>): <code class="docutils literal notranslate"><span class="pre">save</span></code> writes one atom type
-per distinct displacement tensor, but <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> assigns atoms by name, B
-and occupancy, so symmetry-rotated tensors are lost.</p>
+and PDFs. <code class="docutils literal notranslate"><span class="pre">Crystal.save()</span></code> (<code class="docutils literal notranslate"><span class="pre">.stru</span></code>, <code class="docutils literal notranslate"><span class="pre">.h5</span></code>) and <code class="docutils literal notranslate"><span class="pre">Crystal.export()</span></code> (CIF,
+SHELX, RMCProfile, VASP, Scatty) are in place, each tested by reading back
+what it writes (<code class="docutils literal notranslate"><span class="pre">tests/python/test_crystal_save_export.py</span></code>).</p>
+<section id="discus-bugs-found-so-far-crystal-i-o">
+<span id="discus-bugs-found-so-far-crystal-io"></span><h3>DISCUS bugs found so far (crystal I/O)<a class="headerlink" href="#discus-bugs-found-so-far-crystal-i-o" title="Link to this heading">#</a></h3>
+<p>Kept as strict xfail tests (they turn red once fixed), the last one as a
+test that documents the current behaviour.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bug</p></th>
+<th class="head"><p>Effect</p></th>
+<th class="head"><p>Test</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> sets the displacement tensors of the first 5 × (atoms per cell) atoms only (<code class="docutils literal notranslate"><span class="pre">prep_anis</span></code>); later atoms keep tensor 1</p></td>
+<td><p>a saved supercell with anisotropic ADPs reads back with wrong tensors: a Fourier map changes by up to 3 %; isotropic crystals only report it wrong (<code class="docutils literal notranslate"><span class="pre">adps()</span></code>), their calculations use B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_save_anisotropic_supercell</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save</span></code> writes one atom type per distinct tensor, <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> assigns atoms by name, B and occupancy</p></td>
+<td><p>symmetry-rotated tensors are lost (236 of 384 atoms, anatase 4×4×2)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_save_and_read_keep_rotated_tensors</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">cif</span></code> with <code class="docutils literal notranslate"><span class="pre">spcgr:original</span></code> lists the whole unit cell with the space group’s operations</p></td>
+<td><p>readers (DISCUS, gemmi) generate 80 atoms for anatase instead of 12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_export_cif_original_space_group</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">shelx</span></code> writes the whole unit cell but keeps LATT/SYMM and occupancy 0.5</p></td>
+<td><p>re-imported CuO has 32 atoms instead of 8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_shelx_export_import_round_trip</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.cell</span></code> files in the old format read fractions such as 1/3 as 1.</p></td>
+<td><p>silently wrong positions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_cell_legacy_format_misreads_fractions</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dc.make_crystal</span></code> works around the first one. The first two together mean:
+until fixed, keep anisotropic supercells as Python arrays (or as the
+<code class="docutils literal notranslate"><span class="pre">.cell</span></code> file they came from), not as saved <code class="docutils literal notranslate"><span class="pre">.stru</span></code> files.</p>
 <p><code class="docutils literal notranslate"><span class="pre">make_crystal</span></code> takes <strong>every atom</strong>: the space group is recorded (Fourier
 symmetry, export), not applied. That is right for anything built or changed
 in Python, but it leaves out the crystallographer’s usual description.</p>
+</section>
 </section>
 <section id="an-asymmetric-unit-and-a-space-group-from-python">
 <span id="1-an-asymmetric-unit-and-a-space-group-from-python"></span><h2>1. An asymmetric unit and a space group from Python<a class="headerlink" href="#an-asymmetric-unit-and-a-space-group-from-python" title="Link to this heading">#</a></h2>
@@ -842,11 +926,276 @@ own.</p>
 <p>About 1.5 weeks in all, in line with the estimate in the binding decision.</p>
 </section>
 </section>
+<section id="crystal-methods-from-the-fortran">
+<span id="3-crystal-methods-from-the-fortran"></span><h2>3. Crystal methods from the Fortran<a class="headerlink" href="#crystal-methods-from-the-fortran" title="Link to this heading">#</a></h2>
+<p>DISCUS does most things to “the crystal” through commands and menus; in
+Python they belong on <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> (or next to it). A scan of the DISCUS
+command table (<code class="docutils literal notranslate"><span class="pre">discus/prog/discus_kdo.f90</span></code>), the command summary in
+<code class="docutils literal notranslate"><span class="pre">discus/prog/appl_dis.hlp</span></code> and the sub-menus (save, export, import, chem,
+plot) gives the list below. P1: most useful next; P3: later or niche.</p>
+<section id="writing-the-crystal">
+<h3>Writing the crystal<a class="headerlink" href="#writing-the-crystal" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>DISCUS</p></th>
+<th class="head"><p>Method</p></th>
+<th class="head"><p>What it gives</p></th>
+<th class="head"><p>Priority</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">save</span></code> (<code class="docutils literal notranslate"><span class="pre">.stru</span></code>, <code class="docutils literal notranslate"><span class="pre">internal</span></code>, NeXus/HDF5)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.save(path)</span></code></p></td>
+<td><p>DISCUS’s own format: everything (molecules, properties, ADPs, cells)</p></td>
+<td><p><strong>done</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">cif</span> <span class="pre">/</span> <span class="pre">shelx</span> <span class="pre">/</span> <span class="pre">rmcprofile</span> <span class="pre">/</span> <span class="pre">vasp</span> <span class="pre">/</span> <span class="pre">scatty</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.export(path,</span> <span class="pre">format=...)</span></code></p></td>
+<td><p>exchange formats; RMCProfile and Scatty are hard to get elsewhere</p></td>
+<td><p><strong>done</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code> (xyz, cif, diamond, jmol, xbs, frames, kupl; selection, bonds, polyhedra)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.export_view(...)</span></code></p></td>
+<td><p>files for structure viewers; <code class="docutils literal notranslate"><span class="pre">view()</span></code> covers the interactive case</p></td>
+<td><p>P3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">storage</span></code> (internal, in memory)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.snapshot()</span></code> or internal</p></td>
+<td><p>fast copy/restore without a file</p></td>
+<td><p>P2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">to_ase()</span></code> already writes dozens of formats; the DISCUS writers matter for
+<code class="docutils literal notranslate"><span class="pre">.stru</span></code>, RMCProfile and Scatty, and for keeping DISCUS’s ADPs and molecules.</p>
+</section>
+<section id="questions-about-the-crystal-methods-returning-data">
+<h3>Questions about the crystal (methods returning data)<a class="headerlink" href="#questions-about-the-crystal-methods-returning-data" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>DISCUS</p></th>
+<th class="head"><p>Method</p></th>
+<th class="head"><p>What it gives</p></th>
+<th class="head"><p>Priority</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">asym</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.asymmetric_unit()</span></code></p></td>
+<td><p>sites: name, position, B, occupancy</p></td>
+<td><p><strong>P1</strong> (with <code class="docutils literal notranslate"><span class="pre">crystal_from_sites</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wyckoff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.site_symmetry(position)</span></code></p></td>
+<td><p>symmetry operations at a position, multiplicity</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show</span></code> (cell, metric …)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">metric_tensor</span></code>, <code class="docutils literal notranslate"><span class="pre">reciprocal_lattice</span></code></p></td>
+<td><p>(<code class="docutils literal notranslate"><span class="pre">volume</span></code>, <code class="docutils literal notranslate"><span class="pre">lattice_vectors()</span></code> exist)</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">elem</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.composition()</span></code></p></td>
+<td><p>counts and fractions per atom type</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.find_atoms(center,</span> <span class="pre">rmin,</span> <span class="pre">rmax,</span> <span class="pre">types=)</span></code></p></td>
+<td><p>atoms around a point</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">neig</span></code>, <code class="docutils literal notranslate"><span class="pre">env</span></code>, <code class="docutils literal notranslate"><span class="pre">coordination</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.neighbours(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">crystal.coordination(...)</span></code></p></td>
+<td><p>neighbour lists and coordination numbers, DISCUS’s definitions</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>chem <code class="docutils literal notranslate"><span class="pre">blen</span></code>, <code class="docutils literal notranslate"><span class="pre">bang</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.bond_lengths(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">crystal.bond_angles(...)</span></code></p></td>
+<td><p>bond-length and bond-angle distributions</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">bval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.bond_valence(...)</span></code></p></td>
+<td><p>bond-valence sums</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-even"><td><p>chem <code class="docutils literal notranslate"><span class="pre">corr</span></code>, <code class="docutils literal notranslate"><span class="pre">homo</span></code>, <code class="docutils literal notranslate"><span class="pre">disp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.correlations(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">crystal.displacement_correlations(...)</span></code></p></td>
+<td><p>occupancy and displacement correlations: the core of short-range-order analysis</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">aver</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.average_structure()</span></code></p></td>
+<td><p>the average unit cell of a disordered crystal</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">connectivity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.connectivity(...)</span></code></p></td>
+<td><p>DISCUS connectivity definitions (used by MMC and chem)</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.properties()</span></code>, selection by property</p></td>
+<td><p>the per-atom flags (normal, molecule, surface, inside, outside …)</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d2r</span></code>, <code class="docutils literal notranslate"><span class="pre">r2d</span></code>, <code class="docutils literal notranslate"><span class="pre">vprod</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.to_reciprocal(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">to_direct(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">cross(u,</span> <span class="pre">v)</span></code></p></td>
+<td><p>vector maths in the crystal metric (could be pure Python)</p></td>
+<td><p>P3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">project</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.project(...)</span></code></p></td>
+<td><p>projections in real and reciprocal space</p></td>
+<td><p>P3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="changing-the-crystal">
+<h3>Changing the crystal<a class="headerlink" href="#changing-the-crystal" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>DISCUS</p></th>
+<th class="head"><p>Method</p></th>
+<th class="head"><p>What it gives</p></th>
+<th class="head"><p>Priority</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boundary</span></code> (hkl planes, sphere, ellipsoid, cylinder)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.cut(shape=...)</span></code></p></td>
+<td><p>nanoparticles of any shape from a supercell</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">replace</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.replace(old,</span> <span class="pre">new,</span> <span class="pre">fraction=)</span></code></p></td>
+<td><p>random substitution: alloys, doping</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.remove(selection)</span></code></p></td>
+<td><p>vacancies; removing atoms or molecules</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">therm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.thermal_displacements(seed=)</span></code></p></td>
+<td><p>displace atoms according to B / U: a thermal snapshot for diffuse scattering</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transform</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.transform(matrix,</span> <span class="pre">origin)</span></code></p></td>
+<td><p>a new unit cell (supercells, other settings)</p></td>
+<td><p><strong>P1</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.apply_symmetry(...)</span></code></p></td>
+<td><p>rotate / mirror / translate the crystal or parts of it</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insert</span></code>, <code class="docutils literal notranslate"><span class="pre">append</span></code>, <code class="docutils literal notranslate"><span class="pre">copy</span></code>, <code class="docutils literal notranslate"><span class="pre">switch</span></code>, <code class="docutils literal notranslate"><span class="pre">kick</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.insert(...)</span></code> …</p></td>
+<td><p>add, copy, swap atoms and molecules</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">perioditize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.perioditize()</span></code></p></td>
+<td><p>make the crystal periodic</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spacegroup</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.set_space_group(...)</span></code></p></td>
+<td><p>change the recorded space group</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">molecularize</span></code>, <code class="docutils literal notranslate"><span class="pre">demolecularize</span></code>, <code class="docutils literal notranslate"><span class="pre">change</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.group_molecules(...)</span></code> …</p></td>
+<td><p>build or dissolve molecules; molecule character</p></td>
+<td><p>P2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.insert_domains(...)</span></code></p></td>
+<td><p>domains of another structure</p></td>
+<td><p>P3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.surface(...)</span></code></p></td>
+<td><p>find and mark surface atoms</p></td>
+<td><p>P3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decorate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.decorate(...)</span></code></p></td>
+<td><p>decorate with molecules or ligands</p></td>
+<td><p>P3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">waves</span></code>, <code class="docutils literal notranslate"><span class="pre">shear</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.modulate(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">crystal.shear(...)</span></code></p></td>
+<td><p>modulation waves, shear</p></td>
+<td><p>P3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">super</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.superspace(...)</span></code></p></td>
+<td><p>superspace description</p></td>
+<td><p>P3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">purge</span></code></p></td>
+<td><p>–</p></td>
+<td><p>DISCUS says “DO NOT USE”</p></td>
+<td><p>skip</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="better-outside-crystal">
+<h3>Better outside <code class="docutils literal notranslate"><span class="pre">Crystal</span></code><a class="headerlink" href="#better-outside-crystal" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Making a crystal</strong> (functions, next to <code class="docutils literal notranslate"><span class="pre">read_structure</span></code>, <code class="docutils literal notranslate"><span class="pre">make_crystal</span></code>,
+<code class="docutils literal notranslate"><span class="pre">from_ase</span></code>): <code class="docutils literal notranslate"><span class="pre">read</span></code> (cell, stru, lcell, free), <code class="docutils literal notranslate"><span class="pre">import</span></code> (cif, shelx,
+rmcprofile, cmaker, lammps, nexus), <code class="docutils literal notranslate"><span class="pre">free</span></code> → <code class="docutils literal notranslate"><span class="pre">dc.empty_crystal(lattice,</span> <span class="pre">space_group)</span></code>.</p></li>
+<li><p><strong>Calculations</strong> (functions taking a crystal): <code class="docutils literal notranslate"><span class="pre">fourier</span></code>, <code class="docutils literal notranslate"><span class="pre">powder</span></code>, <code class="docutils literal notranslate"><span class="pre">pdf</span></code>
+(exist), <code class="docutils literal notranslate"><span class="pre">patterson</span></code>, <code class="docutils literal notranslate"><span class="pre">inverse</span></code>, <code class="docutils literal notranslate"><span class="pre">diff-four</span></code>, <code class="docutils literal notranslate"><span class="pre">exp2pdf</span></code>; <code class="docutils literal notranslate"><span class="pre">output</span></code> writes
+results, not the crystal. Methods such as <code class="docutils literal notranslate"><span class="pre">crystal.powder(...)</span></code> could be
+added as shortcuts.</p></li>
+<li><p><strong>Simulations</strong> (classes returning a new <code class="docutils literal notranslate"><span class="pre">Crystal</span></code>): <code class="docutils literal notranslate"><span class="pre">mmc</span></code>, <code class="docutils literal notranslate"><span class="pre">rmc</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stack</span></code> (stacking faults), <code class="docutils literal notranslate"><span class="pre">place_molecule</span></code>.</p></li>
+<li><p><strong>Session settings</strong>: <code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span></code>, <code class="docutils literal notranslate"><span class="pre">define</span></code>, <code class="docutils literal notranslate"><span class="pre">echo</span></code>.</p></li>
+</ul>
+</section>
+<section id="design-questions-to-settle-first">
+<h3>Design questions to settle first<a class="headerlink" href="#design-questions-to-settle-first" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>New crystal or change in place?</strong> DISCUS changes its one crystal; in
+Python, <code class="docutils literal notranslate"><span class="pre">cut()</span></code>, <code class="docutils literal notranslate"><span class="pre">replace()</span></code> and the like should return a new <code class="docutils literal notranslate"><span class="pre">Crystal</span></code>
+and leave the original as it was. Possible now: after the DISCUS
+command the result comes back through the arrays (<code class="docutils literal notranslate"><span class="pre">make_crystal</span></code> in
+reverse).</p></li>
+<li><p><strong>Selections:</strong> DISCUS’s <code class="docutils literal notranslate"><span class="pre">select</span></code> / <code class="docutils literal notranslate"><span class="pre">deselect</span></code> state per menu becomes
+arguments: atom names, a boolean mask, or properties.</p></li>
+<li><p><strong>Analysis results</strong> as objects with arrays and <code class="docutils literal notranslate"><span class="pre">plot()</span></code>, like
+<code class="docutils literal notranslate"><span class="pre">PowderPattern</span></code> and <code class="docutils literal notranslate"><span class="pre">FourierMap</span></code>.</p></li>
+<li><p><strong>Python or DISCUS?</strong> Some are easy in NumPy now (remove or replace by
+mask, composition, vector maths). Wrap DISCUS where it keeps molecules,
+properties and ADPs consistent, or where the physics lives
+(correlations, <code class="docutils literal notranslate"><span class="pre">therm</span></code>, <code class="docutils literal notranslate"><span class="pre">boundary</span></code>, MMC).</p></li>
+</ol>
+<p><strong>First batch (proposal):</strong> <code class="docutils literal notranslate"><span class="pre">save()</span></code> and <code class="docutils literal notranslate"><span class="pre">export()</span></code> (done, Nov 2026);
+<code class="docutils literal notranslate"><span class="pre">composition()</span></code> and <code class="docutils literal notranslate"><span class="pre">asymmetric_unit()</span></code>; <code class="docutils literal notranslate"><span class="pre">cut()</span></code>, <code class="docutils literal notranslate"><span class="pre">replace()</span></code>, <code class="docutils literal notranslate"><span class="pre">remove()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">thermal_displacements()</span></code>; then the chem analysis (neighbours, bond
+lengths, correlations) as one block.</p>
+</section>
+</section>
 <section id="order-of-the-next-steps-proposal">
 <h2>Order of the next steps (proposal)<a class="headerlink" href="#order-of-the-next-steps-proposal" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">crystal_from_sites</span></code> (asymmetric unit + space group), with the gemmi
-CIF path.</p></li>
+CIF path; <code class="docutils literal notranslate"><span class="pre">asymmetric_unit()</span></code> and <code class="docutils literal notranslate"><span class="pre">composition()</span></code> with it.</p></li>
+<li><p>The rest of the first batch of crystal methods (section 3): <code class="docutils literal notranslate"><span class="pre">cut()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">replace()</span></code>, <code class="docutils literal notranslate"><span class="pre">remove()</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal_displacements()</span></code>, then the chem
+analysis.</p></li>
 <li><p>The option E pilot as above (it needs <code class="docutils literal notranslate"><span class="pre">make_crystal</span></code>, <code class="docutils literal notranslate"><span class="pre">atoms()</span></code> and
 <code class="docutils literal notranslate"><span class="pre">adps()</span></code>, which are in place).</p></li>
 <li><p>Then, depending on the pilot, WP4 (single-crystal Fourier as the first
@@ -893,7 +1242,11 @@ vertical slice) on the Fortran or on a rebuilt kernel.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-wp3-stands">Where WP3 stands</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handover-start-here-dec-2026">Handover: start here (Dec 2026)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-wp3-stands">Where WP3 stands</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discus-bugs-found-so-far-crystal-i-o">DISCUS bugs found so far (crystal I/O)</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-asymmetric-unit-and-a-space-group-from-python">1. An asymmetric unit and a space group from Python</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-is">What it is</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-gives-that-make-crystal-does-not">What it gives that <code class="docutils literal notranslate"><span class="pre">make_crystal</span></code> does not</a></li>
@@ -912,6 +1265,14 @@ vertical slice) on the Fortran or on a rebuilt kernel.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effort-record">Effort record</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deciding">Deciding</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plan-and-effort">Plan and effort</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#crystal-methods-from-the-fortran">3. Crystal methods from the Fortran</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-the-crystal">Writing the crystal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#questions-about-the-crystal-methods-returning-data">Questions about the crystal (methods returning data)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-the-crystal">Changing the crystal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#better-outside-crystal">Better outside <code class="docutils literal notranslate"><span class="pre">Crystal</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#design-questions-to-settle-first">Design questions to settle first</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#order-of-the-next-steps-proposal">Order of the next steps (proposal)</a></li>
@@ -940,8 +1301,8 @@ vertical slice) on the Fortran or on a rebuilt kernel.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -974,7 +1335,7 @@ vertical slice) on the Fortran or on a rebuilt kernel.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
