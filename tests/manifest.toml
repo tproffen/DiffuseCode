@@ -249,7 +249,9 @@ tags  = ["fast"]
 id    = "12.waves_density"
 dir   = "12.Waves"
 macro = "density.mac"
-tags  = ["fast"]
+# A density wave replaces atoms at random (ran1 in waves.f90): tagged mc so
+# the runner seeds it; unseeded it failed once in CI (Dec 2026, PR #64).
+tags  = ["fast", "mc"]
 
 # ------------------------------------------------------------------ 13 Analyze
 [[test]]
