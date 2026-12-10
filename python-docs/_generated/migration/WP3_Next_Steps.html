@@ -531,6 +531,31 @@ temporary file), <code class="docutils literal notranslate"><span class="pre">Cr
 function <code class="docutils literal notranslate"><span class="pre">dc_set_cell</span></code> runs DISCUS’s own <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span></code> steps in memory; the
 second half of <code class="docutils literal notranslate"><span class="pre">do_readcell</span></code> is now the subroutine <code class="docutils literal notranslate"><span class="pre">readcell_supercell</span></code>
 (<code class="docutils literal notranslate"><span class="pre">structur.f90</span></code>), shared by both. Tests: <code class="docutils literal notranslate"><span class="pre">tests/python/test_wp3_sites.py</span></code>.</p></li>
+<li><p>Atom properties (Dec 2026, C API version 6): <code class="docutils literal notranslate"><span class="pre">dc.Property</span></code> (DISCUS’s
+<code class="docutils literal notranslate"><span class="pre">cr_prop</span></code> bits), <code class="docutils literal notranslate"><span class="pre">Crystal.properties()</span></code>, <code class="docutils literal notranslate"><span class="pre">Crystal.select(names,</span> <span class="pre">present=,</span> <span class="pre">absent=)</span></code> (DISCUS’s present/absent/ignore rule, checked against its own
+<code class="docutils literal notranslate"><span class="pre">check_select_status</span></code> through <code class="docutils literal notranslate"><span class="pre">dc_select_atoms</span></code>), <code class="docutils literal notranslate"><span class="pre">Crystal.set_property()</span></code>
+(new Crystal by default, <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>) and <code class="docutils literal notranslate"><span class="pre">make_crystal(properties=)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">dc_set_properties</span></code> changes only the settable bits (domain … temp);
+“external” gets DISCUS’s local surface normal (<code class="docutils literal notranslate"><span class="pre">surf_set_local</span></code>). Tests:
+<code class="docutils literal notranslate"><span class="pre">tests/python/test_wp3_properties.py</span></code>; notebook
+<code class="docutils literal notranslate"><span class="pre">python/examples/atom_properties.ipynb</span></code>.</p></li>
+<li><p>Editing a crystal (Dec 2026, C API version 7): <code class="docutils literal notranslate"><span class="pre">Crystal.cut()</span></code> (DISCUS
+<code class="docutils literal notranslate"><span class="pre">surface</span></code>/<code class="docutils literal notranslate"><span class="pre">boundary</span></code>: sphere, ellipsoid, cylinder, planes, form,
+cuboctahedron), <code class="docutils literal notranslate"><span class="pre">replace()</span></code> (by name with DISCUS’s random numbers, or
+for <code class="docutils literal notranslate"><span class="pre">atoms=</span></code> through <code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code>), <code class="docutils literal notranslate"><span class="pre">remove()</span></code> (atoms or
+molecules), <code class="docutils literal notranslate"><span class="pre">thermal_displacements()</span></code> (<code class="docutils literal notranslate"><span class="pre">ther</span></code>), <code class="docutils literal notranslate"><span class="pre">transform()</span></code> (<code class="docutils literal notranslate"><span class="pre">tran</span></code>,
+then <code class="docutils literal notranslate"><span class="pre">spacegroup</span> <span class="pre">P1</span></code>), <code class="docutils literal notranslate"><span class="pre">snapshot()</span></code> / <code class="docutils literal notranslate"><span class="pre">restore()</span></code>. New Crystal by
+default, <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> changes it. Code in <code class="docutils literal notranslate"><span class="pre">python/diffuse/editing.py</span></code>
+(the functions are attached to <code class="docutils literal notranslate"><span class="pre">Crystal</span></code>). An edited crystal is kept in
+DISCUS’s internal storage (<code class="docutils literal notranslate"><span class="pre">save</span></code> to <code class="docutils literal notranslate"><span class="pre">internal.pyNNNNNNN</span></code>, <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code>
+from it): <code class="docutils literal notranslate"><span class="pre">Crystal._stored</span></code>, loaded first by <code class="docutils literal notranslate"><span class="pre">_ensure_loaded</span></code>; entries
+are removed (<code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">remove</span></code>) the next time one is stored after their
+last <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> is gone; <code class="docutils literal notranslate"><span class="pre">session().reset()</span></code> clears storage and raises
+<code class="docutils literal notranslate"><span class="pre">Session._generation</span></code>, so old stored crystals raise a clear error.
+Removed atoms stay as vacancies, as in DISCUS. Two DISCUS fixes were
+needed (bug table below). Tests: <code class="docutils literal notranslate"><span class="pre">tests/python/test_wp3_crystal_edit.py</span></code>;
+notebook <code class="docutils literal notranslate"><span class="pre">python/examples/editing_crystals.ipynb</span></code>, gallery
+<code class="docutils literal notranslate"><span class="pre">crystal_editing.py</span></code>.</p></li>
 </ul>
 <p><strong>Next, in this order</strong> (details in the sections below):</p>
 <ol class="arabic simple">
@@ -538,8 +563,8 @@ second half of <code class="docutils literal notranslate"><span class="pre">do_r
 (<code class="docutils literal notranslate"><span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">from_cif</span></code>, <code class="docutils literal notranslate"><span class="pre">to_cif</span></code> through gemmi) and
 <code class="docutils literal notranslate"><span class="pre">Crystal.find_symmetry()</span></code> through spglib (optional dependency, extra
 <code class="docutils literal notranslate"><span class="pre">symmetry</span></code>); notebook <code class="docutils literal notranslate"><span class="pre">python/examples/asymmetric_unit_and_symmetry.ipynb</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">cut()</span></code>, <code class="docutils literal notranslate"><span class="pre">replace()</span></code>, <code class="docutils literal notranslate"><span class="pre">remove()</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal_displacements()</span></code>, then the
-chem analysis (section 3).</p></li>
+<li><p>~~<code class="docutils literal notranslate"><span class="pre">cut()</span></code>, <code class="docutils literal notranslate"><span class="pre">replace()</span></code>, <code class="docutils literal notranslate"><span class="pre">remove()</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal_displacements()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">transform()</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot()</span></code>~~ (done), then the chem analysis (section 3).</p></li>
 <li><p>The option E pilot with benchmarks (section 2).</p></li>
 <li><p>WP4: single-crystal Fourier as the first vertical slice.</p></li>
 </ol>
@@ -558,6 +583,21 @@ section the suite’s table is used and APPL errors read “No error message”.
 declaration in <code class="docutils literal notranslate"><span class="pre">diffuse_core.h</span></code>, an entry in <code class="docutils literal notranslate"><span class="pre">_SIGNATURES</span></code> in <code class="docutils literal notranslate"><span class="pre">_core.py</span></code>,
 a call in <code class="docutils literal notranslate"><span class="pre">tests/python/test_capi.py</span></code> (a wrong signature crashes rather
 than raising), and the API version raised in all three places.</p></li>
+<li><p>Properties set from Python live on the <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> (<code class="docutils literal notranslate"><span class="pre">_properties</span></code>) and are
+applied again by <code class="docutils literal notranslate"><span class="pre">_ensure_loaded</span></code> after it reloads a file or arrays. A
+<code class="docutils literal notranslate"><span class="pre">Crystal</span></code> backed by DISCUS internal storage (<code class="docutils literal notranslate"><span class="pre">_stored</span></code>, the editing
+methods) already holds <code class="docutils literal notranslate"><span class="pre">cr_prop</span></code>; editing leaves <code class="docutils literal notranslate"><span class="pre">_properties</span></code> None. <code class="docutils literal notranslate"><span class="pre">_atom_mask()</span></code> in <code class="docutils literal notranslate"><span class="pre">crystal.py</span></code> is the one reader of an
+<code class="docutils literal notranslate"><span class="pre">atoms=</span></code> argument (names, boolean mask, 0-based indices): editing
+methods use it too. DISCUS’s powder, PDF and Fourier do not filter by
+property; <code class="docutils literal notranslate"><span class="pre">save</span></code>, <code class="docutils literal notranslate"><span class="pre">export</span></code>, <code class="docutils literal notranslate"><span class="pre">plot</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span></code>, MMC and decorate do.</p></li>
+<li><p>Reading a crystal back from internal storage runs <code class="docutils literal notranslate"><span class="pre">reduce_atoms</span></code>, which
+numbers atom types by first appearance: names, B and tensors are kept,
+type numbers may change. Compare by name.</p></li>
+<li><p>DISCUS keeps a displacement tensor per atom (<code class="docutils literal notranslate"><span class="pre">cr_iscat(3,:)</span></code>), separate
+from the atom type; <code class="docutils literal notranslate"><span class="pre">prep_anis</span></code> (on reading) sets a type’s B from it.
+Changing an atom’s type must also change its tensor entry:
+<code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code> does it for isotropic types, DISCUS’s <code class="docutils literal notranslate"><span class="pre">replace</span></code>
+does not.</p></li>
 <li><p>Each new feature gets a notebook in <code class="docutils literal notranslate"><span class="pre">python/examples/</span></code> that shows it
 (Thomas, Dec 2026), committed without outputs.</p></li>
 <li><p>Every behaviour change is checked against DISCUS doing the same from a
@@ -644,6 +684,22 @@ test that documents the current behaviour.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span> <span class="pre">...,</span> <span class="pre">occupancy:clear</span></code> given explicitly keeps the occupancies (only a missing option clears them)</p></td>
 <td><p>partial occupancies survive although clearing was asked for</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_read_cell_explicit_clear_clears_occupancy</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> of a <code class="docutils literal notranslate"><span class="pre">.stru</span></code> with vacancies sets B of type 0 to 1 and gives it a tensor; saved again and read, the vacancies become a new atom type <code class="docutils literal notranslate"><span class="pre">VOID</span></code></p></td>
+<td><p>vacancies turn into atoms named VOID after two file round trips</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_vacancies_survive_stru_files</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_reduce.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">reduce_atoms</span></code> treated vacancies as atoms named VOID with B and occupancy of type 0</p></td>
+<td><p>after reading a crystal back from internal storage (or a file), the next save/read made vacancies a real atom type</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_snapshot_of_a_crystal_with_vacancies</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">transfrm.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">tran</span></code> made the crystal P1 but kept each atom’s symmetry-operation number (<code class="docutils literal notranslate"><span class="pre">cr_iscat(2,:)</span></code>)</p></td>
+<td><p>a transformed crystal could not be read back from internal storage (<code class="docutils literal notranslate"><span class="pre">prep_anis</span></code>: singular matrix or “Uij do not comply with Wyckoff symmetry”)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_transform_loads_again_with_the_same_powder_pattern</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>DISCUS <code class="docutils literal notranslate"><span class="pre">replace</span></code> changes an atom’s type but not its displacement-tensor entry (worked around: <code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code> sets it for isotropic types)</p></td>
+<td><p>a replaced atom kept the old atom’s tensor: wrong <code class="docutils literal notranslate"><span class="pre">adps()</span></code> and <code class="docutils literal notranslate"><span class="pre">ther</span></code>, and B reset on reading back</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_replace_b_iso_tensors</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -992,9 +1048,9 @@ plot) gives the list below. P1: most useful next; P3: later or niche.</p>
 <td><p>P3</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">storage</span></code> (internal, in memory)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">crystal.snapshot()</span></code> or internal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.snapshot()</span></code>, <code class="docutils literal notranslate"><span class="pre">restore()</span></code></p></td>
 <td><p>fast copy/restore without a file</p></td>
-<td><p>P2</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 </tbody>
 </table>
@@ -1069,9 +1125,9 @@ plot) gives the list below. P1: most useful next; P3: later or niche.</p>
 <td><p>P2</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">property</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">crystal.properties()</span></code>, selection by property</p></td>
-<td><p>the per-atom flags (normal, molecule, surface, inside, outside …)</p></td>
-<td><p>P2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.properties()</span></code>, <code class="docutils literal notranslate"><span class="pre">select()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_property()</span></code></p></td>
+<td><p>the per-atom flags (normal, molecule, surface, inside, outside …); user properties by connectivity wait for WP8</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d2r</span></code>, <code class="docutils literal notranslate"><span class="pre">r2d</span></code>, <code class="docutils literal notranslate"><span class="pre">vprod</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.to_reciprocal(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">to_direct(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">cross(u,</span> <span class="pre">v)</span></code></p></td>
@@ -1101,27 +1157,27 @@ plot) gives the list below. P1: most useful next; P3: later or niche.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boundary</span></code> (hkl planes, sphere, ellipsoid, cylinder)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.cut(shape=...)</span></code></p></td>
 <td><p>nanoparticles of any shape from a supercell</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">replace</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.replace(old,</span> <span class="pre">new,</span> <span class="pre">fraction=)</span></code></p></td>
 <td><p>random substitution: alloys, doping</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.remove(selection)</span></code></p></td>
 <td><p>vacancies; removing atoms or molecules</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">therm</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.thermal_displacements(seed=)</span></code></p></td>
 <td><p>displace atoms according to B / U: a thermal snapshot for diffuse scattering</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transform</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.transform(matrix,</span> <span class="pre">origin)</span></code></p></td>
 <td><p>a new unit cell (supercells, other settings)</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symm</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.apply_symmetry(...)</span></code></p></td>

@@ -25,14 +25,40 @@ is finished.
   function `dc_set_cell` runs DISCUS's own `read cell` steps in memory; the
   second half of `do_readcell` is now the subroutine `readcell_supercell`
   (`structur.f90`), shared by both. Tests: `tests/python/test_wp3_sites.py`.
+* Atom properties (Dec 2026, C API version 6): `dc.Property` (DISCUS's
+  `cr_prop` bits), `Crystal.properties()`, `Crystal.select(names, present=,
+  absent=)` (DISCUS's present/absent/ignore rule, checked against its own
+  `check_select_status` through `dc_select_atoms`), `Crystal.set_property()`
+  (new Crystal by default, `inplace=True`) and `make_crystal(properties=)`.
+  `dc_set_properties` changes only the settable bits (domain ... temp);
+  "external" gets DISCUS's local surface normal (`surf_set_local`). Tests:
+  `tests/python/test_wp3_properties.py`; notebook
+  `python/examples/atom_properties.ipynb`.
+* Editing a crystal (Dec 2026, C API version 7): `Crystal.cut()` (DISCUS
+  `surface`/`boundary`: sphere, ellipsoid, cylinder, planes, form,
+  cuboctahedron), `replace()` (by name with DISCUS's random numbers, or
+  for `atoms=` through `dc_set_atom_types`), `remove()` (atoms or
+  molecules), `thermal_displacements()` (`ther`), `transform()` (`tran`,
+  then `spacegroup P1`), `snapshot()` / `restore()`. New Crystal by
+  default, `inplace=True` changes it. Code in `python/diffuse/editing.py`
+  (the functions are attached to `Crystal`). An edited crystal is kept in
+  DISCUS's internal storage (`save` to `internal.pyNNNNNNN`, `read stru`
+  from it): `Crystal._stored`, loaded first by `_ensure_loaded`; entries
+  are removed (`storage remove`) the next time one is stored after their
+  last `Crystal` is gone; `session().reset()` clears storage and raises
+  `Session._generation`, so old stored crystals raise a clear error.
+  Removed atoms stay as vacancies, as in DISCUS. Two DISCUS fixes were
+  needed (bug table below). Tests: `tests/python/test_wp3_crystal_edit.py`;
+  notebook `python/examples/editing_crystals.ipynb`, gallery
+  `crystal_editing.py`.
 
 **Next, in this order** (details in the sections below):
 1. ~~`crystal_from_sites`~~ and its stage B (done): `dc.Structure`
    (`build`, `from_cif`, `to_cif` through gemmi) and
    `Crystal.find_symmetry()` through spglib (optional dependency, extra
    `symmetry`); notebook `python/examples/asymmetric_unit_and_symmetry.ipynb`.
-2. `cut()`, `replace()`, `remove()`, `thermal_displacements()`, then the
-   chem analysis (section 3).
+2. ~~`cut()`, `replace()`, `remove()`, `thermal_displacements()`,
+   `transform()`, `snapshot()`~~ (done), then the chem analysis (section 3).
 3. The option E pilot with benchmarks (section 2).
 4. WP4: single-crystal Fourier as the first vertical slice.
 
@@ -50,6 +76,21 @@ is finished.
   declaration in `diffuse_core.h`, an entry in `_SIGNATURES` in `_core.py`,
   a call in `tests/python/test_capi.py` (a wrong signature crashes rather
   than raising), and the API version raised in all three places.
+* Properties set from Python live on the `Crystal` (`_properties`) and are
+  applied again by `_ensure_loaded` after it reloads a file or arrays. A
+  `Crystal` backed by DISCUS internal storage (`_stored`, the editing
+  methods) already holds `cr_prop`; editing leaves `_properties` None. `_atom_mask()` in `crystal.py` is the one reader of an
+  `atoms=` argument (names, boolean mask, 0-based indices): editing
+  methods use it too. DISCUS's powder, PDF and Fourier do not filter by
+  property; `save`, `export`, `plot`, `find`, MMC and decorate do.
+* Reading a crystal back from internal storage runs `reduce_atoms`, which
+  numbers atom types by first appearance: names, B and tensors are kept,
+  type numbers may change. Compare by name.
+* DISCUS keeps a displacement tensor per atom (`cr_iscat(3,:)`), separate
+  from the atom type; `prep_anis` (on reading) sets a type's B from it.
+  Changing an atom's type must also change its tensor entry:
+  `dc_set_atom_types` does it for isotropic types, DISCUS's `replace`
+  does not.
 * Each new feature gets a notebook in `python/examples/` that shows it
   (Thomas, Dec 2026), committed without outputs.
 * Every behaviour change is checked against DISCUS doing the same from a
@@ -93,6 +134,10 @@ test that documents the current behaviour.
 | `export shelx` writes the whole unit cell but keeps LATT/SYMM and occupancy 0.5 | re-imported CuO has 32 atoms instead of 8 | `test_shelx_export_import_round_trip` |
 | `.cell` files in the old format read fractions such as 1/3 as 1. | silently wrong positions | `test_cell_legacy_format_misreads_fractions` |
 | `read cell ..., occupancy:clear` given explicitly keeps the occupancies (only a missing option clears them) | partial occupancies survive although clearing was asked for | `test_read_cell_explicit_clear_clears_occupancy` |
+| `read stru` of a `.stru` with vacancies sets B of type 0 to 1 and gives it a tensor; saved again and read, the vacancies become a new atom type `VOID` | vacancies turn into atoms named VOID after two file round trips | `test_vacancies_survive_stru_files` |
+| **Fixed** (Dec 2026, `discus_reduce.f90`): `reduce_atoms` treated vacancies as atoms named VOID with B and occupancy of type 0 | after reading a crystal back from internal storage (or a file), the next save/read made vacancies a real atom type | `test_snapshot_of_a_crystal_with_vacancies` |
+| **Fixed** (Dec 2026, `transfrm.f90`): `tran` made the crystal P1 but kept each atom's symmetry-operation number (`cr_iscat(2,:)`) | a transformed crystal could not be read back from internal storage (`prep_anis`: singular matrix or "Uij do not comply with Wyckoff symmetry") | `test_transform_loads_again_with_the_same_powder_pattern` |
+| DISCUS `replace` changes an atom's type but not its displacement-tensor entry (worked around: `dc_set_atom_types` sets it for isotropic types) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors` |
 
 `dc.make_crystal` works around the first one. The first two together mean:
 until fixed, keep anisotropic supercells as Python arrays (or as the
@@ -370,7 +415,7 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 | `save` (`.stru`, `internal`, NeXus/HDF5) | `crystal.save(path)` | DISCUS's own format: everything (molecules, properties, ADPs, cells) | **done** |
 | `export cif / shelx / rmcprofile / vasp / scatty` | `crystal.export(path, format=...)` | exchange formats; RMCProfile and Scatty are hard to get elsewhere | **done** |
 | `plot` (xyz, cif, diamond, jmol, xbs, frames, kupl; selection, bonds, polyhedra) | `crystal.export_view(...)` | files for structure viewers; `view()` covers the interactive case | P3 |
-| `storage` (internal, in memory) | `crystal.snapshot()` or internal | fast copy/restore without a file | P2 |
+| `storage` (internal, in memory) | `crystal.snapshot()`, `restore()` | fast copy/restore without a file | **done** |
 
 `to_ase()` already writes dozens of formats; the DISCUS writers matter for
 `.stru`, RMCProfile and Scatty, and for keeping DISCUS's ADPs and molecules.
@@ -390,7 +435,7 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 | chem `corr`, `homo`, `disp` | `crystal.correlations(...)`, `crystal.displacement_correlations(...)` | occupancy and displacement correlations: the core of short-range-order analysis | **P1** |
 | chem `aver` | `crystal.average_structure()` | the average unit cell of a disordered crystal | P2 |
 | `connectivity` | `crystal.connectivity(...)` | DISCUS connectivity definitions (used by MMC and chem) | P2 |
-| `property` | `crystal.properties()`, selection by property | the per-atom flags (normal, molecule, surface, inside, outside ...) | P2 |
+| `property` | `crystal.properties()`, `select()`, `set_property()` | the per-atom flags (normal, molecule, surface, inside, outside ...); user properties by connectivity wait for WP8 | **done** |
 | `d2r`, `r2d`, `vprod` | `crystal.to_reciprocal(v)`, `to_direct(v)`, `cross(u, v)` | vector maths in the crystal metric (could be pure Python) | P3 |
 | `project` | `crystal.project(...)` | projections in real and reciprocal space | P3 |
 
@@ -398,11 +443,11 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 
 | DISCUS | Method | What it gives | Priority |
 |---|---|---|---|
-| `boundary` (hkl planes, sphere, ellipsoid, cylinder) | `crystal.cut(shape=...)` | nanoparticles of any shape from a supercell | **P1** |
-| `replace` | `crystal.replace(old, new, fraction=)` | random substitution: alloys, doping | **P1** |
-| `remove` | `crystal.remove(selection)` | vacancies; removing atoms or molecules | **P1** |
-| `therm` | `crystal.thermal_displacements(seed=)` | displace atoms according to B / U: a thermal snapshot for diffuse scattering | **P1** |
-| `transform` | `crystal.transform(matrix, origin)` | a new unit cell (supercells, other settings) | **P1** |
+| `boundary` (hkl planes, sphere, ellipsoid, cylinder) | `crystal.cut(shape=...)` | nanoparticles of any shape from a supercell | **done** |
+| `replace` | `crystal.replace(old, new, fraction=)` | random substitution: alloys, doping | **done** |
+| `remove` | `crystal.remove(selection)` | vacancies; removing atoms or molecules | **done** |
+| `therm` | `crystal.thermal_displacements(seed=)` | displace atoms according to B / U: a thermal snapshot for diffuse scattering | **done** |
+| `transform` | `crystal.transform(matrix, origin)` | a new unit cell (supercells, other settings) | **done** |
 | `symm` | `crystal.apply_symmetry(...)` | rotate / mirror / translate the crystal or parts of it | P2 |
 | `insert`, `append`, `copy`, `switch`, `kick` | `crystal.insert(...)` ... | add, copy, swap atoms and molecules | P2 |
 | `perioditize` | `crystal.perioditize()` | make the crystal periodic | P2 |

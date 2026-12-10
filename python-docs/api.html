@@ -799,7 +799,7 @@ occupancy and U_iso, with the anisotropic U where given.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="diffuse.make_crystal">
-<span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">make_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_iso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupancy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_aniso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecule_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#make_crystal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.make_crystal" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">make_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_iso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupancy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_aniso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecule_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">properties</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#make_crystal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.make_crystal" title="Link to this definition">#</a></dt>
 <dd><p>Make a crystal in DISCUS from arrays: every atom, no file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -825,6 +825,10 @@ occupancy into separate types (for example by crystallographic
 site, as DISCUS does for the sites of a <code class="docutils literal notranslate"><span class="pre">.cell</span></code> file).</p></li>
 <li><p><strong>molecules</strong> (<em>sequence</em><em> of </em><em>sequences</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Atoms (0-based indices into <code class="docutils literal notranslate"><span class="pre">names</span></code>) that form each molecule.</p></li>
 <li><p><strong>molecule_types</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Type (1, 2, …) of each molecule. Default: all type 1.</p></li>
+<li><p><strong>properties</strong> (<em>array_like</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Property flags per atom (sums of <a class="reference internal" href="#diffuse.Property" title="diffuse.Property"><code class="xref py py-class docutils literal notranslate"><span class="pre">Property</span></code></a> bits), for the
+properties <a class="reference internal" href="#diffuse.Crystal.set_property" title="diffuse.Crystal.set_property"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.set_property()</span></code></a> can set (DOMAIN, OUTSIDE,
+EXTERNAL, INTERNAL, LIGAND, TEMP); NORMAL is added and MOLECULE
+follows from <code class="docutils literal notranslate"><span class="pre">molecules</span></code>. Default: none.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -909,7 +913,7 @@ sets it); <code class="docutils literal notranslate"><span class="pre">atoms.arr
 
 <dl class="py class">
 <dt class="sig sig-object py" id="diffuse.Crystal">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">Crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">natoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">Crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">natoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_properties</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_stored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal" title="Link to this definition">#</a></dt>
 <dd><p>A structure loaded into DISCUS. Create it with <a class="reference internal" href="#diffuse.read_structure" title="diffuse.read_structure"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_structure()</span></code></a>
 (from a file), <a class="reference internal" href="#diffuse.make_crystal" title="diffuse.make_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_crystal()</span></code></a> (from arrays) or <a class="reference internal" href="#diffuse.from_ase" title="diffuse.from_ase"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_ase()</span></code></a>.</p>
 <p>DISCUS holds one structure at a time. A <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> remembers how it was
@@ -925,6 +929,8 @@ made, so a calculation on an older <code class="docutils literal notranslate"><s
 <li><p><strong>_atoms</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>_types</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>_arrays</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>_properties</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>_stored</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -1197,6 +1203,97 @@ added together.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.properties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.properties" title="Link to this definition">#</a></dt>
+<dd><p>The property flags of every atom.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>numpy.ndarray of int, shape (natoms,)</em> – Per atom the sum of its <a class="reference internal" href="#diffuse.Property" title="diffuse.Property"><code class="xref py py-class docutils literal notranslate"><span class="pre">Property</span></code></a> bits, as DISCUS holds
+them: 1 (NORMAL) for an ordinary atom, 3 for one in a molecule,
+8 + 16 for an atom outside a cut but near its surface, …</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"nickel.cell"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">flags</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">properties</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(((</span><span class="n">flags</span> <span class="o">&amp;</span> <span class="n">dc</span><span class="o">.</span><span class="n">Property</span><span class="o">.</span><span class="n">NORMAL</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">present</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.select"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.select" title="Link to this definition">#</a></dt>
+<dd><p>Which atoms have the given names and properties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>names</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Atom names (<code class="docutils literal notranslate"><span class="pre">&quot;O&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">[&quot;TI4+&quot;,</span> <span class="pre">&quot;O2-&quot;]</span></code>); default: all.</p></li>
+<li><p><strong>present</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#property" title="(in Python v3.15)"><em>property</em></a><em> or </em><em>sequence</em><em> of </em><em>properties</em><em>, </em><em>optional</em>) – Properties the atoms must have (<a class="reference internal" href="#diffuse.Property" title="diffuse.Property"><code class="xref py py-class docutils literal notranslate"><span class="pre">Property</span></code></a> or names
+such as <code class="docutils literal notranslate"><span class="pre">&quot;external&quot;</span></code>).</p></li>
+<li><p><strong>absent</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#property" title="(in Python v3.15)"><em>property</em></a><em> or </em><em>sequence</em><em> of </em><em>properties</em><em>, </em><em>optional</em>) – Properties the atoms must not have. Properties in neither list
+are ignored: DISCUS’s <code class="docutils literal notranslate"><span class="pre">property</span> <span class="pre">present</span> <span class="pre">/</span> <span class="pre">absent</span> <span class="pre">/</span> <span class="pre">ignore</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>numpy.ndarray of bool, shape (natoms,)</em> – A mask over the atoms, usable wherever a method takes
+<code class="docutils literal notranslate"><span class="pre">atoms=</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">surface</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">present</span><span class="o">=</span><span class="s2">"external"</span><span class="p">,</span> <span class="n">absent</span><span class="o">=</span><span class="s2">"outside"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">oxygen_inside</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"O2-"</span><span class="p">,</span> <span class="n">absent</span><span class="o">=</span><span class="n">dc</span><span class="o">.</span><span class="n">Property</span><span class="o">.</span><span class="n">OUTSIDE</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.set_property">
+<span class="sig-name descname"><span class="pre">set_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.set_property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.set_property" title="Link to this definition">#</a></dt>
+<dd><p>Set or clear a property of some atoms.</p>
+<p>As DISCUS’s <code class="docutils literal notranslate"><span class="pre">property</span></code> menu (<code class="docutils literal notranslate"><span class="pre">set</span></code> / <code class="docutils literal notranslate"><span class="pre">clear</span></code>). An atom that
+becomes EXTERNAL gets its local surface normal the way DISCUS
+works it out, which later steps such as decorating use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>prop</strong> (<a class="reference internal" href="#diffuse.Property" title="diffuse.Property"><em>Property</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>sequence</em><em> of </em><em>them</em>) – DOMAIN, OUTSIDE, EXTERNAL, INTERNAL, LIGAND or TEMP. NORMAL
+and MOLECULE follow from what DISCUS does and cannot be set.</p></li>
+<li><p><strong>atoms</strong> (<em>optional</em>) – Which atoms: atom names (str or list of str), a boolean mask
+of length natoms (for example from <a class="reference internal" href="#diffuse.Crystal.select" title="diffuse.Crystal.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>), or atom
+indices (0-based). Default: all atoms.</p></li>
+<li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – True sets the property, False clears it. Default True.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Change this crystal instead of returning a new one. Default
+False: this crystal stays as it was.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The crystal with the new properties (<code class="docutils literal notranslate"><span class="pre">self</span></code> if <code class="docutils literal notranslate"><span class="pre">inplace</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The properties belong to the returned <code class="docutils literal notranslate"><span class="pre">Crystal</span></code>: they come back
+when DISCUS loads it again (from its file or arrays) after working
+on another crystal, and <a class="reference internal" href="#diffuse.Crystal.save" title="diffuse.Crystal.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> writes them to <code class="docutils literal notranslate"><span class="pre">.stru</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">marked</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">set_property</span><span class="p">(</span><span class="s2">"temp"</span><span class="p">,</span> <span class="n">atoms</span><span class="o">=</span><span class="n">cr</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"O2-"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">((</span><span class="n">marked</span><span class="o">.</span><span class="n">properties</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">dc</span><span class="o">.</span><span class="n">Property</span><span class="o">.</span><span class="n">TEMP</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="diffuse.Crystal.to_ase">
 <span class="sig-name descname"><span class="pre">to_ase</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.to_ase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.to_ase" title="Link to this definition">#</a></dt>
 <dd><p>The crystal as an ASE <code class="docutils literal notranslate"><span class="pre">Atoms</span></code> object.</p>
@@ -1380,6 +1477,329 @@ can be called on the StructureView directly, then <code class="docutils literal 
 <p class="rubric">Notes</p>
 <p>Fine for tens of thousands of atoms with <code class="docutils literal notranslate"><span class="pre">&quot;ball&quot;</span></code>; bonds
 (<code class="docutils literal notranslate"><span class="pre">&quot;stick&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ballstick&quot;</span></code>) get slow for large crystals.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.cut">
+<span class="sig-name descname"><span class="pre">cut</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">third</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hkl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'inside'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thickness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#diffuse.Crystal.cut" title="Link to this definition">#</a></dt>
+<dd><p>Cut a shape out of the crystal: nanoparticles, slabs, rods.</p>
+<p>DISCUS’s <code class="docutils literal notranslate"><span class="pre">surface</span></code> / <code class="docutils literal notranslate"><span class="pre">boundary</span></code> command. Atoms outside the shape
+become vacancies (the atom count stays, see Notes); atoms near the new
+surface get the property EXTERNAL.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shape</strong> (<em>{&quot;sphere&quot;</em><em>, </em><em>&quot;ellipsoid&quot;</em><em>, </em><em>&quot;cylinder&quot;</em><em>, </em><em>&quot;planes&quot;</em><em>, </em><em>&quot;form&quot;</em><em>, </em><em>&quot;cubeoct&quot;}</em>) – <ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;sphere&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">radius</span></code> in Å.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;ellipsoid&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">diameters</span></code> (three, in Å) along the principal
+axes; <code class="docutils literal notranslate"><span class="pre">first</span></code> and <code class="docutils literal notranslate"><span class="pre">third</span></code> optionally orient the first and third
+axis (directions in fractional components of the lattice).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;cylinder&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">radius</span></code> and <code class="docutils literal notranslate"><span class="pre">half_height</span></code> in Å, axis along c
+unless <code class="docutils literal notranslate"><span class="pre">axis</span></code> (a direction, fractional components) says
+otherwise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;planes&quot;</span></code>: one plane or several, <code class="docutils literal notranslate"><span class="pre">hkl=(h,</span> <span class="pre">k,</span> <span class="pre">l)</span></code> or a list of
+them, each at <code class="docutils literal notranslate"><span class="pre">distance</span></code> Å from the centre (one value, one per
+plane, or None for 1/d*(hkl)).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;form&quot;</span></code>: as <code class="docutils literal notranslate"><span class="pre">&quot;planes&quot;</span></code>, with every plane equivalent by the
+space group’s symmetry ({hkl}).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;cubeoct&quot;</span></code>: a cuboctahedron ({100} and {111}) for cubic
+crystals, {100} faces at <code class="docutils literal notranslate"><span class="pre">distance</span></code> Å.</p></li>
+</ul>
+</p></li>
+<li><p><strong>center</strong> (<em>sequence</em><em> of </em><em>3 float</em><em> or </em><em>&quot;com&quot;</em><em>, </em><em>optional</em>) – Centre of the shape in fractional coordinates, or <code class="docutils literal notranslate"><span class="pre">&quot;com&quot;</span></code> for the
+average position of the atoms. Default (0, 0, 0): DISCUS places a
+supercell read from a <code class="docutils literal notranslate"><span class="pre">.cell</span></code> / <code class="docutils literal notranslate"><span class="pre">.cif</span></code> file around the origin.</p></li>
+<li><p><strong>keep</strong> (<em>{&quot;inside&quot;</em><em>, </em><em>&quot;outside&quot;}</em><em>, </em><em>optional</em>) – Which atoms stay. Default <code class="docutils literal notranslate"><span class="pre">&quot;inside&quot;</span></code>.</p></li>
+<li><p><strong>thickness</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Atoms within this distance (Å) of the surface get the property
+EXTERNAL. Default: DISCUS’s surface distance setting.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Change this crystal instead of returning a new one. Default False.</p></li>
+<li><p><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>half_height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The cut crystal (<code class="docutils literal notranslate"><span class="pre">self</span></code> if <code class="docutils literal notranslate"><span class="pre">inplace</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>As in DISCUS, removed atoms stay in the atom list as vacancies (type 0,
+property OUTSIDE instead of NORMAL); calculations ignore them,
+<a class="reference internal" href="#diffuse.Crystal.atoms" title="diffuse.Crystal.atoms"><code class="xref py py-meth docutils literal notranslate"><span class="pre">atoms()</span></code></a> lists them as <code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code>, and <a class="reference internal" href="#diffuse.Crystal.composition" title="diffuse.Crystal.composition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">composition()</span></code></a> leaves
+them out.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"nickel.cell"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ball</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="s2">"sphere"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">octa</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="s2">"form"</span><span class="p">,</span> <span class="n">hkl</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">distance</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#diffuse.Crystal.remove" title="Link to this definition">#</a></dt>
+<dd><p>Remove atoms or whole molecules: they become vacancies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>atoms</strong> (<em>optional</em>) – Atom names, a boolean mask (for example from <a class="reference internal" href="#diffuse.Crystal.select" title="diffuse.Crystal.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>) or
+0-based indices.</p></li>
+<li><p><strong>molecules</strong> (<em>optional</em>) – Instead of <code class="docutils literal notranslate"><span class="pre">atoms</span></code>: molecules as 0-based indices into
+<a class="reference internal" href="#diffuse.Crystal.molecules" title="diffuse.Crystal.molecules"><code class="xref py py-meth docutils literal notranslate"><span class="pre">molecules()</span></code></a>, or a boolean mask over them.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Change this crystal instead of returning a new one. Default False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The changed crystal (<code class="docutils literal notranslate"><span class="pre">self</span></code> if <code class="docutils literal notranslate"><span class="pre">inplace</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>As DISCUS’s <code class="docutils literal notranslate"><span class="pre">remove</span></code>: the atoms stay in the atom list as vacancies
+(type 0, <code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code>) without the property NORMAL, so the atom count and
+the order of the atoms do not change; calculations ignore vacancies. A
+removed molecule also loses its molecule type.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">vacancies</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">cr</span><span class="o">.</span><span class="n">natoms</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">no_water</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">molecules</span><span class="o">=</span><span class="n">cr</span><span class="o">.</span><span class="n">molecules</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.replace">
+<span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_iso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#diffuse.Crystal.replace" title="Link to this definition">#</a></dt>
+<dd><p>Replace atoms of one name by another: alloys, doping, vacancies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>old</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>None</em>) – The atom name to replace, for example <code class="docutils literal notranslate"><span class="pre">&quot;NI&quot;</span></code>. None (only with
+<code class="docutils literal notranslate"><span class="pre">atoms</span></code>) replaces whatever atoms <code class="docutils literal notranslate"><span class="pre">atoms</span></code> selects.</p></li>
+<li><p><strong>new</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The new atom name; <code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code> makes vacancies (as <a class="reference internal" href="#diffuse.Crystal.remove" title="diffuse.Crystal.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a>).
+A name the crystal does not have yet becomes a new atom type, with
+<code class="docutils literal notranslate"><span class="pre">b_iso</span></code> or else the B of the atoms it replaces.</p></li>
+<li><p><strong>fraction</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Probability that each candidate atom is replaced, 0 &lt; fraction &lt;= 1.
+Default 1: all of them.</p></li>
+<li><p><strong>atoms</strong> (<em>optional</em>) – Only these atoms are candidates: names, a boolean mask (for
+example from <a class="reference internal" href="#diffuse.Crystal.select" title="diffuse.Crystal.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>) or 0-based indices.</p></li>
+<li><p><strong>site</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Only atoms on this site of the unit cell (0-based position in the
+unit cell, DISCUS’s site number minus 1).</p></li>
+<li><p><strong>b_iso</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – B (Å^2) of <code class="docutils literal notranslate"><span class="pre">new</span></code> if it is a new atom type.</p></li>
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Seed the random numbers first, for a repeatable result.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Change this crystal instead of returning a new one. Default False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The changed crystal (<code class="docutils literal notranslate"><span class="pre">self</span></code> if <code class="docutils literal notranslate"><span class="pre">inplace</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">atoms</span></code> this is DISCUS’s <code class="docutils literal notranslate"><span class="pre">replace</span> <span class="pre">&lt;old&gt;,&lt;new&gt;,all,&lt;fraction&gt;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&lt;site&gt;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">all</span></code> with <code class="docutils literal notranslate"><span class="pre">site</span></code>), random numbers from
+DISCUS’s generator; it takes only atoms that fit DISCUS’s global
+property selection. With <code class="docutils literal notranslate"><span class="pre">atoms</span></code>, the candidates are drawn with
+NumPy’s generator (seeded with <code class="docutils literal notranslate"><span class="pre">seed</span></code>) and set through the C interface,
+following DISCUS’s rules: an atom that becomes a vacancy loses the
+property NORMAL, one that stops being one gains it.</p>
+<p>A replaced atom of an isotropic type gets that type’s B as its
+displacement tensor (DISCUS’s <code class="docutils literal notranslate"><span class="pre">replace</span></code> alone leaves it the tensor of
+the atom it replaced, which <a class="reference internal" href="#diffuse.Crystal.adps" title="diffuse.Crystal.adps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adps()</span></code></a> and
+<a class="reference internal" href="#diffuse.Crystal.thermal_displacements" title="diffuse.Crystal.thermal_displacements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">thermal_displacements()</span></code></a> use). An atom replaced by an
+anisotropic type keeps its old tensor.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">alloy</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"NI"</span><span class="p">,</span> <span class="s2">"CU"</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doped</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"NI"</span><span class="p">,</span> <span class="s2">"PT"</span><span class="p">,</span> <span class="n">atoms</span><span class="o">=</span><span class="n">cr</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">present</span><span class="o">=</span><span class="s2">"external"</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.restore">
+<span class="sig-name descname"><span class="pre">restore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#diffuse.Crystal.restore" title="Link to this definition">#</a></dt>
+<dd><p>Make this crystal what <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> is (undo after an in-place change).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snapshot</strong> (<a class="reference internal" href="#diffuse.Crystal" title="diffuse.Crystal"><em>Crystal</em></a>) – Usually from <a class="reference internal" href="#diffuse.Crystal.snapshot" title="diffuse.Crystal.snapshot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">snapshot()</span></code></a>; any <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> works.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – <code class="docutils literal notranslate"><span class="pre">self</span></code>, now the same as <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> (which stays usable).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#diffuse.Crystal.snapshot" title="Link to this definition">#</a></dt>
+<dd><p>A copy of the crystal, kept in DISCUS’s memory.</p>
+<p>Use it to go back after changing a crystal in place (with
+<a class="reference internal" href="#diffuse.Crystal.restore" title="diffuse.Crystal.restore"><code class="xref py py-meth docutils literal notranslate"><span class="pre">restore()</span></code></a>), or to keep a stage of a longer construction. Saving
+and reading back are exact: atoms, types, displacement parameters,
+property flags and molecules come back as they were.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Crystal</em> – An independent copy; changing one does not change the other.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The copy lives in DISCUS’s internal storage (<code class="docutils literal notranslate"><span class="pre">save</span></code> to an
+<code class="docutils literal notranslate"><span class="pre">internal</span></code> file), not on disk, and is removed when no <code class="docutils literal notranslate"><span class="pre">Crystal</span></code>
+uses it any more. <code class="docutils literal notranslate"><span class="pre">session().reset()</span></code> clears it.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">before</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">thermal_displacements</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">before</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.thermal_displacements">
+<span class="sig-name descname"><span class="pre">thermal_displacements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">two_d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#diffuse.Crystal.thermal_displacements" title="Link to this definition">#</a></dt>
+<dd><p>Displace the atoms at random according to their displacement parameters.</p>
+<p>DISCUS’s <code class="docutils literal notranslate"><span class="pre">ther</span></code>: a thermal snapshot, as used for diffuse scattering
+and for checking displacement models. Each atom moves by a Gaussian
+random vector with the mean square displacements of its own (possibly
+anisotropic, symmetry-rotated) displacement tensor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Seed the random numbers first, for a repeatable result.</p></li>
+<li><p><strong>molecules</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Displace whole molecules as rigid bodies, by their molecule B
+(<code class="docutils literal notranslate"><span class="pre">ther</span> <span class="pre">mol</span></code>), instead of single atoms.</p></li>
+<li><p><strong>two_d</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – No displacement along an axis of only one unit cell (a 2D crystal;
+<code class="docutils literal notranslate"><span class="pre">ther</span> <span class="pre">2d</span></code>).</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Change this crystal instead of returning a new one. Default False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The displaced crystal (<code class="docutils literal notranslate"><span class="pre">self</span></code> if <code class="docutils literal notranslate"><span class="pre">inplace</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The atom types keep their B and tensors, as in DISCUS: a Fourier or
+powder calculation then applies both the displacements and the
+Debye-Waller factor. Set B to 0 for the displaced crystal (for example
+by remaking it) when only the displacements should count.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hot</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">thermal_displacements</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#diffuse.Crystal.transform" title="Link to this definition">#</a></dt>
+<dd><p>Describe the crystal in a new unit cell.</p>
+<p>DISCUS’s <code class="docutils literal notranslate"><span class="pre">transform</span></code> menu: the same atoms in a new unit cell, given by
+the new base vectors in terms of the old ones. Distances and angles do
+not change; coordinates, lattice parameters and displacement
+parameters follow the new cell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>matrix</strong> (<em>array_like</em><em>, </em><em>shape</em><em> (</em><em>3</em><em>, </em><em>3</em><em>)</em>) – Rows: the new vectors a, b, c in units of the old a, b, c. For
+example the primitive cell of an fcc crystal is
+<code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">.5,</span> <span class="pre">.5],</span> <span class="pre">[.5,</span> <span class="pre">0,</span> <span class="pre">.5],</span> <span class="pre">[.5,</span> <span class="pre">.5,</span> <span class="pre">0]]</span></code>.</p></li>
+<li><p><strong>origin</strong> (<em>sequence</em><em> of </em><em>3 float</em><em>, </em><em>optional</em>) – The new origin in old fractional coordinates. Default (0, 0, 0).</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Change this crystal instead of returning a new one. Default False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The crystal in the new cell (<code class="docutils literal notranslate"><span class="pre">self</span></code> if <code class="docutils literal notranslate"><span class="pre">inplace</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Crystal" title="diffuse.crystal.Crystal"><em>Crystal</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The space group becomes P1. DISCUS’s <code class="docutils literal notranslate"><span class="pre">tran</span></code> keeps the old operations
+as additional generators; here they are dropped (<code class="docutils literal notranslate"><span class="pre">spacegroup</span> <span class="pre">P1</span></code>
+after the transformation), because the crystal could not be read back
+with them. No atoms are added or removed: a larger cell does not make a
+larger crystal. The crystal then counts as one unit cell.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prim</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">transform</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mf">.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">.5</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">prim</span><span class="o">.</span><span class="n">lattice</span>
+<span class="go">(2.49, 2.49, 2.49, 60.0, 60.0, 60.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="diffuse.Property">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">Property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Property" title="Link to this definition">#</a></dt>
+<dd><p>DISCUS’s per-atom properties, one bit each (<code class="docutils literal notranslate"><span class="pre">cr_prop</span></code>).</p>
+<p><a class="reference internal" href="#diffuse.Crystal.properties" title="diffuse.Crystal.properties"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.properties()</span></code></a> returns them as integers per atom; test a
+property with <code class="docutils literal notranslate"><span class="pre">flags</span> <span class="pre">&amp;</span> <span class="pre">dc.Property.OUTSIDE</span></code>. Methods that take
+properties also accept their names as strings (<code class="docutils literal notranslate"><span class="pre">&quot;outside&quot;</span></code>).</p>
+<p>DISCUS sets NORMAL for every real atom and clears it, for example, for
+atoms that DISCUS’s <code class="docutils literal notranslate"><span class="pre">boundary</span></code> (a cut) puts outside; MOLECULE
+marks atoms in a molecule. Both follow from what DISCUS does and cannot
+be set from Python. The others can (<a class="reference internal" href="#diffuse.Crystal.set_property" title="diffuse.Crystal.set_property"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.set_property()</span></code></a>).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.NORMAL">
+<span class="sig-name descname"><span class="pre">NORMAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#diffuse.Property.NORMAL" title="Link to this definition">#</a></dt>
+<dd><p>a real atom of the crystal</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.MOLECULE">
+<span class="sig-name descname"><span class="pre">MOLECULE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#diffuse.Property.MOLECULE" title="Link to this definition">#</a></dt>
+<dd><p>in a molecule</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.DOMAIN">
+<span class="sig-name descname"><span class="pre">DOMAIN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#diffuse.Property.DOMAIN" title="Link to this definition">#</a></dt>
+<dd><p>in a domain</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.OUTSIDE">
+<span class="sig-name descname"><span class="pre">OUTSIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#diffuse.Property.OUTSIDE" title="Link to this definition">#</a></dt>
+<dd><p>outside a boundary (a cut)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.EXTERNAL">
+<span class="sig-name descname"><span class="pre">EXTERNAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></span><a class="headerlink" href="#diffuse.Property.EXTERNAL" title="Link to this definition">#</a></dt>
+<dd><p>at an external surface</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.INTERNAL">
+<span class="sig-name descname"><span class="pre">INTERNAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32</span></span><a class="headerlink" href="#diffuse.Property.INTERNAL" title="Link to this definition">#</a></dt>
+<dd><p>at an internal surface</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.LIGAND">
+<span class="sig-name descname"><span class="pre">LIGAND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">64</span></span><a class="headerlink" href="#diffuse.Property.LIGAND" title="Link to this definition">#</a></dt>
+<dd><p>part of a ligand</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.Property.TEMP">
+<span class="sig-name descname"><span class="pre">TEMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">128</span></span><a class="headerlink" href="#diffuse.Property.TEMP" title="Link to this definition">#</a></dt>
+<dd><p>a temporary mark, free for the user</p>
 </dd></dl>
 
 </dd></dl>
@@ -1959,7 +2379,8 @@ there was no error.</p>
 <p>Same as the suite command <code class="docutils literal notranslate"><span class="pre">reset</span></code>. Variables, the random number
 generator and settings made with <code class="docutils literal notranslate"><span class="pre">set</span></code> (<code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">parallel</span></code>,
 <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">error</span></code> …) are kept. <code class="docutils literal notranslate"><span class="pre">current_crystal</span></code> is cleared, so the
-next calculation on a Crystal reads it in again.</p>
+next calculation on a Crystal reads it in again. Crystals kept in
+DISCUS’s memory (edited crystals and snapshots) are lost.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
@@ -2247,6 +2668,9 @@ concerned).</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.asymmetric_unit"><code class="docutils literal notranslate"><span class="pre">Crystal.asymmetric_unit()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.find_symmetry"><code class="docutils literal notranslate"><span class="pre">Crystal.find_symmetry()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.composition"><code class="docutils literal notranslate"><span class="pre">Crystal.composition()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.properties"><code class="docutils literal notranslate"><span class="pre">Crystal.properties()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.select"><code class="docutils literal notranslate"><span class="pre">Crystal.select()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.set_property"><code class="docutils literal notranslate"><span class="pre">Crystal.set_property()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.to_ase"><code class="docutils literal notranslate"><span class="pre">Crystal.to_ase()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.positions"><code class="docutils literal notranslate"><span class="pre">Crystal.positions()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.lattice_vectors"><code class="docutils literal notranslate"><span class="pre">Crystal.lattice_vectors()</span></code></a></li>
@@ -2254,6 +2678,24 @@ concerned).</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.save"><code class="docutils literal notranslate"><span class="pre">Crystal.save()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.export"><code class="docutils literal notranslate"><span class="pre">Crystal.export()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.view"><code class="docutils literal notranslate"><span class="pre">Crystal.view()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.cut"><code class="docutils literal notranslate"><span class="pre">Crystal.cut()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.remove"><code class="docutils literal notranslate"><span class="pre">Crystal.remove()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.replace"><code class="docutils literal notranslate"><span class="pre">Crystal.replace()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.restore"><code class="docutils literal notranslate"><span class="pre">Crystal.restore()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.snapshot"><code class="docutils literal notranslate"><span class="pre">Crystal.snapshot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.thermal_displacements"><code class="docutils literal notranslate"><span class="pre">Crystal.thermal_displacements()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.transform"><code class="docutils literal notranslate"><span class="pre">Crystal.transform()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property"><code class="docutils literal notranslate"><span class="pre">Property</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.NORMAL"><code class="docutils literal notranslate"><span class="pre">Property.NORMAL</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.MOLECULE"><code class="docutils literal notranslate"><span class="pre">Property.MOLECULE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.DOMAIN"><code class="docutils literal notranslate"><span class="pre">Property.DOMAIN</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.OUTSIDE"><code class="docutils literal notranslate"><span class="pre">Property.OUTSIDE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.EXTERNAL"><code class="docutils literal notranslate"><span class="pre">Property.EXTERNAL</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.INTERNAL"><code class="docutils literal notranslate"><span class="pre">Property.INTERNAL</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.LIGAND"><code class="docutils literal notranslate"><span class="pre">Property.LIGAND</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Property.TEMP"><code class="docutils literal notranslate"><span class="pre">Property.TEMP</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.StructureView"><code class="docutils literal notranslate"><span class="pre">StructureView</span></code></a><ul class="nav section-nav flex-column">

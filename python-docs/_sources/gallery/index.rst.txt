@@ -9,7 +9,9 @@ documentation is built, so the output and plots here are real results.
 To run them (and the notebooks ``interactive_plots.ipynb``,
 ``crystals_and_ase.ipynb``, crystals in Python and ASE, and
 ``asymmetric_unit_and_symmetry.ipynb``, crystals from an asymmetric unit and
-finding their symmetry) yourself, copy the
+finding their symmetry, and ``atom_properties.ipynb``, marking and selecting
+atoms by property, and ``editing_crystals.ipynb``, nanoparticles, alloys,
+vacancies, thermal displacements, new cells and undo) yourself, copy the
 folder ``python/examples`` out of your DiffuseCode clone first, for example
 ``cp -r python/examples ~/diffuse-examples``: Jupyter saves a notebook with
 its results, which would change the file in the clone and block ``git pull``.
@@ -79,6 +81,23 @@ its results, which would change the file in the clone and block ``git pull``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A Crystal is changed with DISCUS&#x27;s own commands: diffuse.Crystal.cut (``boundary``), replace, remove, thermal_displacements (``ther``) and transform (``tran``). Each returns a new crystal and leaves the original as it was; inplace=True changes the crystal itself, and snapshot / restore undo such a change. The notebook editing_crystals.ipynb shows more.">
+
+.. only:: html
+
+  .. image:: /gallery/images/thumb/sphx_glr_crystal_editing_thumb.png
+    :alt:
+
+  :doc:`/gallery/crystal_editing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Editing a crystal: a nanoparticle alloy</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Crystallographers describe a structure by its lattice, its space group and the few atoms of the asymmetric unit. diffuse.crystal_from_sites takes exactly that from Python; DISCUS applies the space group with its own symmetry code (as read cell does for a file), rotates anisotropic displacement tensors for each equivalent atom and builds the supercell. No file is written. diffuse.crystal_from_cif does the same for a CIF, read by gemmi.">
 
 .. only:: html
@@ -141,6 +160,7 @@ its results, which would change the file in the clone and block ``git pull``.
    /gallery/errors_and_seeds
    /gallery/pdf_demo
    /gallery/fourier_demo
+   /gallery/crystal_editing
    /gallery/sites_and_space_groups
    /gallery/powder_demo
    /gallery/crystals_from_python

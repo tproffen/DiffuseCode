@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:02.410** total execution time for 6 files **from all galleries**:
+**00:03.468** total execution time for 7 files **from all galleries**:
 
 .. container::
 
@@ -33,20 +33,23 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_fourier_demo.py` (``../python/examples/fourier_demo.py``)
-     - 00:01.200
+     - 00:01.564
      - 0.0
    * - :ref:`sphx_glr_gallery_crystals_from_python.py` (``../python/examples/crystals_from_python.py``)
-     - 00:00.631
+     - 00:00.869
      - 0.0
    * - :ref:`sphx_glr_gallery_powder_demo.py` (``../python/examples/powder_demo.py``)
-     - 00:00.200
+     - 00:00.283
+     - 0.0
+   * - :ref:`sphx_glr_gallery_crystal_editing.py` (``../python/examples/crystal_editing.py``)
+     - 00:00.240
      - 0.0
    * - :ref:`sphx_glr_gallery_pdf_demo.py` (``../python/examples/pdf_demo.py``)
-     - 00:00.172
+     - 00:00.235
      - 0.0
    * - :ref:`sphx_glr_gallery_sites_and_space_groups.py` (``../python/examples/sites_and_space_groups.py``)
-     - 00:00.158
+     - 00:00.215
      - 0.0
    * - :ref:`sphx_glr_gallery_errors_and_seeds.py` (``../python/examples/errors_and_seeds.py``)
-     - 00:00.051
+     - 00:00.063
      - 0.0

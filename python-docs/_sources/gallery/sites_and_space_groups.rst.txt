@@ -218,7 +218,7 @@ and add a diffuse background to the powder pattern.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.158 seconds)
+   **Total running time of the script:** (0 minutes 0.215 seconds)
 
 
 .. _sphx_glr_download_gallery_sites_and_space_groups.py:
