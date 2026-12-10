@@ -80,6 +80,7 @@ sig = {
     "dc_get_molecules": ([i64, i64, i32a, i32a, i32a, i32a], i32),
     "dc_set_molecules": ([i64, i64, i32a, i32a, i32a], i32),
     "dc_set_properties": ([i64, i32a], i32), "dc_select_atoms": ([i32a, i64, i32a], i32),
+    "dc_set_atom_types": ([i64, i32a], i32),
 }
 for name, (args, res) in sig.items():
     f = getattr(lib, name); f.argtypes = args; f.restype = res
@@ -242,6 +243,15 @@ r["select_bad_n"] = lib.dc_select_atoms(np.array([8, 8], np.int32), n + 1, np.ze
 lib.dc_clear_error(); r["set_prop_bad_n"] = lib.dc_set_properties(n + 1, np.ones(n + 1, np.int32))
 bad = pr.copy(); bad[5] = 0                      # clears "normal": refused
 lib.dc_clear_error(); r["set_prop_normal"] = [lib.dc_set_properties(n, bad), last_error()[0]]
+lib.dc_get_atoms(n, pos, ty, pr, mo); nt = ty.copy(); nt[0] = 0; nt[3] = 0
+r["set_types"] = lib.dc_set_atom_types(n, nt)
+lib.dc_get_atoms(n, pos, ty, pr, mo); r["types_after"] = [ty[:4].tolist(), pr[:4].tolist()]
+nt[3] = 1; r["set_types_back"] = lib.dc_set_atom_types(n, nt)
+lib.dc_get_atoms(n, pos, ty, pr, mo); r["types_back"] = [ty[:4].tolist(), pr[:4].tolist()]
+big = nt.copy(); big[1] = 99
+lib.dc_clear_error(); r["set_types_bad"] = [lib.dc_set_atom_types(n, big), last_error()[0]]
+lib.dc_clear_error(); r["set_types_bad_n"] = lib.dc_set_atom_types(n + 1, np.ones(n + 1, np.int32))
+lib.dc_get_atoms(n, pos, ty, pr, mo); r["types_unchanged"] = ty[:4].tolist()
 run("discus\n  r[3] = n[1]\nexit"); r["atoms_before"] = value("r[3]")
 lib.dc_reset(); run("discus\n  r[3] = n[1]\nexit"); r["atoms_after_reset"] = value("r[3]")
 lib.dc_flush_output()
@@ -266,7 +276,7 @@ def capi(tmp_path_factory):
 
 
 def test_version_and_commands(capi):
-    assert capi["version"] == 6
+    assert capi["version"] == 7
     assert capi["run"] == 0
     assert capi["value"] == 42.0
 
@@ -384,3 +394,15 @@ def test_properties(capi):
     assert capi["select_absent"] == [0, 30]
     assert capi["select_bad_n"] == -1 and capi["set_prop_bad_n"] == -1
     assert capi["set_prop_normal"][0] == -1 and capi["set_prop_normal"][1] < 0
+
+
+def test_set_atom_types(capi):
+    """dc_set_atom_types: type 0 makes a vacancy and clears "normal", a
+    type > 0 sets it again; a wrong type or n changes nothing."""
+    assert capi["set_types"] == 0
+    assert capi["types_after"] == [[0, 1, 1, 0], [8, 9, 1, 0]]
+    assert capi["set_types_back"] == 0
+    assert capi["types_back"] == [[0, 1, 1, 1], [8, 9, 1, 1]]
+    assert capi["set_types_bad"][0] == -1 and capi["set_types_bad"][1] < 0
+    assert capi["set_types_bad_n"] == -1
+    assert capi["types_unchanged"] == [0, 1, 1, 1]

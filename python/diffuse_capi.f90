@@ -22,8 +22,8 @@ IMPLICIT NONE
 !
 PRIVATE
 !
-INTEGER(C_INT), PARAMETER :: API_VERSION = 6   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
-                                                ! 6: properties (WP3)
+INTEGER(C_INT), PARAMETER :: API_VERSION = 7   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                                ! 6: properties, 7: atom types (WP3)
 !
 CONTAINS
 !
@@ -1210,6 +1210,84 @@ ENDDO
 ok = 0
 !
 END FUNCTION capi_set_properties
+!
+!*******************************************************************************
+!
+FUNCTION capi_set_atom_types(n, types) BIND(C, NAME='dc_set_atom_types') RESULT(ok)
+!
+!  Set the atom type of every atom (n = number of atoms), types(i) in
+!  0 .. number of types (0: vacancy), as 'replace <index>,<atom>' and
+!  'remove' do: an atom that becomes a vacancy loses the property normal,
+!  an atom that stops being one gains it. Returns 0, or -1 (error
+!  recorded) for a wrong n or type; then nothing changed.
+!
+!  An atom that changes to an isotropic type (no anisotropic U for the
+!  type) also gets the displacement tensor of that type's B: DISCUS keeps
+!  a tensor per atom (cr_iscat(3,:)), and a replaced atom would otherwise
+!  keep the tensor of the atom it replaced (used by 'ther', and by prep_anis
+!  to set B again when the crystal is read back from internal storage).
+!
+USE crystal_mod,   ONLY: cr_natoms, cr_nscat, cr_iscat, cr_prop, cr_dw, cr_anis, &
+                         cr_nanis, cr_anis_full, cr_prin, cr_emat, cr_ar
+USE prep_anis_mod, ONLY: lookup_anis
+USE prop_para_mod, ONLY: PROP_NORMAL
+USE errlist_mod,   ONLY: ier_num, ier_typ, ier_msg, ER_APPL
+INTEGER(C_INT64_T),               VALUE      :: n
+INTEGER(C_INT),     DIMENSION(n), INTENT(IN) :: types
+INTEGER(C_INT) :: ok
+INTEGER :: i, t, ientry
+LOGICAL :: lsuccess
+!
+ok = -1
+IF(n /= cr_natoms) THEN
+   ier_num = -6
+   ier_typ = ER_APPL
+   ier_msg(1) = 'dc_set_atom_types: n is not the number of atoms'
+   CALL errlist_discus
+   RETURN
+ENDIF
+IF(n > 0) THEN
+   IF(MINVAL(types) < 0 .OR. MAXVAL(types) > cr_nscat) THEN
+      ier_num = -6
+      ier_typ = ER_APPL
+      WRITE(ier_msg(1), '(a,i0)') 'dc_set_atom_types: types must be 0 .. ', cr_nscat
+      CALL errlist_discus
+      RETURN
+   ENDIF
+ENDIF
+DO i = 1, cr_natoms
+   t = types(i)
+   IF(t == cr_iscat(1, i)) CYCLE
+   cr_iscat(1, i) = t
+   IF(t > 0) THEN
+      cr_prop(i) = IBSET(cr_prop(i), PROP_NORMAL)
+      IF(.NOT. anisotropic(t)) THEN
+         CALL lookup_anis(.TRUE., cr_nanis, cr_anis_full, cr_prin, cr_dw(t), cr_emat, cr_ar, &
+                          ientry, lsuccess)
+         IF(ier_num /= 0) THEN
+            CALL errlist_discus
+            RETURN
+         ENDIF
+         cr_iscat(2, i) = 1
+         cr_iscat(3, i) = ientry
+      ENDIF
+   ELSE
+      cr_prop(i) = IBCLR(cr_prop(i), PROP_NORMAL)
+   ENDIF
+ENDDO
+ok = 0
+!
+CONTAINS
+!
+LOGICAL FUNCTION anisotropic(itype)
+INTEGER, INTENT(IN) :: itype
+anisotropic = .FALSE.
+IF(.NOT. ALLOCATED(cr_anis)) RETURN
+IF(itype < LBOUND(cr_anis, 2) .OR. itype > UBOUND(cr_anis, 2)) RETURN
+anisotropic = MAXVAL(ABS(cr_anis(2:6, itype))) > 1.0D-6
+END FUNCTION anisotropic
+!
+END FUNCTION capi_set_atom_types
 !
 !*******************************************************************************
 !

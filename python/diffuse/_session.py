@@ -196,6 +196,7 @@ class Session:
         self._stdin = self._workdir / "_stdin"
         self._stdin.write_text("\n" * 20000)
         self.current_crystal = None      # the Crystal now held by DISCUS
+        self._generation = 0             # raised by reset(): DISCUS's storage is gone
         with self._capture() as cap:        # library mode: errors as records, no STOP
             self._c.init()
         self._show(cap.text)
@@ -293,12 +294,14 @@ class Session:
         Same as the suite command ``reset``. Variables, the random number
         generator and settings made with ``set`` (``set parallel``,
         ``set error`` ...) are kept. ``current_crystal`` is cleared, so the
-        next calculation on a Crystal reads it in again.
+        next calculation on a Crystal reads it in again. Crystals kept in
+        DISCUS's memory (edited crystals and snapshots) are lost.
         """
         with self._capture() as cap:
             self._c.reset()
         self._show(cap.text)
         self.current_crystal = None
+        self._generation += 1
 
     def seed(self, value: int) -> None:
         """Seed the random number generator, as the DISCUS command ``seed``.

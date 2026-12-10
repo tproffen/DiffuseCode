@@ -1121,6 +1121,11 @@ DATA werte / 0.0, 0.0, 0.0, 0.0, 0.0 /
          cr_spcgrno = 1 
          spcgr_ianz = 0 
          spcgr_para = 1 
+!        The crystal is P1 now: each atom is its own representative. The
+!        old symmetry-operation number of each atom (cr_iscat(2,:)) would
+!        point to operations P1 does not have, and prep_anis (reading the
+!        crystal back from internal storage) would fail or rotate tensors.
+         cr_iscat(2, 1:cr_natoms) = 1
 !        lout = .TRUE. 
          CALL setup_lattice (cr_a0, cr_ar, cr_eps, cr_gten, cr_reps,    &
          cr_rten, cr_win, cr_wrez, cr_v, cr_vr, lout, cr_gmat, cr_fmat, &
