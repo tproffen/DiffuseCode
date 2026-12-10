@@ -71,6 +71,9 @@ sig = {
     "dc_get_atom_types": ([i32, ch, f64a, f64a], i32),
     "dc_set_crystal": ([f64a, ch, i64, i64a, i64, i32, ch, f64a, f64a, i32, f64a,
                         i64, f64a, i32a, i32a], i32),
+    "dc_set_cell": ([f64a, ch, i64, i32, ch, i64a, i32, ch, f64a, f64a, i32, f64a,
+                     i64, f64a, i32a, f64, i32], i32),
+    "dc_get_atom_symmetry": ([i64, i32a], i32),
     "dc_get_type_anis": ([i32, f64a], i32), "dc_adp_count": ([], i64),
     "dc_get_adps": ([i64, f64a, f64a], i32), "dc_get_atom_adps": ([i64, i32a], i32),
     "dc_molecule_size": ([P(i64), P(i32), P(i64)], None),
@@ -202,6 +205,27 @@ r["set_bad_sg"] = lib.dc_set_crystal(lat, b"Q 99", 4, np.array([2, 1, 1], np.int
                                      b"NA  CL  ", np.zeros(2), np.ones(2), 0, np.zeros(12),
                                      4, pos_in, ty_in, pr_in)
 r["sg_error"] = last_error()[3]
+# An asymmetric unit: NaCl (F m -3 m, two sites) expanded by DISCUS into 1 x 2 x 1 cells
+sg = b"Fm-3m"; site_pos = np.array([[0, 0, 0], [0.5, 0.5, 0.5]], float)
+lib.dc_clear_error()
+r["cell_set"] = lib.dc_set_cell(lat, sg, len(sg), 1, b"abc", np.array([1, 2, 1], np.int64),
+                                2, b"NA  CL  ", np.array([0.5, 0.7]), np.ones(2), 0, np.zeros(12),
+                                2, site_pos, np.array([1, 2], np.int32), 1e-5, -1)
+lib.dc_crystal_size(ctypes.byref(na), ctypes.byref(nt)); r["cell_size"] = [na.value, nt.value]
+lib.dc_get_cell(lat, (sgb := ctypes.create_string_buffer(16)), icc, ctypes.byref(nc))
+r["cell_cell"] = [sgb.raw.decode().strip(), icc.tolist(), nc.value]
+isym = np.zeros(na.value, np.int32)
+r["cell_sym"] = [lib.dc_get_atom_symmetry(na.value, isym), isym.tolist()]
+r["cell_sym_bad_n"] = lib.dc_get_atom_symmetry(na.value + 1, np.zeros(na.value + 1, np.int32))
+lib.dc_clear_error()
+r["cell_bad_origin"] = lib.dc_set_cell(lat, sg, len(sg), 3, b"abc", np.array([1, 1, 1], np.int64),
+                                       2, b"NA  CL  ", np.zeros(2), np.ones(2), 0, np.zeros(12),
+                                       2, site_pos, np.array([1, 2], np.int32), 1e-5, -1)
+lib.dc_clear_error()
+r["cell_same_site"] = lib.dc_set_cell(lat, sg, len(sg), 1, b"abc", np.array([1, 1, 1], np.int64),
+                                      2, b"NA  CL  ", np.zeros(2), np.ones(2), 0, np.zeros(12),
+                                      2, np.zeros((2, 3)), np.array([1, 2], np.int32), 1e-5, -1)
+r["same_site_error"] = last_error()[:1]
 run("discus\n  read\n    cell " + cell + ", 2, 2, 2\nexit")
 run("discus\n  r[3] = n[1]\nexit"); r["atoms_before"] = value("r[3]")
 lib.dc_reset(); run("discus\n  r[3] = n[1]\nexit"); r["atoms_after_reset"] = value("r[3]")
@@ -227,7 +251,7 @@ def capi(tmp_path_factory):
 
 
 def test_version_and_commands(capi):
-    assert capi["version"] == 4
+    assert capi["version"] == 5
     assert capi["run"] == 0
     assert capi["value"] == 42.0
 
@@ -317,6 +341,18 @@ def test_adps_and_molecules(capi):
     assert capi["set_mol"] == 0
     assert capi["mol"] == [2, 2, 4, 0, [1, 2], [0, 0], [2, 2], [1, 2, 3, 4]]
     assert capi["set_mol_bad"] == -1
+
+
+def test_set_cell(capi):
+    """Two sites of NaCl expanded by DISCUS's symmetry code: 8 atoms per
+    cell, each with the operation that made it (1: the site itself)."""
+    assert capi["cell_set"] == 0 and capi["cell_size"] == [16, 2]
+    assert capi["cell_cell"] == ["F m -3 m", [1, 2, 1], 8]
+    ok, isym = capi["cell_sym"]
+    assert ok == 0 and isym[0] == 1 and isym[4] == 1 and isym[1:4] != [1, 1, 1]
+    assert capi["cell_sym_bad_n"] == -1
+    assert capi["cell_bad_origin"] == -1
+    assert capi["cell_same_site"] == -1 and capi["same_site_error"][0] < 0
 
 
 def test_reset(capi):

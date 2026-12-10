@@ -449,22 +449,11 @@ integer, parameter :: CMD_CELL = 1
 CHARACTER(LEN=MAX(PREC_STRING,LEN(cpara))) :: strucfile
 CHARACTER(LEN=MAX(PREC_STRING,LEN(cpara))) :: outfile
 logical             :: l_not_full      ! Do not use old cr_anis_full
-LOGICAL             :: need_alloc
-INTEGER             :: i, j, k, l, n
-INTEGER             :: iatom
-INTEGER             :: ce_natoms
-INTEGER             :: n_atom
-INTEGER             :: n_gene
-INTEGER             :: n_symm
-INTEGER             :: n_mole
-INTEGER             :: n_type
-INTEGER             :: ncells
+INTEGER             :: i, j
 INTEGER, DIMENSION(3) :: local_icc
-INTEGER, DIMENSION(3), PARAMETER :: one = (/ 1, 1, 1/)
 integer :: idot    ! location of '.' in input file name
 logical :: lda
 REAL(KIND=PREC_DP)   , DIMENSION(MAXW) :: werte
-REAL(KIND=PREC_DP)  :: r
 !
 !
 if(ianz==0) return
@@ -540,18 +529,66 @@ ELSE internalcell
 ENDIF internalcell
 !
 !
-!cond_ier:         IF (ier_num.eq.0) THEN 
-!                                                                       
-!     ----------check whether total number of atoms fits into available 
-!     ----------space                                                   
-!                                                                       
+!     ----------the unit cell becomes the crystal of cr_icc unit cells
+!
+CALL readcell_supercell(occupancy, l_occ, l_site, l_not_full)
+IF(ier_num /= 0) THEN
+   IF(ier_msg(3) == ' ') ier_msg(3) = strucfile(MAX(1,LEN_TRIM(strucfile)-LEN(ier_msg)):LEN_TRIM(strucfile))
+ENDIF
+!
+end subroutine do_readcell
+!
+!*******************************************************************************
+!
+SUBROUTINE readcell_supercell(occupancy, l_occ, l_site, l_not_full)
+!
+!  The second half of "read cell": the atoms of one unit cell (cr_natoms,
+!  after readcell or readcell_internal) become the crystal of cr_icc unit
+!  cells: symmetry operation per atom, anisotropic ADPs, occupancies
+!  (occupancy 0: clear, 1: apply, -1: keep), molecules, flags.
+!  Shared by do_readcell and the C interface (dc_set_cell).
+!
+USE discus_allocate_appl_mod
+USE chem_mod
+USE crystal_mod
+USE diffuse_mod
+USE molecule_mod
+use prep_anis_mod
+USE prop_para_mod
+USE stack_rese_mod
+use spcgr_apply, only:get_is_sym
+USE update_cr_dim_mod
+!
+USE errlist_mod
+use lib_errlist_func
+USE precision_mod
+!
+IMPLICIT NONE
+!
+INTEGER         , INTENT(IN) :: occupancy
+logical         , intent(in) :: l_occ
+LOGICAL         , INTENT(IN) :: l_site
+logical         , intent(in) :: l_not_full      ! Do not use old cr_anis_full
+!
+LOGICAL             :: need_alloc
+INTEGER             :: i, j, k, l, n
+INTEGER             :: iatom
+INTEGER             :: ce_natoms
+INTEGER             :: n_atom
+INTEGER             :: n_gene
+INTEGER             :: n_symm
+INTEGER             :: n_mole
+INTEGER             :: n_type
+INTEGER             :: ncells
+INTEGER, DIMENSION(3), PARAMETER :: one = (/ 1, 1, 1/)
+REAL(KIND=PREC_DP)  :: r
+!
 iatom = cr_icc (1) * cr_icc (2) * cr_icc (3) * cr_natoms
 if(iatom.gt.nmax) then 
    call alloc_crystal_scat( MAXSCAT)
    call alloc_crystal_nmax( INT(iatom * 1.1))
    if(ier_num < 0 ) then
       ier_msg(2) = 'Error allocating number of atoms'
-      ier_msg(3) = strucfile(MAX(1,LEN_TRIM(strucfile)-LEN(ier_msg)):LEN_TRIM(strucfile))
       return                 ! Jump to handle error messages, amd macro conditions
    endif
 endif
@@ -735,7 +772,7 @@ cr_flags(:,6)   = .true.     ! Crystal is homogeneous and Certain about this
 !   ENDIF 
 endif 
 !
-end subroutine do_readcell
+END SUBROUTINE readcell_supercell
 !
 !*******************************************************************************
 !

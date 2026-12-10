@@ -24,7 +24,7 @@
 extern "C" {
 #endif
 
-#define DC_API_VERSION      4     /* 2: crystal out, 3: in, 4: ADPs, molecules */
+#define DC_API_VERSION      5     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites */
 #define DC_ERR_CLASS_LEN    4     /* "COMM", "I/O ", "FORT" ...            */
 #define DC_ERR_TEXT_LEN     45    /* standard message                      */
 #define DC_ERR_MSGS_LEN     560   /* 7 extra lines of 80 characters        */
@@ -85,6 +85,23 @@ int     dc_set_crystal(const double lattice[6], const char *spcgr, int64_t nsp,
                        int ntypes, const char *names, const double *biso, const double *occ,
                        int has_anis, const double *anis,
                        int64_t natoms, const double *pos, const int *type, const int *prop);
+
+/* Replace the crystal, as "read cell" does for a file: the sites of an
+ * asymmetric unit (pos [nsites][3] fractional, type 1..ntypes), expanded by
+ * DISCUS's symmetry code for space group spcgr with origin choice 1 or 2
+ * and setting[3] ("abc", ...; orthorhombic only), into icc unit cells;
+ * types as for dc_set_crystal. tolerance: radius (A) below which two atoms
+ * count as identical (an error). occupancy: 0 clear (all 1), 1 apply
+ * (random vacancies), -1 keep. Returns 0, or -1 with an error.             */
+int     dc_set_cell(const double lattice[6], const char *spcgr, int64_t nsp,
+                    int origin, const char setting[3], const int64_t icc[3],
+                    int ntypes, const char *names, const double *biso, const double *occ,
+                    int has_anis, const double *anis,
+                    int64_t nsites, const double *pos, const int *type,
+                    double tolerance, int occupancy);
+/* Per atom, the space-group operation (1-based; 1: the site itself) that
+ * made it from its site.                                                     */
+int     dc_get_atom_symmetry(int64_t n, int *isym);
 
 /* Displacement parameters. Per type as given (anis [ntypes+1][6]); the
  * distinct tensors DISCUS made with the symmetry (uij [nanis][6], principal

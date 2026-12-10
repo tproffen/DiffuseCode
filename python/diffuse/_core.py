@@ -19,7 +19,7 @@ import numpy as np
 
 LIBRARY = {"darwin": "libdiffuse_core.dylib", "win32": "diffuse_core.dll"}.get(
     sys.platform, "libdiffuse_core.so")
-API_VERSION = 4              # DC_API_VERSION in diffuse_core.h
+API_VERSION = 5              # DC_API_VERSION in diffuse_core.h
 ERR_LENGTHS = (4, 45, 560)   # DC_ERR_CLASS_LEN, DC_ERR_TEXT_LEN, DC_ERR_MSGS_LEN
 SPCGR_LEN = 16               # DC_SPCGR_LEN
 NAME_LEN = 4                 # DC_NAME_LEN
@@ -116,6 +116,9 @@ _SIGNATURES = {
     "dc_get_atom_types": ([_i32, _chars, _f64a, _f64a], _i32),
     "dc_set_crystal": ([_f64a, _chars, _i64, _i64a, _i64, _i32, _chars, _f64a, _f64a,
                         _i32, _f64a, _i64, _f64a, _i32a, _i32a], _i32),
+    "dc_set_cell": ([_f64a, _chars, _i64, _i32, _chars, _i64a, _i32, _chars, _f64a, _f64a,
+                     _i32, _f64a, _i64, _f64a, _i32a, _f64, _i32], _i32),
+    "dc_get_atom_symmetry": ([_i64, _i32a], _i32),
     "dc_get_type_anis": ([_i32, _f64a], _i32),
     "dc_adp_count": ([], _i64),
     "dc_get_adps": ([_i64, _f64a, _f64a], _i32),
@@ -278,6 +281,41 @@ class CtypesCore:
             len(pos), pos,
             np.ascontiguousarray(types, dtype=np.int32),
             np.ascontiguousarray(properties, dtype=np.int32)) == 0
+
+    def set_cell(self, lattice, space_group: str, origin: int, setting: str, cells,
+                 names, b_iso, occupancy, positions, types, u_aniso=None,
+                 tolerance: float = 1e-5, occupancy_mode: int = -1) -> bool:
+        """Replace DISCUS's crystal by an asymmetric unit that DISCUS expands
+        (as "read cell"). names/b_iso/occupancy (and u_aniso, shape
+        (ntypes, 6), or None) per type 1..ntypes; positions (nsites, 3),
+        types 1..ntypes per site. False on a DISCUS error."""
+        names = list(names)
+        if any(len(n.encode()) > NAME_LEN for n in names):
+            raise ValueError(f"atom names have at most {NAME_LEN} characters: {names}")
+        block = b"".join(n.encode().ljust(NAME_LEN) for n in names)
+        sg = space_group.encode()
+        setting = setting.encode()
+        if len(setting) != 3:
+            raise ValueError(f"setting has three characters such as 'abc', not {setting!r}")
+        pos = np.ascontiguousarray(positions, dtype=np.float64).reshape(-1, 3)
+        return self._lib.dc_set_cell(
+            np.ascontiguousarray(lattice, dtype=np.float64), sg, len(sg), int(origin), setting,
+            np.ascontiguousarray(cells, dtype=np.int64),
+            len(names), block, np.ascontiguousarray(b_iso, dtype=np.float64),
+            np.ascontiguousarray(occupancy, dtype=np.float64),
+            0 if u_aniso is None else 1,
+            np.ascontiguousarray(np.zeros((len(names), 6)) if u_aniso is None else u_aniso,
+                                 dtype=np.float64).reshape(-1),
+            len(pos), pos, np.ascontiguousarray(types, dtype=np.int32),
+            float(tolerance), int(occupancy_mode)) == 0
+
+    def atom_symmetry(self) -> np.ndarray:
+        """Per atom, the space-group operation (1-based) that made it"""
+        n = self.crystal_size()[0]
+        isym = np.zeros(n, np.int32)
+        if self._lib.dc_get_atom_symmetry(n, isym):
+            raise RuntimeError("dc_get_atom_symmetry: the number of atoms changed")
+        return isym
 
     # -- displacement parameters ---------------------------------------------
     def type_anis(self) -> np.ndarray:

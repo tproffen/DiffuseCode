@@ -69,8 +69,11 @@ class Crystal:
 
     @property
     def label(self) -> str:
-        """The file name, or ``"arrays"`` for a crystal made from arrays."""
-        return self.path.name if self.path is not None else "arrays"
+        """The file name, ``"sites"`` for a crystal made by
+        :func:`crystal_from_sites`, or ``"arrays"``."""
+        if self.path is not None:
+            return self.path.name
+        return "sites" if (self._arrays or {}).get("kind") == "sites" else "arrays"
 
     def __repr__(self) -> str:
         cell = ", ".join(f"{v:g}" for v in self.lattice)
@@ -162,6 +165,104 @@ class Crystal:
         mtype, _mchar, mlen, flat = session()._c.molecules()
         bounds = np.concatenate([[0], np.cumsum(mlen)])
         return mtype, [flat[bounds[i]:bounds[i + 1]] - 1 for i in range(len(mlen))]
+
+    def asymmetric_unit(self) -> list:
+        """The sites of the asymmetric unit, as DISCUS sees them.
+
+        One :class:`Site` for each orbit of the first unit cell: the atom
+        that the space group did not move (DISCUS's symmetry operation 1),
+        with the name, B, occupancy and tensor of its atom type.
+
+        Returns
+        -------
+        list of Site
+            Coordinates in the first unit cell (0 <= x < 1). For a crystal
+            from :func:`crystal_from_sites` the labels given there are kept
+            and the sites come in the same order.
+
+        Notes
+        -----
+        For a crystal read from a ``.cell`` or ``.cif`` file, or built by
+        :func:`crystal_from_sites`, these are the sites DISCUS expanded.
+        A crystal from :func:`make_crystal` records no symmetry (every atom
+        is its own site), so it returns every atom of the first
+        ``atoms per cell`` atoms. A site that became a vacancy in the first
+        unit cell (``occupancy="apply"``) is taken from the next cell that
+        has an atom there.
+
+        Examples
+        --------
+        >>> import diffuse as dc
+        >>> cr = dc.read_structure("anatase.cif")  # doctest: +SKIP
+        >>> [s.name for s in cr.asymmetric_unit()]  # doctest: +SKIP
+        ['TI', 'O']
+        """
+        from .sites import Site
+        _ensure_loaded(self)
+        core = session()._c
+        pos, types, _prop, _mole = core.atoms()
+        isym = core.atom_symmetry()
+        names, b_iso, occ = core.atom_types()
+        anis = core.type_anis()
+        per_cell = core.cell()[3] or len(pos)
+        labels = None
+        if (self._arrays or {}).get("kind") == "sites":
+            labels = self._arrays["labels"]
+        out = []
+        for i in np.flatnonzero(isym[:per_cell] == 1):
+            same = np.arange(i, len(pos), per_cell)       # this atom in every cell
+            filled = same[types[same] > 0]
+            j = int(filled[0]) if len(filled) else int(i)
+            t = int(types[j])
+            xyz = np.mod(pos[j], 1.0)
+            xyz = np.round(xyz, 12) % 1.0            # undo the shift of the supercell
+            u = tuple(float(v) for v in anis[t]) if np.any(anis[t][1:]) else None
+            label = labels[len(out)] if labels is not None and len(out) < len(labels) else None
+            out.append(Site(str(names[t]) if t else "VOID", *xyz,
+                            b=None if u is not None else float(b_iso[t]), u=u,
+                            occupancy=float(occ[t]), label=label))
+        return out
+
+    def composition(self, *, fractions: bool = False,
+                    include_vacancies: bool = False) -> dict:
+        """Atoms per name in the whole crystal.
+
+        Parameters
+        ----------
+        fractions : bool, optional
+            Return fractions of all atoms (summing to 1) instead of counts.
+        include_vacancies : bool, optional
+            Count vacancies (DISCUS's type 0) under ``"VOID"``. Default:
+            left out.
+
+        Returns
+        -------
+        dict
+            ``{name: count}`` (or fraction), in DISCUS's order of atom types.
+            Types with the same name (several sites of one element) are
+            added together.
+
+        Examples
+        --------
+        >>> import diffuse as dc
+        >>> cr = dc.read_structure("anatase.cif", supercell=(2, 2, 2))  # doctest: +SKIP
+        >>> cr.composition()  # doctest: +SKIP
+        {'TI': 32, 'O': 64}
+        """
+        _ensure_loaded(self)
+        core = session()._c
+        _pos, types, _prop, _mole = core.atoms()
+        names = core.atom_types()[0]
+        counts = np.bincount(types, minlength=len(names))
+        result: dict = {}
+        for t in range(0 if include_vacancies else 1, len(names)):
+            if counts[t]:
+                key = "VOID" if t == 0 else str(names[t])
+                result[key] = result.get(key, 0) + int(counts[t])
+        if fractions:
+            total = sum(result.values())
+            return {k: v / total for k, v in result.items()} if total else result
+        return result
 
     def _read_arrays(self) -> None:
         """Fill the caches from DISCUS's crystal arrays (C interface)."""
@@ -802,6 +903,10 @@ def from_ase(atoms, *, b_iso=0.0, occupancy=1.0, u_aniso=None,
 
 
 def _send_arrays(arrays: dict) -> None:
+    if arrays.get("kind") == "sites":           # crystal_from_sites: DISCUS expands
+        from .sites import _send_sites
+        _send_sites(arrays)
+        return
     s = session()
     s._c.clear_error()
     ok = s._c.set_crystal(arrays["lattice"], arrays["space_group"], arrays["cells"],

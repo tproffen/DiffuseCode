@@ -368,8 +368,13 @@ those of the same structure read from its file); anisotropic ADPs
 (`Crystal.adps()`, `make_crystal(u_aniso=)`, symmetry-rotated tensors
 checked) and molecules (`Crystal.molecules()`, `make_crystal(molecules=)`).
 Found: `save`/`read stru` loses symmetry-rotated tensors (strict xfail test).
-Next, detailed in `WP3_Next_Steps.md`: an asymmetric unit plus space group
-from Python (`crystal_from_sites`), and the option E pilot with benchmarks.
+Dec 2026: an asymmetric unit plus space group from Python
+(`dc.crystal_from_sites`, `dc.crystal_from_cif` through gemmi,
+`Crystal.asymmetric_unit()`, `composition()`): DISCUS's `spcgr_*` symmetry
+code expands the sites in memory (`dc_set_cell`), giving the same arrays as
+`read cell` for the golden structures and the same expansion as gemmi. Next,
+detailed in `WP3_Next_Steps.md`: the spglib cross-check and an
+asymmetric-unit object, the crystal methods, and the option E pilot.
 
 **Planned: ASE bridge.** `Crystal.to_ase()` (and `from_ase`) converting to and from an `ase.Atoms` object (cell from `Crystal.lattice_vectors()`, positions from `Crystal.cartesian()`, element symbols from the DISCUS atom names). Opens the ASE ecosystem: its file formats, analysis tools, calculators and viewers (nglview, x3d), without the package maintaining them. Noted Nov 2026 with the py3Dmol viewer (`Crystal.view()`). *Done Nov 2026* with crystal in: `Crystal.to_ase()` and `dc.from_ase()`; ASE is a default dependency (inclusive install, see WP1).
 
