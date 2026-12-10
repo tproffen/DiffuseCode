@@ -537,7 +537,8 @@ pip<span class="w"> </span>install<span class="w"> </span>.
 the package (or add it to <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>). Keeping the environment outside the
 DiffuseCode folder means a fresh clone or <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clean</span></code> does not touch it.</p>
 <p>This also installs NumPy, matplotlib and py3Dmol (3D views of structures). Use <code class="docutils literal notranslate"><span class="pre">.[test]</span></code> for what the tests
-need, <code class="docutils literal notranslate"><span class="pre">.[docs]</span></code> for the documentation tools. The build takes a few minutes. Set
+need, <code class="docutils literal notranslate"><span class="pre">.[docs]</span></code> for the documentation tools, <code class="docutils literal notranslate"><span class="pre">.[symmetry]</span></code> for spglib and gemmi
+(<code class="docutils literal notranslate"><span class="pre">Crystal.find_symmetry()</span></code>, CIF reading and writing through <code class="docutils literal notranslate"><span class="pre">dc.Structure</span></code>). The build takes a few minutes. Set
 <code class="docutils literal notranslate"><span class="pre">CMAKE_BUILD_PARALLEL_LEVEL</span></code> to the number of CPU cores to make it faster,
 for example <code class="docutils literal notranslate"><span class="pre">CMAKE_BUILD_PARALLEL_LEVEL=4</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code>.</p>
 <p>Check that it works:</p>

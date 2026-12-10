@@ -548,6 +548,256 @@ file is read as it is.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="diffuse.crystal_from_sites">
+<span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">crystal_from_sites</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sites</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin_choice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupancy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'keep'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/sites.html#crystal_from_sites"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.crystal_from_sites" title="Link to this definition">#</a></dt>
+<dd><p>Build a crystal from an asymmetric unit and a space group.</p>
+<p>DISCUS applies the space group with its own symmetry code, exactly as
+<code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span></code> does for a <code class="docutils literal notranslate"><span class="pre">.cell</span></code> file: each site goes into the first
+unit cell, its equivalent positions are generated (one atom on a special
+position), anisotropic tensors are rotated for each equivalent atom, and
+the unit cell is repeated <code class="docutils literal notranslate"><span class="pre">supercell</span></code> times. No file is written.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> (<em>sequence</em><em> of </em><em>6 float</em>) – <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">alpha,</span> <span class="pre">beta,</span> <span class="pre">gamma)</span></code> in Å and degrees.</p></li>
+<li><p><strong>space_group</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Hermann-Mauguin symbol (<code class="docutils literal notranslate"><span class="pre">&quot;I41/amd&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;F</span> <span class="pre">m</span> <span class="pre">-3</span> <span class="pre">m&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;C2/c&quot;</span></code>)
+or number as DISCUS knows it. Rhombohedral groups take hexagonal or
+rhombohedral axes from the lattice. Orthorhombic groups may be given
+in another setting by name (for example <code class="docutils literal notranslate"><span class="pre">&quot;Pbnm&quot;</span></code>).</p></li>
+<li><p><strong>sites</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="#diffuse.Site" title="diffuse.Site"><em>Site</em></a>) – The asymmetric unit.</p></li>
+<li><p><strong>origin_choice</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – 1 or 2, for the groups with two origins (for example <code class="docutils literal notranslate"><span class="pre">Fd-3m</span></code>).
+Default 1, as DISCUS.</p></li>
+<li><p><strong>setting</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Axis setting of an orthorhombic group: <code class="docutils literal notranslate"><span class="pre">&quot;abc&quot;</span></code> (default),
+<code class="docutils literal notranslate"><span class="pre">&quot;bac&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cba&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bca&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;acb&quot;</span></code>.</p></li>
+<li><p><strong>supercell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><em>3 int</em><em>, </em><em>optional</em>) – Unit cells along a, b and c. Default 1 x 1 x 1.</p></li>
+<li><p><strong>merge_types</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – DISCUS makes each site its own atom type (as for a <code class="docutils literal notranslate"><span class="pre">.cell</span></code> file
+without atom types in its header). With True, sites with the same
+name, B, occupancy and tensor share one type. Default False.</p></li>
+<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Two atoms of different sites closer than this (Å) are an error, as
+in <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span></code> (a duplicated site, or rounded coordinates).
+Default 1e-5.</p></li>
+<li><p><strong>occupancy</strong> (<em>{&quot;keep&quot;</em><em>, </em><em>&quot;clear&quot;</em><em>, </em><em>&quot;apply&quot;}</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;keep&quot;</span></code> (default) keeps the site occupancies; <code class="docutils literal notranslate"><span class="pre">&quot;clear&quot;</span></code> sets
+them to 1 (<code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span></code>’s default); <code class="docutils literal notranslate"><span class="pre">&quot;apply&quot;</span></code> removes atoms at
+random, each with probability 1 - occupancy (vacancies, type
+<code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code>), then sets the occupancies to 1.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The structure, now held by DISCUS.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the arguments do not fit together.</p></li>
+<li><p><a class="reference internal" href="#diffuse.DiffuseError" title="diffuse.DiffuseError"><strong>DiffuseError</strong></a> – If DISCUS refuses the crystal (unknown space group, a non-standard
+    setting of a non-orthorhombic group, two sites on one position …).</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">crystal_from_sites</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="mf">3.785</span><span class="p">,</span> <span class="mf">3.785</span><span class="p">,</span> <span class="mf">9.514</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="s2">"I41/amd"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="n">dc</span><span class="o">.</span><span class="n">Site</span><span class="p">(</span><span class="s2">"TI4+"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.4</span><span class="p">),</span> <span class="n">dc</span><span class="o">.</span><span class="n">Site</span><span class="p">(</span><span class="s2">"O2-"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.2081</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)],</span>
+<span class="gp">... </span>    <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">natoms</span>
+<span class="go">384</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="diffuse.crystal_from_cif">
+<span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">crystal_from_cif</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupancy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'keep'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/sites.html#crystal_from_cif"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.crystal_from_cif" title="Link to this definition">#</a></dt>
+<dd><p>Build a crystal from a CIF: gemmi reads it, DISCUS applies the space group.</p>
+<p>The CIF’s asymmetric unit (site names, coordinates, occupancies,
+U_iso or anisotropic U) and space group go to
+<a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>; no file is written.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – A CIF file, or the text of a CIF.</p></li>
+<li><p><strong>block</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Name of the data block; default: the only block, or the first
+block with atom sites.</p></li>
+<li><p><strong>supercell</strong> – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+<li><p><strong>occupancy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+<li><p><strong>merge_types</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If gemmi is not installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gemmi</span></code>).</p></li>
+<li><p><a class="reference internal" href="#diffuse.DiffuseError" title="diffuse.DiffuseError"><strong>DiffuseError</strong></a> – If the CIF has no space group or no sites, or DISCUS refuses it.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Atom names are the CIF <code class="docutils literal notranslate"><span class="pre">_atom_site_type_symbol</span></code> (in capitals, at most
+4 characters, for example <code class="docutils literal notranslate"><span class="pre">&quot;TI4+&quot;</span></code>), else the element of the label.
+The space group comes from the CIF’s symmetry operations or Hall
+symbol when it lists them (so origin choice 2 is recognised); a CIF
+with only a Hermann-Mauguin symbol is read in origin choice 1, as
+DISCUS does, unless the symbol ends in <code class="docutils literal notranslate"><span class="pre">:2</span></code>. Rhombohedral groups take
+their axes from the lattice. A site without displacement parameters
+gets B = 0 from the CIF, which DISCUS replaces by its default.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">crystal_from_cif</span><span class="p">(</span><span class="s2">"anatase.cif"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="diffuse.Site">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">Site</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupancy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/sites.html#Site"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Site" title="Link to this definition">#</a></dt>
+<dd><p>One site of an asymmetric unit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – DISCUS atom name (at most 4 characters, for example <code class="docutils literal notranslate"><span class="pre">&quot;O&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;TI4+&quot;</span></code>; stored in capitals).</p></li>
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fractional coordinates.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fractional coordinates.</p></li>
+<li><p><strong>z</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fractional coordinates.</p></li>
+<li><p><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Isotropic displacement parameter B in Å². Give <code class="docutils literal notranslate"><span class="pre">b</span></code> or <code class="docutils literal notranslate"><span class="pre">u</span></code>, not
+both. Default 0.</p></li>
+<li><p><strong>u</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>sequence</em><em> of </em><em>6 float</em><em>, </em><em>optional</em>) – Displacement parameters in Å²: one value is U_iso (B = 8 pi^2 U),
+six values are U11, U22, U33, U23, U13, U12 (the CIF convention).
+DISCUS rotates the tensor for each symmetry-equivalent atom.</p></li>
+<li><p><strong>occupancy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Site occupancy. Default 1.</p></li>
+<li><p><strong>label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A label of your own (for example the CIF site label). DISCUS does not
+keep labels; <a class="reference internal" href="#diffuse.Crystal.asymmetric_unit" title="diffuse.Crystal.asymmetric_unit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.asymmetric_unit()</span></code></a> returns them for a
+crystal made by <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dc</span><span class="o">.</span><span class="n">Site</span><span class="p">(</span><span class="s2">"O2-"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.2081</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="p">(</span><span class="mf">0.003</span><span class="p">,</span> <span class="mf">0.003</span><span class="p">,</span> <span class="mf">0.008</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="diffuse.Site.position">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">position</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#diffuse.Site.position" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> as an array.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="diffuse.Site.b_iso">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">b_iso</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#diffuse.Site.b_iso" title="Link to this definition">#</a></dt>
+<dd><p>B in Å² as DISCUS gets it (from <code class="docutils literal notranslate"><span class="pre">b</span></code>, or from a scalar <code class="docutils literal notranslate"><span class="pre">u</span></code>;
+0 for an anisotropic site: DISCUS derives B from the tensor).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="diffuse.Site.u_aniso">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">u_aniso</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#diffuse.Site.u_aniso" title="Link to this definition">#</a></dt>
+<dd><p>The six tensor components, or None for an isotropic site.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="diffuse.Structure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">Structure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sites</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin_choice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abc'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/sites.html#Structure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Structure" title="Link to this definition">#</a></dt>
+<dd><p>An asymmetric unit: lattice, space group and sites.</p>
+<p>The editable, crystallographic description of a structure, kept in
+Python. <a class="reference internal" href="#diffuse.Structure.build" title="diffuse.Structure.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a> lets DISCUS expand it into a <a class="reference internal" href="#diffuse.Crystal" title="diffuse.Crystal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Crystal</span></code></a>
+(<a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>); <a class="reference internal" href="#diffuse.Structure.from_cif" title="diffuse.Structure.from_cif"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_cif()</span></code></a> and <a class="reference internal" href="#diffuse.Structure.to_cif" title="diffuse.Structure.to_cif"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_cif()</span></code></a> read
+and write CIF through gemmi; <a class="reference internal" href="#diffuse.Crystal.find_symmetry" title="diffuse.Crystal.find_symmetry"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.find_symmetry()</span></code></a> finds it for
+a crystal given atom by atom.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lattice</strong> (<em>sequence</em><em> of </em><em>6 float</em>) – <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">alpha,</span> <span class="pre">beta,</span> <span class="pre">gamma)</span></code> in Å and degrees.</p></li>
+<li><p><strong>space_group</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Hermann-Mauguin symbol as DISCUS knows it, for example <code class="docutils literal notranslate"><span class="pre">&quot;I41/amd&quot;</span></code>.</p></li>
+<li><p><strong>sites</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference internal" href="#diffuse.Site" title="diffuse.Site"><em>Site</em></a>) – The asymmetric unit.</p></li>
+<li><p><strong>origin_choice</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – 1 (default) or 2.</p></li>
+<li><p><strong>setting</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Axis setting of an orthorhombic group, default <code class="docutils literal notranslate"><span class="pre">&quot;abc&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">Structure</span><span class="p">((</span><span class="mf">3.785</span><span class="p">,</span> <span class="mf">3.785</span><span class="p">,</span> <span class="mf">9.514</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="s2">"I41/amd"</span><span class="p">,</span>
+<span class="gp">... </span>                 <span class="p">[</span><span class="n">dc</span><span class="o">.</span><span class="n">Site</span><span class="p">(</span><span class="s2">"TI4+"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.4</span><span class="p">),</span> <span class="n">dc</span><span class="o">.</span><span class="n">Site</span><span class="p">(</span><span class="s2">"O2-"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.2081</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">build</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">to_cif</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Structure.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">supercell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">1)</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupancy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'keep'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/sites.html#Structure.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Structure.build" title="Link to this definition">#</a></dt>
+<dd><p>Let DISCUS expand the asymmetric unit into a crystal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>supercell</strong> – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+<li><p><strong>merge_types</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+<li><p><strong>occupancy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – As for <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Structure.from_cif">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_cif</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/sites.html#Structure.from_cif"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Structure.from_cif" title="Link to this definition">#</a></dt>
+<dd><p>Read the asymmetric unit of a CIF (file or text) through gemmi.</p>
+<p>See <a class="reference internal" href="#diffuse.crystal_from_cif" title="diffuse.crystal_from_cif"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_cif()</span></code></a> for how the names, displacement
+parameters and the origin choice are taken.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Structure</em></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>block</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#diffuse.Structure" title="diffuse.sites.Structure"><em>Structure</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Structure.to_cif">
+<span class="sig-name descname"><span class="pre">to_cif</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'diffuse'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/sites.html#Structure.to_cif"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Structure.to_cif" title="Link to this definition">#</a></dt>
+<dd><p>Write the asymmetric unit as a CIF, through gemmi.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a><em>, </em><em>optional</em>) – File to write; the text is returned either way.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The data block name. Default <code class="docutils literal notranslate"><span class="pre">&quot;diffuse&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em> – The CIF: cell, space group (H-M symbol, Hall symbol and the
+operations), and per site label, type symbol, coordinates,
+occupancy and U_iso, with the anisotropic U where given.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If gemmi is not installed.</p></li>
+<li><p><a class="reference internal" href="#diffuse.DiffuseError" title="diffuse.DiffuseError"><strong>DiffuseError</strong></a> – If gemmi does not know the space group, or the setting is not
+    <code class="docutils literal notranslate"><span class="pre">&quot;abc&quot;</span></code> (give the space group by its name in that setting).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="diffuse.make_crystal">
 <span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">make_crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b_iso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupancy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_aniso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">1)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molecule_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#make_crystal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.make_crystal" title="Link to this definition">#</a></dt>
 <dd><p>Make a crystal in DISCUS from arrays: every atom, no file.</p>
@@ -737,7 +987,8 @@ read as it is.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="diffuse.Crystal.label">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#diffuse.Crystal.label" title="Link to this definition">#</a></dt>
-<dd><p>The file name, or <code class="docutils literal notranslate"><span class="pre">&quot;arrays&quot;</span></code> for a crystal made from arrays.</p>
+<dd><p>The file name, <code class="docutils literal notranslate"><span class="pre">&quot;sites&quot;</span></code> for a crystal made by
+<a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>, or <code class="docutils literal notranslate"><span class="pre">&quot;arrays&quot;</span></code>.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -829,6 +1080,120 @@ tensor; an isotropic atom has the tensor of its B
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]]</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.asymmetric_unit">
+<span class="sig-name descname"><span class="pre">asymmetric_unit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.asymmetric_unit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.asymmetric_unit" title="Link to this definition">#</a></dt>
+<dd><p>The sites of the asymmetric unit, as DISCUS sees them.</p>
+<p>One <a class="reference internal" href="#diffuse.Site" title="diffuse.Site"><code class="xref py py-class docutils literal notranslate"><span class="pre">Site</span></code></a> for each orbit of the first unit cell: the atom
+that the space group did not move (DISCUS’s symmetry operation 1),
+with the name, B, occupancy and tensor of its atom type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list of Site</em> – Coordinates in the first unit cell (0 &lt;= x &lt; 1). For a crystal
+from <a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a> the labels given there are kept
+and the sites come in the same order.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For a crystal read from a <code class="docutils literal notranslate"><span class="pre">.cell</span></code> or <code class="docutils literal notranslate"><span class="pre">.cif</span></code> file, or built by
+<a class="reference internal" href="#diffuse.crystal_from_sites" title="diffuse.crystal_from_sites"><code class="xref py py-func docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a>, these are the sites DISCUS expanded.
+A crystal from <a class="reference internal" href="#diffuse.make_crystal" title="diffuse.make_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_crystal()</span></code></a> records no symmetry (every atom
+is its own site), so it returns every atom of the first
+<code class="docutils literal notranslate"><span class="pre">atoms</span> <span class="pre">per</span> <span class="pre">cell</span></code> atoms. A site that became a vacancy in the first
+unit cell (<code class="docutils literal notranslate"><span class="pre">occupancy=&quot;apply&quot;</span></code>) is taken from the next cell that
+has an atom there.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"anatase.cif"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">cr</span><span class="o">.</span><span class="n">asymmetric_unit</span><span class="p">()]</span>
+<span class="go">['TI', 'O']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.find_symmetry">
+<span class="sig-name descname"><span class="pre">find_symmetry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">symprec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.find_symmetry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.find_symmetry" title="Link to this definition">#</a></dt>
+<dd><p>Find the space group and asymmetric unit of this crystal (spglib).</p>
+<p>For a crystal known atom by atom, for example from ASE, a relaxation
+or <a class="reference internal" href="#diffuse.make_crystal" title="diffuse.make_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_crystal()</span></code></a> in P1. spglib looks at the whole periodic
+crystal (every unit cell) and returns its standard description:
+the conventional cell, the space group in its standard setting and
+one site per orbit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symprec</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Distance tolerance in Å for two atoms to count as equivalent.
+Default 1e-3.</p></li>
+<li><p><strong>angle_tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Angle tolerance in degrees; -1 (default) lets spglib choose.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Structure</em> – Lattice, space group (Hermann-Mauguin symbol as DISCUS knows it,
+with the origin choice spglib uses), and per site the name, B or
+the anisotropic tensor (turned into the new cell), and
+occupancy of its atom type. <code class="docutils literal notranslate"><span class="pre">structure.build(...)</span></code> gives the
+crystal back from DISCUS.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If spglib is not installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">spglib</span></code>, or
+    <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.[symmetry]</span></code>).</p></li>
+<li><p><a class="reference internal" href="#diffuse.DiffuseError" title="diffuse.DiffuseError"><strong>DiffuseError</strong></a> – If the crystal is not made of whole unit cells (a nanoparticle,
+    a crystal with atoms removed), or spglib finds no symmetry.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Atoms are told apart by name, B and occupancy, not by their tensors,
+which differ between equivalent atoms (DISCUS may hold one atom type
+per tensor). Vacancies
+are left out. The standard cell may be another cell than DISCUS’s
+(a conventional cell instead of a primitive one, axes in another
+order) and its origin may differ.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">ase.build</span><span class="w"> </span><span class="kn">import</span> <span class="n">bulk</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">from_ase</span><span class="p">(</span><span class="n">bulk</span><span class="p">(</span><span class="s2">"Si"</span><span class="p">,</span> <span class="s2">"diamond"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">5.431</span><span class="p">,</span> <span class="n">cubic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">find_symmetry</span><span class="p">()</span>
+<span class="go">Structure(lattice=(5.431, 5.431, 5.431, 90, 90, 90), space_group='Fd-3m', sites=[SI])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="diffuse.Crystal.composition">
+<span class="sig-name descname"><span class="pre">composition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fractions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_vacancies</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.composition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.composition" title="Link to this definition">#</a></dt>
+<dd><p>Atoms per name in the whole crystal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fractions</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Return fractions of all atoms (summing to 1) instead of counts.</p></li>
+<li><p><strong>include_vacancies</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Count vacancies (DISCUS’s type 0) under <code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code>. Default:
+left out.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>dict</em> – <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">count}</span></code> (or fraction), in DISCUS’s order of atom types.
+Types with the same name (several sites of one element) are
+added together.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"anatase.cif"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">composition</span><span class="p">()</span>
+<span class="go">{'TI': 32, 'O': 64}</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -1850,6 +2215,20 @@ concerned).</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structures">Structures</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.read_structure"><code class="docutils literal notranslate"><span class="pre">read_structure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.crystal_from_sites"><code class="docutils literal notranslate"><span class="pre">crystal_from_sites()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.crystal_from_cif"><code class="docutils literal notranslate"><span class="pre">crystal_from_cif()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Site"><code class="docutils literal notranslate"><span class="pre">Site</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Site.position"><code class="docutils literal notranslate"><span class="pre">Site.position</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Site.b_iso"><code class="docutils literal notranslate"><span class="pre">Site.b_iso</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Site.u_aniso"><code class="docutils literal notranslate"><span class="pre">Site.u_aniso</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Structure"><code class="docutils literal notranslate"><span class="pre">Structure</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Structure.build"><code class="docutils literal notranslate"><span class="pre">Structure.build()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Structure.from_cif"><code class="docutils literal notranslate"><span class="pre">Structure.from_cif()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Structure.to_cif"><code class="docutils literal notranslate"><span class="pre">Structure.to_cif()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.make_crystal"><code class="docutils literal notranslate"><span class="pre">make_crystal()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.from_ase"><code class="docutils literal notranslate"><span class="pre">from_ase()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal"><code class="docutils literal notranslate"><span class="pre">Crystal</span></code></a><ul class="nav section-nav flex-column">
@@ -1865,6 +2244,9 @@ concerned).</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.atom_types"><code class="docutils literal notranslate"><span class="pre">Crystal.atom_types()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.adps"><code class="docutils literal notranslate"><span class="pre">Crystal.adps()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.molecules"><code class="docutils literal notranslate"><span class="pre">Crystal.molecules()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.asymmetric_unit"><code class="docutils literal notranslate"><span class="pre">Crystal.asymmetric_unit()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.find_symmetry"><code class="docutils literal notranslate"><span class="pre">Crystal.find_symmetry()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.composition"><code class="docutils literal notranslate"><span class="pre">Crystal.composition()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.to_ase"><code class="docutils literal notranslate"><span class="pre">Crystal.to_ase()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.positions"><code class="docutils literal notranslate"><span class="pre">Crystal.positions()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.Crystal.lattice_vectors"><code class="docutils literal notranslate"><span class="pre">Crystal.lattice_vectors()</span></code></a></li>

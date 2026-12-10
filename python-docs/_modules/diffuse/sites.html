@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>diffuse.sites &#8212; DiffuseCode Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/diffuse/sites';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">DiffuseCode Python</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../standalone.html">
+    The standalone program (discus_suite)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/testing.html">
+    DISCUS-suite macro tests
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/DiffuseCode_Python_Migration_Plan.html">
+    DiffuseCode: moving to a Python framework
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP0_Test_Baseline.html">
+    WP0 – Regression test baseline
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP0_Test_Coverage_Gaps.html">
+    Test coverage gaps – what to add and harden
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP2_Core_Survey.html">
+    WP2 – Core infrastructure: survey and first step
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP2_Binding_Decision.html">
+    WP2 – Binding decision: f2py or a C interface
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP3_Next_Steps.html">
+    WP3 next steps: asymmetric unit from Python, and the option E pilot
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tproffen/DiffuseCode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../standalone.html">
+    The standalone program (discus_suite)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/testing.html">
+    DISCUS-suite macro tests
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/DiffuseCode_Python_Migration_Plan.html">
+    DiffuseCode: moving to a Python framework
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP0_Test_Baseline.html">
+    WP0 – Regression test baseline
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP0_Test_Coverage_Gaps.html">
+    Test coverage gaps – what to add and harden
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP2_Core_Survey.html">
+    WP2 – Core infrastructure: survey and first step
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP2_Binding_Decision.html">
+    WP2 – Binding decision: f2py or a C interface
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP3_Next_Steps.html">
+    WP3 next steps: asymmetric unit from Python, and the option E pilot
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tproffen/DiffuseCode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../diffuse.html" class="nav-link">diffuse</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">diffuse.sites</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for diffuse.sites</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""A crystal from an asymmetric unit and a space group, expanded by DISCUS."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._session</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiffuseError</span><span class="p">,</span> <span class="n">session</span>
+
+<span class="c1"># Occupancy handling, as DISCUS's "read cell ... occupancy:" option</span>
+<span class="n">_OCCUPANCY</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"keep"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"clear"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"apply"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<span class="n">_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"abc"</span><span class="p">,</span> <span class="s2">"bac"</span><span class="p">,</span> <span class="s2">"cab"</span><span class="p">,</span> <span class="s2">"cba"</span><span class="p">,</span> <span class="s2">"bca"</span><span class="p">,</span> <span class="s2">"acb"</span><span class="p">)</span>
+<span class="n">_U_TO_B</span> <span class="o">=</span> <span class="mf">8.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span>          <span class="c1"># B = 8 pi^2 U</span>
+
+
+<div class="viewcode-block" id="Site">
+<a class="viewcode-back" href="../../api.html#diffuse.Site">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Site</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One site of an asymmetric unit.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        DISCUS atom name (at most 4 characters, for example ``"O"`` or</span>
+<span class="sd">        ``"TI4+"``; stored in capitals).</span>
+<span class="sd">    x, y, z : float</span>
+<span class="sd">        Fractional coordinates.</span>
+<span class="sd">    b : float, optional</span>
+<span class="sd">        Isotropic displacement parameter B in Å². Give ``b`` or ``u``, not</span>
+<span class="sd">        both. Default 0.</span>
+<span class="sd">    u : float or sequence of 6 float, optional</span>
+<span class="sd">        Displacement parameters in Å²: one value is U_iso (B = 8 pi^2 U),</span>
+<span class="sd">        six values are U11, U22, U33, U23, U13, U12 (the CIF convention).</span>
+<span class="sd">        DISCUS rotates the tensor for each symmetry-equivalent atom.</span>
+<span class="sd">    occupancy : float, optional</span>
+<span class="sd">        Site occupancy. Default 1.</span>
+<span class="sd">    label : str, optional</span>
+<span class="sd">        A label of your own (for example the CIF site label). DISCUS does not</span>
+<span class="sd">        keep labels; :meth:`Crystal.asymmetric_unit` returns them for a</span>
+<span class="sd">        crystal made by :func:`crystal_from_sites`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import diffuse as dc</span>
+<span class="sd">    &gt;&gt;&gt; dc.Site("O2-", 0, 0, 0.2081, u=(0.003, 0.003, 0.008, 0, 0, 0))  # doctest: +SKIP</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">z</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">u</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">occupancy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DISCUS atom names have 1 to 4 characters, not </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="s2">"occupancy"</span><span class="p">):</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">u</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"site </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: give b or u, not both"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">u</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">u</span><span class="o">.</span><span class="n">shape</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">1</span><span class="p">,),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"site </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: u is U_iso or six values U11 ... U12"</span><span class="p">)</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">position</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``(x, y, z)`` as an array."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">b_iso</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""B in Å² as DISCUS gets it (from ``b``, or from a scalar ``u``;</span>
+<span class="sd">        0 for an anisotropic site: DISCUS derives B from the tensor)."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">_U_TO_B</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">u</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">u_aniso</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The six tensor components, or None for an isotropic site."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">u</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="crystal_from_sites">
+<a class="viewcode-back" href="../../api.html#diffuse.crystal_from_sites">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">crystal_from_sites</span><span class="p">(</span><span class="n">lattice</span><span class="p">,</span> <span class="n">space_group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sites</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">origin_choice</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">setting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"abc"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">merge_types</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                       <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-5</span><span class="p">,</span> <span class="n">occupancy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"keep"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build a crystal from an asymmetric unit and a space group.</span>
+
+<span class="sd">    DISCUS applies the space group with its own symmetry code, exactly as</span>
+<span class="sd">    ``read cell`` does for a ``.cell`` file: each site goes into the first</span>
+<span class="sd">    unit cell, its equivalent positions are generated (one atom on a special</span>
+<span class="sd">    position), anisotropic tensors are rotated for each equivalent atom, and</span>
+<span class="sd">    the unit cell is repeated ``supercell`` times. No file is written.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    lattice : sequence of 6 float</span>
+<span class="sd">        ``(a, b, c, alpha, beta, gamma)`` in Å and degrees.</span>
+<span class="sd">    space_group : str</span>
+<span class="sd">        Hermann-Mauguin symbol (``"I41/amd"``, ``"F m -3 m"``, ``"C2/c"``)</span>
+<span class="sd">        or number as DISCUS knows it. Rhombohedral groups take hexagonal or</span>
+<span class="sd">        rhombohedral axes from the lattice. Orthorhombic groups may be given</span>
+<span class="sd">        in another setting by name (for example ``"Pbnm"``).</span>
+<span class="sd">    sites : sequence of Site</span>
+<span class="sd">        The asymmetric unit.</span>
+<span class="sd">    origin_choice : int, optional</span>
+<span class="sd">        1 or 2, for the groups with two origins (for example ``Fd-3m``).</span>
+<span class="sd">        Default 1, as DISCUS.</span>
+<span class="sd">    setting : str, optional</span>
+<span class="sd">        Axis setting of an orthorhombic group: ``"abc"`` (default),</span>
+<span class="sd">        ``"bac"``, ``"cab"``, ``"cba"``, ``"bca"`` or ``"acb"``.</span>
+<span class="sd">    supercell : int or tuple of 3 int, optional</span>
+<span class="sd">        Unit cells along a, b and c. Default 1 x 1 x 1.</span>
+<span class="sd">    merge_types : bool, optional</span>
+<span class="sd">        DISCUS makes each site its own atom type (as for a ``.cell`` file</span>
+<span class="sd">        without atom types in its header). With True, sites with the same</span>
+<span class="sd">        name, B, occupancy and tensor share one type. Default False.</span>
+<span class="sd">    tolerance : float, optional</span>
+<span class="sd">        Two atoms of different sites closer than this (Å) are an error, as</span>
+<span class="sd">        in ``read cell`` (a duplicated site, or rounded coordinates).</span>
+<span class="sd">        Default 1e-5.</span>
+<span class="sd">    occupancy : {"keep", "clear", "apply"}, optional</span>
+<span class="sd">        ``"keep"`` (default) keeps the site occupancies; ``"clear"`` sets</span>
+<span class="sd">        them to 1 (``read cell``'s default); ``"apply"`` removes atoms at</span>
+<span class="sd">        random, each with probability 1 - occupancy (vacancies, type</span>
+<span class="sd">        ``"VOID"``), then sets the occupancies to 1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Crystal</span>
+<span class="sd">        The structure, now held by DISCUS.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the arguments do not fit together.</span>
+<span class="sd">    DiffuseError</span>
+<span class="sd">        If DISCUS refuses the crystal (unknown space group, a non-standard</span>
+<span class="sd">        setting of a non-orthorhombic group, two sites on one position ...).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import diffuse as dc</span>
+<span class="sd">    &gt;&gt;&gt; cr = dc.crystal_from_sites(</span>
+<span class="sd">    ...     (3.785, 3.785, 9.514, 90, 90, 90), "I41/amd",</span>
+<span class="sd">    ...     [dc.Site("TI4+", 0, 0, 0, b=0.4), dc.Site("O2-", 0, 0, 0.2081, b=0.6)],</span>
+<span class="sd">    ...     supercell=(4, 4, 2))  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; cr.natoms  # doctest: +SKIP</span>
+<span class="sd">    384</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Crystal</span>
+
+    <span class="n">lattice</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">lattice</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lattice</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">6</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"lattice must be (a, b, c, alpha, beta, gamma)"</span><span class="p">)</span>
+    <span class="n">sites</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sites</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sites</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">Site</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sites must be a non-empty sequence of dc.Site"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supercell</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)):</span>
+        <span class="n">supercell</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">supercell</span><span class="p">),)</span> <span class="o">*</span> <span class="mi">3</span>
+    <span class="n">cells</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">supercell</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"supercell must be three positive integers, not </span><span class="si">{</span><span class="n">supercell</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">origin_choice</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"origin_choice must be 1 or 2, not </span><span class="si">{</span><span class="n">origin_choice</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">setting</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">setting</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">setting</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_SETTINGS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"setting must be one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_SETTINGS</span><span class="p">)</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="n">setting</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">occupancy</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_OCCUPANCY</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"occupancy must be 'keep', 'clear' or 'apply', not </span><span class="si">{</span><span class="n">occupancy</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tolerance</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"tolerance must be positive"</span><span class="p">)</span>
+
+    <span class="n">keys</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">types</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sites</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sites</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">b_iso</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">occupancy</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">u_aniso</span><span class="p">)</span> <span class="k">if</span> <span class="n">merge_types</span> <span class="k">else</span> <span class="n">i</span>
+        <span class="n">types</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">keys</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="n">sites</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">types</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">t</span><span class="p">)]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="n">anisotropic</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">u_aniso</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">)</span>
+    <span class="n">arrays</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">kind</span><span class="o">=</span><span class="s2">"sites"</span><span class="p">,</span> <span class="n">lattice</span><span class="o">=</span><span class="n">lattice</span><span class="p">,</span> <span class="n">space_group</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">space_group</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+        <span class="n">origin</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">origin_choice</span><span class="p">),</span> <span class="n">setting</span><span class="o">=</span><span class="n">setting</span><span class="p">,</span> <span class="n">cells</span><span class="o">=</span><span class="n">cells</span><span class="p">,</span>
+        <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">first</span><span class="p">],</span> <span class="n">b_iso</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">b_iso</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">first</span><span class="p">]),</span>
+        <span class="n">occupancy</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">occupancy</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">first</span><span class="p">]),</span>
+        <span class="n">u_aniso</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">u_aniso</span> <span class="ow">or</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,)</span> <span class="o">*</span> <span class="mi">6</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">first</span><span class="p">])</span> <span class="k">if</span> <span class="n">anisotropic</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">positions</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">position</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">]),</span> <span class="n">types</span><span class="o">=</span><span class="n">types</span><span class="p">,</span>
+        <span class="n">tolerance</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">tolerance</span><span class="p">),</span> <span class="n">occupancy_mode</span><span class="o">=</span><span class="n">_OCCUPANCY</span><span class="p">[</span><span class="n">occupancy</span><span class="p">],</span>
+        <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">],</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">session</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">occupancy</span> <span class="o">==</span> <span class="s2">"apply"</span><span class="p">:</span>                 <span class="c1"># to build the same crystal again</span>
+        <span class="n">arrays</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">_c</span><span class="o">.</span><span class="n">random_state</span><span class="p">()</span>
+    <span class="n">_send_sites</span><span class="p">(</span><span class="n">arrays</span><span class="p">)</span>
+    <span class="n">lattice</span><span class="p">,</span> <span class="n">space_group</span><span class="p">,</span> <span class="n">cells</span><span class="p">,</span> <span class="n">_per_cell</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">_c</span><span class="o">.</span><span class="n">cell</span><span class="p">()</span>
+    <span class="n">crystal</span> <span class="o">=</span> <span class="n">Crystal</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="n">cells</span><span class="p">,</span> <span class="n">natoms</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">_c</span><span class="o">.</span><span class="n">crystal_size</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span>
+                      <span class="n">lattice</span><span class="o">=</span><span class="n">lattice</span><span class="p">,</span> <span class="n">space_group</span><span class="o">=</span><span class="n">space_group</span><span class="p">,</span> <span class="n">_arrays</span><span class="o">=</span><span class="n">arrays</span><span class="p">)</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">current_crystal</span> <span class="o">=</span> <span class="n">crystal</span>
+    <span class="k">return</span> <span class="n">crystal</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_send_sites</span><span class="p">(</span><span class="n">arrays</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Let DISCUS build the crystal of ``arrays`` (from crystal_from_sites)."""</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">session</span><span class="p">()</span>
+    <span class="n">core</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">_c</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">current_crystal</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">arrays</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"random_state"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>   <span class="c1"># "apply": the same vacancies again</span>
+        <span class="n">saved</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">random_state</span><span class="p">()</span>
+        <span class="n">core</span><span class="o">.</span><span class="n">set_random_state</span><span class="p">(</span><span class="n">arrays</span><span class="p">[</span><span class="s2">"random_state"</span><span class="p">])</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">core</span><span class="o">.</span><span class="n">clear_error</span><span class="p">()</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">set_cell</span><span class="p">(</span><span class="n">arrays</span><span class="p">[</span><span class="s2">"lattice"</span><span class="p">],</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"space_group"</span><span class="p">],</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"origin"</span><span class="p">],</span>
+                           <span class="n">arrays</span><span class="p">[</span><span class="s2">"setting"</span><span class="p">],</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"cells"</span><span class="p">],</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"names"</span><span class="p">],</span>
+                           <span class="n">arrays</span><span class="p">[</span><span class="s2">"b_iso"</span><span class="p">],</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"occupancy"</span><span class="p">],</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">],</span>
+                           <span class="n">arrays</span><span class="p">[</span><span class="s2">"types"</span><span class="p">],</span> <span class="n">arrays</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"u_aniso"</span><span class="p">),</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"tolerance"</span><span class="p">],</span>
+                           <span class="n">arrays</span><span class="p">[</span><span class="s2">"occupancy_mode"</span><span class="p">])</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">saved</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">core</span><span class="o">.</span><span class="n">set_random_state</span><span class="p">(</span><span class="n">saved</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">s</span><span class="o">.</span><span class="n">_error</span><span class="p">(</span><span class="s2">"DISCUS refused the asymmetric unit"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="crystal_from_cif">
+<a class="viewcode-back" href="../../api.html#diffuse.crystal_from_cif">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">crystal_from_cif</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                     <span class="n">occupancy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"keep"</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-5</span><span class="p">,</span>
+                     <span class="n">merge_types</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build a crystal from a CIF: gemmi reads it, DISCUS applies the space group.</span>
+
+<span class="sd">    The CIF's asymmetric unit (site names, coordinates, occupancies,</span>
+<span class="sd">    U_iso or anisotropic U) and space group go to</span>
+<span class="sd">    :func:`crystal_from_sites`; no file is written.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    source : str or os.PathLike</span>
+<span class="sd">        A CIF file, or the text of a CIF.</span>
+<span class="sd">    block : str, optional</span>
+<span class="sd">        Name of the data block; default: the only block, or the first</span>
+<span class="sd">        block with atom sites.</span>
+<span class="sd">    supercell, occupancy, tolerance, merge_types</span>
+<span class="sd">        As for :func:`crystal_from_sites`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Crystal</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ImportError</span>
+<span class="sd">        If gemmi is not installed (``pip install gemmi``).</span>
+<span class="sd">    DiffuseError</span>
+<span class="sd">        If the CIF has no space group or no sites, or DISCUS refuses it.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Atom names are the CIF ``_atom_site_type_symbol`` (in capitals, at most</span>
+<span class="sd">    4 characters, for example ``"TI4+"``), else the element of the label.</span>
+<span class="sd">    The space group comes from the CIF's symmetry operations or Hall</span>
+<span class="sd">    symbol when it lists them (so origin choice 2 is recognised); a CIF</span>
+<span class="sd">    with only a Hermann-Mauguin symbol is read in origin choice 1, as</span>
+<span class="sd">    DISCUS does, unless the symbol ends in ``:2``. Rhombohedral groups take</span>
+<span class="sd">    their axes from the lattice. A site without displacement parameters</span>
+<span class="sd">    gets B = 0 from the CIF, which DISCUS replaces by its default.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import diffuse as dc</span>
+<span class="sd">    &gt;&gt;&gt; cr = dc.crystal_from_cif("anatase.cif", supercell=(4, 4, 2))  # doctest: +SKIP</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">Structure</span><span class="o">.</span><span class="n">from_cif</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">(</span>
+        <span class="n">supercell</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="n">occupancy</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">merge_types</span><span class="o">=</span><span class="n">merge_types</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_cif</span><span class="p">(</span><span class="n">gemmi</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">block_name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""(lattice, space group symbol, origin choice, sites) from a CIF."""</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="n">text</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"data_"</span><span class="p">)):</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">cif</span><span class="o">.</span><span class="n">read_string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">cif</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">block_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">blk</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">find_block</span><span class="p">(</span><span class="n">block_name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">blk</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no data block </span><span class="si">{</span><span class="n">block_name</span><span class="si">!r}</span><span class="s2"> in the CIF"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">doc</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">find_value</span><span class="p">(</span><span class="s2">"_atom_site_fract_x"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                 <span class="ow">or</span> <span class="n">b</span><span class="o">.</span><span class="n">find_loop</span><span class="p">(</span><span class="s2">"_atom_site_fract_x"</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"no data block with atom sites in the CIF"</span><span class="p">)</span>
+        <span class="n">blk</span> <span class="o">=</span> <span class="n">found</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">make_small_structure_from_block</span><span class="p">(</span><span class="n">blk</span><span class="p">)</span>
+    <span class="c1"># The space group: from the listed operations or the Hall symbol if the</span>
+    <span class="c1"># CIF has them, else from the H-M symbol, read with DISCUS's default</span>
+    <span class="c1"># origin choice 1 unless the symbol says ":2".</span>
+    <span class="n">sg</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">st</span><span class="o">.</span><span class="n">symops</span><span class="p">:</span>
+        <span class="n">sg</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_ops</span><span class="p">(</span><span class="n">gemmi</span><span class="o">.</span><span class="n">GroupOps</span><span class="p">([</span><span class="n">gemmi</span><span class="o">.</span><span class="n">Op</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">st</span><span class="o">.</span><span class="n">symops</span><span class="p">]))</span>
+    <span class="k">if</span> <span class="n">sg</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_hall</span><span class="p">:</span>
+        <span class="n">sg</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_ops</span><span class="p">(</span><span class="n">gemmi</span><span class="o">.</span><span class="n">symops_from_hall</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spacegroup_hall</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">sg</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_hm</span><span class="p">:</span>
+        <span class="n">hm</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_hm</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">sg</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_name</span><span class="p">(</span><span class="n">hm</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">hm</span> <span class="k">else</span> <span class="n">hm</span> <span class="o">+</span> <span class="s2">":1"</span><span class="p">)</span> \
+            <span class="ow">or</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_name</span><span class="p">(</span><span class="n">hm</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sg</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_number</span><span class="p">:</span>
+        <span class="n">sg</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_number</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spacegroup_number</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"the CIF has no space group gemmi recognises"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">st</span><span class="o">.</span><span class="n">sites</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"the CIF has no atom sites"</span><span class="p">)</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">sg</span><span class="o">.</span><span class="n">ext</span> <span class="o">==</span> <span class="s2">"2"</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">cell</span>
+    <span class="n">lattice</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">beta</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">gamma</span><span class="p">)</span>
+    <span class="n">sites</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="n">st</span><span class="o">.</span><span class="n">sites</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">type_symbol</span> <span class="ow">or</span> <span class="n">site</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">fract</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">site</span><span class="o">.</span><span class="n">fract</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">site</span><span class="o">.</span><span class="n">fract</span><span class="o">.</span><span class="n">z</span>
+        <span class="k">if</span> <span class="n">site</span><span class="o">.</span><span class="n">aniso</span><span class="o">.</span><span class="n">nonzero</span><span class="p">():</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">aniso</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">u11</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">u22</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">u33</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">u23</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">u13</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">u12</span><span class="p">)</span>
+            <span class="n">sites</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Site</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="n">site</span><span class="o">.</span><span class="n">occ</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">site</span><span class="o">.</span><span class="n">label</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sites</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Site</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">_U_TO_B</span> <span class="o">*</span> <span class="n">site</span><span class="o">.</span><span class="n">u_iso</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="n">site</span><span class="o">.</span><span class="n">occ</span><span class="p">,</span>
+                              <span class="n">label</span><span class="o">=</span><span class="n">site</span><span class="o">.</span><span class="n">label</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">lattice</span><span class="p">,</span> <span class="n">sg</span><span class="o">.</span><span class="n">short_name</span><span class="p">(),</span> <span class="n">origin</span><span class="p">,</span> <span class="n">sites</span>
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># The asymmetric unit as an object</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<div class="viewcode-block" id="Structure">
+<a class="viewcode-back" href="../../api.html#diffuse.Structure">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Structure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An asymmetric unit: lattice, space group and sites.</span>
+
+<span class="sd">    The editable, crystallographic description of a structure, kept in</span>
+<span class="sd">    Python. :meth:`build` lets DISCUS expand it into a :class:`Crystal`</span>
+<span class="sd">    (:func:`crystal_from_sites`); :meth:`from_cif` and :meth:`to_cif` read</span>
+<span class="sd">    and write CIF through gemmi; :meth:`Crystal.find_symmetry` finds it for</span>
+<span class="sd">    a crystal given atom by atom.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    lattice : sequence of 6 float</span>
+<span class="sd">        ``(a, b, c, alpha, beta, gamma)`` in Å and degrees.</span>
+<span class="sd">    space_group : str</span>
+<span class="sd">        Hermann-Mauguin symbol as DISCUS knows it, for example ``"I41/amd"``.</span>
+<span class="sd">    sites : list of Site</span>
+<span class="sd">        The asymmetric unit.</span>
+<span class="sd">    origin_choice : int, optional</span>
+<span class="sd">        1 (default) or 2.</span>
+<span class="sd">    setting : str, optional</span>
+<span class="sd">        Axis setting of an orthorhombic group, default ``"abc"``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import diffuse as dc</span>
+<span class="sd">    &gt;&gt;&gt; s = dc.Structure((3.785, 3.785, 9.514, 90, 90, 90), "I41/amd",</span>
+<span class="sd">    ...                  [dc.Site("TI4+", 0, 0, 0, b=0.4), dc.Site("O2-", 0, 0, 0.2081, b=0.6)])</span>
+<span class="sd">    &gt;&gt;&gt; cr = s.build((4, 4, 2))  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; text = s.to_cif()  # doctest: +SKIP</span>
+<span class="sd">    """</span>
+
+    <span class="n">lattice</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">space_group</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">sites</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">origin_choice</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">setting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"abc"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lattice</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lattice</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lattice</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"lattice must be (a, b, c, alpha, beta, gamma)"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sites</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sites</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">Site</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">sites</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sites must be dc.Site objects"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">space_group</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">space_group</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">cell</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lattice</span><span class="p">)</span>
+        <span class="n">extra</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">", origin_choice=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">origin_choice</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin_choice</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">extra</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">", setting='</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">setting</span><span class="si">}</span><span class="s2">'"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">setting</span> <span class="o">!=</span> <span class="s2">"abc"</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"Structure(lattice=(</span><span class="si">{</span><span class="n">cell</span><span class="si">}</span><span class="s2">), space_group='</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">space_group</span><span class="si">}</span><span class="s2">'</span><span class="si">{</span><span class="n">extra</span><span class="si">}</span><span class="s2">, "</span>
+                <span class="sa">f</span><span class="s2">"sites=[</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">sites</span><span class="p">)</span><span class="si">}</span><span class="s2">])"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Structure.build">
+<a class="viewcode-back" href="../../api.html#diffuse.Structure.build">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="o">*</span><span class="p">,</span> <span class="n">merge_types</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+              <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-5</span><span class="p">,</span> <span class="n">occupancy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"keep"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Let DISCUS expand the asymmetric unit into a crystal.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        supercell, merge_types, tolerance, occupancy</span>
+<span class="sd">            As for :func:`crystal_from_sites`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Crystal</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">crystal_from_sites</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lattice</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">space_group</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sites</span><span class="p">,</span>
+                                  <span class="n">origin_choice</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">origin_choice</span><span class="p">,</span> <span class="n">setting</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">setting</span><span class="p">,</span>
+                                  <span class="n">supercell</span><span class="o">=</span><span class="n">supercell</span><span class="p">,</span> <span class="n">merge_types</span><span class="o">=</span><span class="n">merge_types</span><span class="p">,</span>
+                                  <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="n">occupancy</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Structure.from_cif">
+<a class="viewcode-back" href="../../api.html#diffuse.Structure.from_cif">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_cif</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Structure"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read the asymmetric unit of a CIF (file or text) through gemmi.</span>
+
+<span class="sd">        See :func:`crystal_from_cif` for how the names, displacement</span>
+<span class="sd">        parameters and the origin choice are taken.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Structure</span>
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">gemmi</span>
+        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"Structure.from_cif needs gemmi: pip install gemmi"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+        <span class="n">lattice</span><span class="p">,</span> <span class="n">space_group</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">sites</span> <span class="o">=</span> <span class="n">_read_cif</span><span class="p">(</span><span class="n">gemmi</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">block</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">lattice</span><span class="p">,</span> <span class="n">space_group</span><span class="p">,</span> <span class="n">sites</span><span class="p">,</span> <span class="n">origin_choice</span><span class="o">=</span><span class="n">origin</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Structure.to_cif">
+<a class="viewcode-back" href="../../api.html#diffuse.Structure.to_cif">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_cif</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"diffuse"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write the asymmetric unit as a CIF, through gemmi.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str or os.PathLike, optional</span>
+<span class="sd">            File to write; the text is returned either way.</span>
+<span class="sd">        name : str, optional</span>
+<span class="sd">            The data block name. Default ``"diffuse"``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The CIF: cell, space group (H-M symbol, Hall symbol and the</span>
+<span class="sd">            operations), and per site label, type symbol, coordinates,</span>
+<span class="sd">            occupancy and U_iso, with the anisotropic U where given.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ImportError</span>
+<span class="sd">            If gemmi is not installed.</span>
+<span class="sd">        DiffuseError</span>
+<span class="sd">            If gemmi does not know the space group, or the setting is not</span>
+<span class="sd">            ``"abc"`` (give the space group by its name in that setting).</span>
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">gemmi</span>
+        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"Structure.to_cif needs gemmi: pip install gemmi"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">setting</span> <span class="o">!=</span> <span class="s2">"abc"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"to_cif writes the standard setting only; give the space "</span>
+                               <span class="s2">"group by its name in the other setting instead"</span><span class="p">)</span>
+        <span class="n">sg</span> <span class="o">=</span> <span class="n">_gemmi_spacegroup</span><span class="p">(</span><span class="n">gemmi</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">space_group</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin_choice</span><span class="p">)</span>
+        <span class="n">st</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">SmallStructure</span><span class="p">()</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">cell</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">UnitCell</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">lattice</span><span class="p">)</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_hm</span> <span class="o">=</span> <span class="n">sg</span><span class="o">.</span><span class="n">xhm</span><span class="p">()</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_hall</span> <span class="o">=</span> <span class="n">sg</span><span class="o">.</span><span class="n">hall</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_number</span> <span class="o">=</span> <span class="n">sg</span><span class="o">.</span><span class="n">number</span>
+        <span class="n">used</span><span class="p">:</span> <span class="nb">set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sites</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">site</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">SmallStructure</span><span class="o">.</span><span class="n">Site</span><span class="p">()</span>
+            <span class="n">element</span> <span class="o">=</span> <span class="n">_element_of</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">label</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">element</span><span class="si">}{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">while</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">used</span><span class="p">:</span>
+                <span class="n">label</span> <span class="o">+=</span> <span class="s2">"_"</span>
+            <span class="n">used</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+            <span class="n">site</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
+            <span class="n">site</span><span class="o">.</span><span class="n">type_symbol</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="n">site</span><span class="o">.</span><span class="n">element</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">Element</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+            <span class="n">site</span><span class="o">.</span><span class="n">fract</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">Fractional</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+            <span class="n">site</span><span class="o">.</span><span class="n">occ</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">occupancy</span>
+            <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">u_aniso</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">u11</span><span class="p">,</span> <span class="n">u22</span><span class="p">,</span> <span class="n">u33</span><span class="p">,</span> <span class="n">u23</span><span class="p">,</span> <span class="n">u13</span><span class="p">,</span> <span class="n">u12</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">u_aniso</span>
+                <span class="n">site</span><span class="o">.</span><span class="n">aniso</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">SMat33d</span><span class="p">(</span><span class="n">u11</span><span class="p">,</span> <span class="n">u22</span><span class="p">,</span> <span class="n">u33</span><span class="p">,</span> <span class="n">u12</span><span class="p">,</span> <span class="n">u13</span><span class="p">,</span> <span class="n">u23</span><span class="p">)</span>
+                <span class="n">site</span><span class="o">.</span><span class="n">u_iso</span> <span class="o">=</span> <span class="p">(</span><span class="n">u11</span> <span class="o">+</span> <span class="n">u22</span> <span class="o">+</span> <span class="n">u33</span><span class="p">)</span> <span class="o">/</span> <span class="mf">3.0</span>       <span class="c1"># informative only</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">site</span><span class="o">.</span><span class="n">u_iso</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">b_iso</span> <span class="o">/</span> <span class="n">_U_TO_B</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">add_site</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">setup_cell_images</span><span class="p">()</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">make_cif_block</span><span class="p">()</span>
+        <span class="n">ops</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">init_loop</span><span class="p">(</span><span class="s2">"_space_group_symop_"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"operation_xyz"</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">sg</span><span class="o">.</span><span class="n">operations</span><span class="p">():</span>
+            <span class="n">ops</span><span class="o">.</span><span class="n">add_row</span><span class="p">([</span><span class="n">gemmi</span><span class="o">.</span><span class="n">cif</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">triplet</span><span class="p">())])</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">as_string</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">text</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_element_of</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""'TI4+' -&gt; 'Ti'."""</span>
+    <span class="n">letters</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">name</span> <span class="k">if</span> <span class="n">ch</span><span class="o">.</span><span class="n">isalpha</span><span class="p">())[:</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">letters</span><span class="o">.</span><span class="n">title</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_ELEMENTS</span><span class="p">:</span>
+        <span class="n">letters</span> <span class="o">=</span> <span class="n">letters</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">letters</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+
+
+<span class="n">_ELEMENTS</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"""H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu</span>
+<span class="s2">Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm</span>
+<span class="s2">Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np</span>
+<span class="s2">Pu Am Cm Bk Cf Es Fm Md No Lr D"""</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_gemmi_spacegroup</span><span class="p">(</span><span class="n">gemmi</span><span class="p">,</span> <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">origin</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""gemmi's space group for a DISCUS symbol and origin choice."""</span>
+    <span class="n">sym</span> <span class="o">=</span> <span class="n">symbol</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">sg</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">origin</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">sg</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_name</span><span class="p">(</span><span class="n">sym</span> <span class="o">+</span> <span class="s2">":2"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">sg</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_name</span><span class="p">(</span><span class="n">sym</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">sym</span> <span class="ow">or</span> <span class="n">origin</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">sym</span> <span class="o">+</span> <span class="s2">":1"</span><span class="p">)</span> \
+            <span class="ow">or</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">find_spacegroup_by_name</span><span class="p">(</span><span class="n">sym</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gemmi does not know the space group </span><span class="si">{</span><span class="n">symbol</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sg</span>
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># Finding the symmetry of a crystal (spglib)</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_cif_u_to_cart</span><span class="p">(</span><span class="n">lattice_rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">u6</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""U (CIF convention, on the axes scaled by |a*|, |b*|, |c*|) as a</span>
+<span class="sd">    Cartesian 3x3 tensor; lattice vectors as rows."""</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lattice_rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">u11</span><span class="p">,</span> <span class="n">u22</span><span class="p">,</span> <span class="n">u33</span><span class="p">,</span> <span class="n">u23</span><span class="p">,</span> <span class="n">u13</span><span class="p">,</span> <span class="n">u12</span> <span class="o">=</span> <span class="n">u6</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">u11</span><span class="p">,</span> <span class="n">u12</span><span class="p">,</span> <span class="n">u13</span><span class="p">],</span> <span class="p">[</span><span class="n">u12</span><span class="p">,</span> <span class="n">u22</span><span class="p">,</span> <span class="n">u23</span><span class="p">],</span> <span class="p">[</span><span class="n">u13</span><span class="p">,</span> <span class="n">u23</span><span class="p">,</span> <span class="n">u33</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">a</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">n</span> <span class="o">@</span> <span class="n">u</span> <span class="o">@</span> <span class="n">n</span> <span class="o">@</span> <span class="n">a</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cart_to_cif_u</span><span class="p">(</span><span class="n">lattice_rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">ucart</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lattice_rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">n_inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">ai</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">n_inv</span> <span class="o">@</span> <span class="n">ai</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">ucart</span> <span class="o">@</span> <span class="n">ai</span> <span class="o">@</span> <span class="n">n_inv</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cell_parameters</span><span class="p">(</span><span class="n">rows</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""(a, b, c, alpha, beta, gamma) of lattice vectors (rows), with lengths</span>
+<span class="sd">    and angles that are equal to rounding made exactly equal, and angles of</span>
+<span class="sd">    90 and 120 degrees exact (DISCUS compares them exactly)."""</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">angle</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">u</span> <span class="o">@</span> <span class="n">v</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">),</span>
+                                                  <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))))</span>
+    <span class="n">al</span><span class="p">,</span> <span class="n">be</span><span class="p">,</span> <span class="n">ga</span> <span class="o">=</span> <span class="n">angle</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">rows</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="n">angle</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rows</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="n">angle</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rows</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">lengths</span><span class="p">,</span> <span class="n">angles</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">],</span> <span class="p">[</span><span class="n">al</span><span class="p">,</span> <span class="n">be</span><span class="p">,</span> <span class="n">ga</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lengths</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">lengths</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-8</span> <span class="o">*</span> <span class="n">lengths</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
+                <span class="n">lengths</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">lengths</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">angles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">angles</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+                <span class="n">angles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">angles</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="n">angles</span> <span class="o">=</span> <span class="p">[</span><span class="mf">90.0</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">90</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="k">else</span> <span class="mf">120.0</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">120</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="k">else</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">angles</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span> <span class="o">+</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_spglib_dataset</span><span class="p">(</span><span class="n">spglib</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">symprec</span><span class="p">,</span> <span class="n">angle_tolerance</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""spglib's dataset, or None; quiet about spglib's change of error</span>
+<span class="sd">    handling (2.5: a warning, later: an exception)."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+    <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">spglib</span><span class="o">.</span><span class="n">get_symmetry_dataset</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">symprec</span><span class="o">=</span><span class="n">symprec</span><span class="p">,</span>
+                                               <span class="n">angle_tolerance</span><span class="o">=</span><span class="n">angle_tolerance</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>                    <span class="c1"># spglib.error.SpglibError</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"SpglibError"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">raise</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find_symmetry</span><span class="p">(</span><span class="n">crystal</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">symprec</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">angle_tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Structure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Space group and asymmetric unit of a periodic crystal, found by spglib.</span>
+
+<span class="sd">    See :meth:`Crystal.find_symmetry`.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">spglib</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"find_symmetry needs spglib: pip install spglib "</span>
+                          <span class="s2">"(or pip install .[symmetry])"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_ensure_loaded</span>
+
+    <span class="n">_ensure_loaded</span><span class="p">(</span><span class="n">crystal</span><span class="p">)</span>
+    <span class="n">core</span> <span class="o">=</span> <span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">_c</span>
+    <span class="n">pos</span><span class="p">,</span> <span class="n">types</span><span class="p">,</span> <span class="n">_prop</span><span class="p">,</span> <span class="n">_mole</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">atoms</span><span class="p">()</span>
+    <span class="n">names</span><span class="p">,</span> <span class="n">b_iso</span><span class="p">,</span> <span class="n">occ</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">atom_types</span><span class="p">()</span>
+    <span class="n">type_anis</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">type_anis</span><span class="p">()</span>
+    <span class="n">_lat</span><span class="p">,</span> <span class="n">_sg</span><span class="p">,</span> <span class="n">cells</span><span class="p">,</span> <span class="n">per_cell</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">cell</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">cells</span><span class="p">))</span> <span class="o">*</span> <span class="n">per_cell</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"find_symmetry needs a periodic crystal: whole unit cells "</span>
+                           <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span><span class="si">}</span><span class="s2"> atoms in </span><span class="si">{</span><span class="n">cells</span><span class="si">}</span><span class="s2"> cells of </span><span class="si">{</span><span class="n">per_cell</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">types</span> <span class="o">&gt;</span> <span class="mi">0</span>                                   <span class="c1"># vacancies are left out</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">keep</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"the crystal has no atoms"</span><span class="p">)</span>
+    <span class="n">uij</span><span class="p">,</span> <span class="n">_prin</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">adps</span><span class="p">()</span>
+    <span class="n">adps</span> <span class="o">=</span> <span class="n">uij</span><span class="p">[</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">uij</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">unit</span> <span class="o">=</span> <span class="n">crystal</span><span class="o">.</span><span class="n">lattice_vectors</span><span class="p">()</span>
+    <span class="n">super_rows</span> <span class="o">=</span> <span class="n">unit</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">frac</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mod</span><span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="c1"># Atoms are told apart by name, B and occupancy: DISCUS may give atoms of</span>
+    <span class="c1"># one site several types (one per tensor), which are equivalent here.</span>
+    <span class="n">classes</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">of_type</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">classes</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="nb">str</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">t</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">b_iso</span><span class="p">[</span><span class="n">t</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">occ</span><span class="p">[</span><span class="n">t</span><span class="p">])),</span>
+                                           <span class="nb">len</span><span class="p">(</span><span class="n">classes</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">))])</span>
+    <span class="n">numbers</span> <span class="o">=</span> <span class="n">of_type</span><span class="p">[</span><span class="n">types</span><span class="p">[</span><span class="n">keep</span><span class="p">]]</span>
+    <span class="n">first_type</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">(</span><span class="n">of_type</span><span class="p">)))}</span>
+    <span class="n">aniso_class</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">type_anis</span><span class="p">[</span><span class="n">of_type</span> <span class="o">==</span> <span class="n">c</span><span class="p">][:,</span> <span class="mi">1</span><span class="p">:]))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">_spglib_dataset</span><span class="p">(</span><span class="n">spglib</span><span class="p">,</span> <span class="p">(</span><span class="n">super_rows</span><span class="p">,</span> <span class="n">frac</span><span class="p">,</span> <span class="n">numbers</span><span class="p">),</span> <span class="n">symprec</span><span class="p">,</span> <span class="n">angle_tolerance</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"spglib found no symmetry (try a larger symprec)"</span><span class="p">)</span>
+    <span class="n">std_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">std_lattice</span><span class="p">)</span>
+    <span class="n">std_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mod</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">std_positions</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">std_types</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">std_types</span><span class="p">)</span>
+    <span class="c1"># The orbits of the standardised cell</span>
+    <span class="n">std_data</span> <span class="o">=</span> <span class="n">_spglib_dataset</span><span class="p">(</span><span class="n">spglib</span><span class="p">,</span> <span class="p">(</span><span class="n">std_rows</span><span class="p">,</span> <span class="n">std_pos</span><span class="p">,</span> <span class="n">std_types</span><span class="p">),</span> <span class="n">symprec</span><span class="p">,</span> <span class="n">angle_tolerance</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">std_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="s2">"spglib could not analyse its own standard cell"</span><span class="p">)</span>
+    <span class="n">reps</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">std_data</span><span class="o">.</span><span class="n">equivalent_atoms</span><span class="p">),</span>
+                  <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">std_types</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">i</span><span class="p">))</span>
+    <span class="c1"># Each atom of the standard cell came from an input atom (the same</span>
+    <span class="c1"># atom of the primitive cell); its tensor turns with the cell.</span>
+    <span class="n">to_prim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">mapping_to_primitive</span><span class="p">)</span>
+    <span class="n">std_to_prim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">std_mapping_to_primitive</span><span class="p">)</span>
+    <span class="n">rot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">std_rotation_matrix</span><span class="p">)</span>
+    <span class="n">kept_adps</span> <span class="o">=</span> <span class="n">adps</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
+    <span class="n">sites</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">reps</span><span class="p">:</span>
+        <span class="bp">cls</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">std_types</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">first_type</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">std_pos</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">10</span><span class="p">)</span> <span class="o">%</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">aniso_class</span><span class="p">[</span><span class="bp">cls</span><span class="p">]:</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">to_prim</span> <span class="o">==</span> <span class="n">std_to_prim</span><span class="p">[</span><span class="n">i</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">ucart</span> <span class="o">=</span> <span class="n">rot</span> <span class="o">@</span> <span class="n">_cif_u_to_cart</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span> <span class="n">kept_adps</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">@</span> <span class="n">rot</span><span class="o">.</span><span class="n">T</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">_cart_to_cif_u</span><span class="p">(</span><span class="n">std_rows</span><span class="p">,</span> <span class="n">ucart</span><span class="p">),</span> <span class="mi">12</span><span class="p">))</span>
+            <span class="n">sites</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Site</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">t</span><span class="p">]),</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">occ</span><span class="p">[</span><span class="n">t</span><span class="p">])))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sites</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Site</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">t</span><span class="p">]),</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">b_iso</span><span class="p">[</span><span class="n">t</span><span class="p">]),</span>
+                              <span class="n">occupancy</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">occ</span><span class="p">[</span><span class="n">t</span><span class="p">])))</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">choice</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2"</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">symbol</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">international</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Structure</span><span class="p">(</span><span class="n">_cell_parameters</span><span class="p">(</span><span class="n">std_rows</span><span class="p">),</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">sites</span><span class="p">,</span> <span class="n">origin_choice</span><span class="o">=</span><span class="n">origin</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright DiffuseCode developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

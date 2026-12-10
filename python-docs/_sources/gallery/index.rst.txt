@@ -6,8 +6,10 @@ Examples
 Short scripts that use the ``diffuse`` package. Each one runs DISCUS when the
 documentation is built, so the output and plots here are real results.
 
-To run them (and the notebooks ``interactive_plots.ipynb`` and
-``crystals_and_ase.ipynb``, crystals in Python and ASE) yourself, copy the
+To run them (and the notebooks ``interactive_plots.ipynb``,
+``crystals_and_ase.ipynb``, crystals in Python and ASE, and
+``asymmetric_unit_and_symmetry.ipynb``, crystals from an asymmetric unit and
+finding their symmetry) yourself, copy the
 folder ``python/examples`` out of your DiffuseCode clone first, for example
 ``cp -r python/examples ~/diffuse-examples``: Jupyter saves a notebook with
 its results, which would change the file in the clone and block ``git pull``.
@@ -77,6 +79,23 @@ its results, which would change the file in the clone and block ``git pull``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Crystallographers describe a structure by its lattice, its space group and the few atoms of the asymmetric unit. diffuse.crystal_from_sites takes exactly that from Python; DISCUS applies the space group with its own symmetry code (as read cell does for a file), rotates anisotropic displacement tensors for each equivalent atom and builds the supercell. No file is written. diffuse.crystal_from_cif does the same for a CIF, read by gemmi.">
+
+.. only:: html
+
+  .. image:: /gallery/images/thumb/sphx_glr_sites_and_space_groups_thumb.png
+    :alt:
+
+  :doc:`/gallery/sites_and_space_groups`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A crystal from its asymmetric unit</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Read a CIF file, let DISCUS build a supercell, calculate X-ray and neutron powder patterns with the Debye equation, and plot them with matplotlib.">
 
 .. only:: html
@@ -122,6 +141,7 @@ its results, which would change the file in the clone and block ``git pull``.
    /gallery/errors_and_seeds
    /gallery/pdf_demo
    /gallery/fourier_demo
+   /gallery/sites_and_space_groups
    /gallery/powder_demo
    /gallery/crystals_from_python
 

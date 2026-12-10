@@ -454,6 +454,7 @@
 <li class="toctree-l1"><a class="reference internal" href="errors_and_seeds.html">Errors and reproducible random numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pdf_demo.html">Pair distribution functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fourier_demo.html">Single-crystal diffraction and diffuse scattering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sites_and_space_groups.html">A crystal from its asymmetric unit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="powder_demo.html">Powder patterns of anatase</a></li>
 <li class="toctree-l1"><a class="reference internal" href="crystals_from_python.html">Crystals from Python: arrays and ASE</a></li>
 </ul>
@@ -517,8 +518,10 @@
 <h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
 <p>Short scripts that use the <code class="docutils literal notranslate"><span class="pre">diffuse</span></code> package. Each one runs DISCUS when the
 documentation is built, so the output and plots here are real results.</p>
-<p>To run them (and the notebooks <code class="docutils literal notranslate"><span class="pre">interactive_plots.ipynb</span></code> and
-<code class="docutils literal notranslate"><span class="pre">crystals_and_ase.ipynb</span></code>, crystals in Python and ASE) yourself, copy the
+<p>To run them (and the notebooks <code class="docutils literal notranslate"><span class="pre">interactive_plots.ipynb</span></code>,
+<code class="docutils literal notranslate"><span class="pre">crystals_and_ase.ipynb</span></code>, crystals in Python and ASE, and
+<code class="docutils literal notranslate"><span class="pre">asymmetric_unit_and_symmetry.ipynb</span></code>, crystals from an asymmetric unit and
+finding their symmetry) yourself, copy the
 folder <code class="docutils literal notranslate"><span class="pre">python/examples</span></code> out of your DiffuseCode clone first, for example
 <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span> <span class="pre">python/examples</span> <span class="pre">~/diffuse-examples</span></code>: Jupyter saves a notebook with
 its results, which would change the file in the clone and block <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>.</p>
@@ -531,6 +534,9 @@ its results, which would change the file in the clone and block <code class="doc
 </div><div class="sphx-glr-thumbcontainer" tooltip="Calculate intensities on planes in reciprocal space with diffuse.fourier, for an ordered crystal (anatase) and for a Cu/Au layer with short-range order, where removing the average structure leaves the diffuse scattering."><img alt="" src="../_images/sphx_glr_fourier_demo_thumb.png" />
 <p><a class="reference internal" href="fourier_demo.html"><span class="doc">Single-crystal diffraction and diffuse scattering</span></a></p>
   <div class="sphx-glr-thumbnail-title">Single-crystal diffraction and diffuse scattering</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Crystallographers describe a structure by its lattice, its space group and the few atoms of the asymmetric unit. diffuse.crystal_from_sites takes exactly that from Python; DISCUS applies the space group with its own symmetry code (as read cell does for a file), rotates anisotropic displacement tensors for each equivalent atom and builds the supercell. No file is written. diffuse.crystal_from_cif does the same for a CIF, read by gemmi."><img alt="" src="../_images/sphx_glr_sites_and_space_groups_thumb.png" />
+<p><a class="reference internal" href="sites_and_space_groups.html"><span class="doc">A crystal from its asymmetric unit</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A crystal from its asymmetric unit</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Read a CIF file, let DISCUS build a supercell, calculate X-ray and neutron powder patterns with the Debye equation, and plot them with matplotlib."><img alt="" src="../_images/sphx_glr_powder_demo_thumb.png" />
 <p><a class="reference internal" href="powder_demo.html"><span class="doc">Powder patterns of anatase</span></a></p>
   <div class="sphx-glr-thumbnail-title">Powder patterns of anatase</div>
