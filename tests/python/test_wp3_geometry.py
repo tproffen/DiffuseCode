@@ -144,13 +144,14 @@ def test_project_against_discus(dc, space):
     assert np.isclose(np.einsum("i,ij,j", q.perpendicular, cr.metric_tensor(), V), 0, atol=1e-10)
 
 
-@pytest.mark.xfail(strict=True, reason="DISCUS bug: project computes the parallel part as "
-                   "v / (u.v) / (v.v) instead of v (u.v) / (v.v) (discus/prog/metric.f90, do_proj)")
-def test_discus_project_parallel_part(dc):
+@pytest.mark.parametrize("space", ["dddd", "rrrr", "drdr", "rddd"])
+def test_discus_project_parallel_part(dc, space):
+    """Fixed DISCUS bug (Dec 2026, metric.f90, do_proj): the parallel part
+    was v / (u.v) / (v.v) instead of v (u.v) / (v.v)."""
     cr = triclinic(dc)
     cr.atoms()
-    r = res(dc, f"project {vec(U)}, {vec(V)}, dddd")
-    assert np.allclose(r[:3], cr.project(U, V).parallel, rtol=1e-6)
+    r = res(dc, f"project {vec(U)}, {vec(V)}, {space}")
+    assert np.allclose(r[:3], cr.project(U, V, space).parallel, rtol=1e-6, atol=1e-10)
 
 
 def test_vector_input_checks(dc):

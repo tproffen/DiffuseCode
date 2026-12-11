@@ -184,7 +184,7 @@ test that documents the current behaviour.
 | **Fixed** (Dec 2026, `chem.f90`): `chem bval` set error -75 before the element lookup and never cleared it, took the neighbour's element from the centre atom, and found no parameters for an anion centre (the table lists the cation first) | `bval` failed for every atom | `test_bond_valence_matches_chem_bval` |
 | **Fixed** (Dec 2026, `chem.f90`): `chem_set_neig` grew the correlation arrays but never the arrays of distance definitions (`alloc_chem_dist`: `chem_rmin`, `chem_rmax`, `chem_cang` ...), nor `chem_dir` | a second `set neig, dis` (or `number:2`) wrote past their end: heap corruption and a crash some commands later | `test_many_distance_neighbourhoods` |
 | **Fixed** (Dec 2026, `chem.f90`): `corr disp` with `dir, all` divided by the displacement projected on the other atom's instead of the whole displacement (and used 1 for the first atom) | perfectly correlated displacements gave 0.92 instead of 1; not the correlation coefficient the help describes | `test_displacement_correlations_exact`, `test_thermal_snapshot_matches_numpy` |
-| `project` (`do_proj`, `metric.f90`) computes the part of u along v as `v / (u·v) / (v·v)` instead of `v (u·v) / (v·v)` (the commented-out old loop has it right) | `res[1..3]` of `project` are wrong; the perpendicular part and the angle are right. `Crystal.project()` is not affected (NumPy) | `test_discus_project_parallel_part` |
+| **Fixed** (Dec 2026, `metric.f90`): `project` (`do_proj`) computed the part of u along v as `v / (u·v) / (v·v)` instead of `v (u·v) / (v·v)` (the commented-out old loop had it right) | `res[1..3]` of `project` were wrong; the perpendicular part and the angle were right | `test_discus_project_parallel_part` |
 | DISCUS `replace` changes an atom's type but not its displacement-tensor entry (worked around: `dc_set_atom_types` sets it for isotropic types) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors` |
 
 `dc.make_crystal` works around the first one. The first two together mean:
@@ -485,7 +485,7 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 | `connectivity` | `crystal.connectivity(...)` | DISCUS connectivity definitions (used by MMC and chem) | P2 |
 | `property` | `crystal.properties()`, `select()`, `set_property()` | the per-atom flags (normal, molecule, surface, inside, outside ...); user properties by connectivity wait for WP8 | **done** |
 | `d2r`, `r2d`, `vprod` | `crystal.to_reciprocal(v)`, `to_direct(v)`, `cross(u, v)`, `length`, `angle` | vector maths in the crystal metric (NumPy) | **done** |
-| `project` | `crystal.project(u, v)` | projections in real and reciprocal space | **done** (DISCUS's own is wrong, see bugs) |
+| `project` | `crystal.project(u, v)` | projections in real and reciprocal space | **done** (DISCUS's own fixed, see bugs) |
 
 ### Changing the crystal
 

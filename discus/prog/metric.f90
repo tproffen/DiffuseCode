@@ -440,7 +440,7 @@ IF (ier_num.eq.0) then
 !              DO i = 1, 3 
 !              w (i) = v (i) * uv / vv 
 !              ENDDO 
-         w = v / uv / vv
+         w = v * uv / vv
 !                                                                       
          IF (cpara (7) (3:3) .eq.'r') then 
 !                                                                       

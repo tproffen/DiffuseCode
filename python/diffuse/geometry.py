@@ -238,12 +238,6 @@ def project(self, u, v, space: str = "dddd") -> Projection:
     Projection
         ``(parallel, perpendicular, angle)``; ``parallel + perpendicular``
         is u (in direct space).
-
-    Notes
-    -----
-    DISCUS's ``project`` command returns a wrong parallel part
-    (``v / (u·v) / (v·v)`` instead of ``v (u·v) / (v·v)``, ``metric.f90``);
-    its perpendicular part and angle agree with this method.
     """
     flags = _space(space, 4)
     u, v = _vectors(u), _vectors(v)
