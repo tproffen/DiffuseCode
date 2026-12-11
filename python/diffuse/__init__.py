@@ -15,13 +15,14 @@ See migration/DiffuseCode_Python_Migration_Plan.md for where this is going.
 
 from ._session import DiffuseError, MacroError, Session, session
 from .crystal import Crystal, Property, StructureView, from_ase, make_crystal, read_structure
+from .disorder import AverageStructure, Neighbourhood
 from .fourier import FourierMap, fourier
 from .pdf import PDFPattern, pdf
 from .powder import PowderPattern, powder
 from .sites import Site, Structure, crystal_from_cif, crystal_from_sites
 
 __all__ = [
-    "Crystal", "DiffuseError", "FourierMap", "MacroError", "PDFPattern",
+    "Crystal", "DiffuseError", "FourierMap", "AverageStructure", "MacroError", "Neighbourhood", "PDFPattern",
     "PowderPattern", "Property", "Session", "Site", "Structure", "StructureView",
     "crystal_from_cif", "crystal_from_sites", "fourier", "from_ase", "make_crystal", "pdf", "powder", "read_structure", "reset", "run_macro", "seed",
     "session",
