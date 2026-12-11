@@ -19,7 +19,7 @@ import numpy as np
 
 LIBRARY = {"darwin": "libdiffuse_core.dylib", "win32": "diffuse_core.dll"}.get(
     sys.platform, "libdiffuse_core.so")
-API_VERSION = 8              # DC_API_VERSION in diffuse_core.h
+API_VERSION = 9              # DC_API_VERSION in diffuse_core.h
 ERR_LENGTHS = (4, 45, 560)   # DC_ERR_CLASS_LEN, DC_ERR_TEXT_LEN, DC_ERR_MSGS_LEN
 SPCGR_LEN = 16               # DC_SPCGR_LEN
 NAME_LEN = 4                 # DC_NAME_LEN
@@ -131,6 +131,9 @@ _SIGNATURES = {
     "dc_set_atom_types": ([_i64, _i32a], _i32),
     "dc_find_neighbours": ([_i64, _i32a, _i32a, _f64, _f64, _i32, _i32a], _i64),
     "dc_get_neighbours": ([_i64, _i64a, _i64a, _f64a, _f64a], _i32),
+    "dc_symmetry_count": ([], _i32),
+    "dc_get_symmetry": ([_i32, _f64a], _i32),
+    "dc_site_symmetry": ([_f64a, _i32, _f64a, _i32a, _i32a, _i32a, _chars, _chars], _i32),
 }
 
 
@@ -405,3 +408,27 @@ class CtypesCore:
         if self._lib.dc_get_neighbours(m, i, j, d, pos):
             raise RuntimeError("dc_get_neighbours: the number of pairs changed")
         return i - 1, j - 1, d, pos
+
+    # -- symmetry --------------------------------------------------------------
+    def symmetry(self) -> np.ndarray:
+        """The space-group operations DISCUS holds, shape (n, 4, 4)"""
+        n = int(self._lib.dc_symmetry_count())
+        mats = np.zeros((n, 4, 4))
+        if self._lib.dc_get_symmetry(n, mats):
+            raise RuntimeError("dc_get_symmetry: the number of operations changed")
+        return mats
+
+    def site_symmetry(self, position, first: bool) -> dict | None:
+        """DISCUS's "wyckoff" for one position; None on a DISCUS error."""
+        pos = np.ascontiguousarray(position, dtype=np.float64).copy()
+        mats = np.zeros((48, 4, 4))
+        ops, extra, info = np.zeros(48, np.int32), np.zeros(48, np.int32), np.zeros(3, np.int32)
+        point, fixed = ctypes.create_string_buffer(8), ctypes.create_string_buffer(48)
+        n = self._lib.dc_site_symmetry(pos, int(bool(first)), mats, ops, extra, info, point, fixed)
+        if n < 0:
+            return None
+        text = fixed.raw.decode()
+        return dict(position=pos, matrices=mats[:n], operations=ops[:n], extra=extra[:n].astype(bool),
+                    multiplicity=int(info[0]), group_order=int(info[1]), point_group_number=int(info[2]),
+                    point_group=point.raw.decode().strip(),
+                    fixed=tuple(text[16 * k:16 * k + 16].strip() for k in range(3)))

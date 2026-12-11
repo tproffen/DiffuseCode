@@ -22,8 +22,9 @@ IMPLICIT NONE
 !
 PRIVATE
 !
-INTEGER(C_INT), PARAMETER :: API_VERSION = 8   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
-                                                ! 6: properties, 7: atom types, 8: neighbours (WP3)
+INTEGER(C_INT), PARAMETER :: API_VERSION = 9   ! 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                                ! 6: properties, 7: atom types, 8: neighbours,
+                                                ! 9: symmetry operations, site symmetry (WP3)
 !
 !  Neighbour pairs found by dc_find_neighbours, until dc_get_neighbours
 INTEGER(C_INT64_T)                              :: nb_count = 0
@@ -1464,5 +1465,125 @@ IF(ALLOCATED(nb_i)) DEALLOCATE(nb_i, nb_j, nb_d, nb_pos)
 nb_count = 0
 !
 END FUNCTION capi_get_neighbours
+!
+!
+!*******************************************************************************
+!  Space-group operations and site symmetry (WP3, geometry queries)
+!*******************************************************************************
+!
+FUNCTION capi_symmetry_count() BIND(C, NAME='dc_symmetry_count') RESULT(n)
+!
+!  Number of space-group operations DISCUS holds for the current crystal
+!  (spc_n: all operations in the unit cell, centring included).
+!
+USE wyckoff_mod, ONLY: spc_n
+INTEGER(C_INT) :: n
+n = spc_n
+END FUNCTION capi_symmetry_count
+!
+!*******************************************************************************
+!
+FUNCTION capi_get_symmetry(n, mats) BIND(C, NAME='dc_get_symmetry') RESULT(ok)
+!
+!  The space-group operations as DISCUS uses them (spc_mat, in its setting
+!  and order; operation 1 is the identity): mats[n][4][4] in C order, the
+!  4x4 augmented matrix (W, w; 0 0 0 1) acting on fractional (x, y, z, 1).
+!  n must be dc_symmetry_count(). Returns 0, or -1 for a wrong n.
+!
+USE wyckoff_mod, ONLY: spc_n, spc_mat
+INTEGER(C_INT),                      VALUE       :: n
+REAL(C_DOUBLE),  DIMENSION(4, 4, n), INTENT(OUT) :: mats
+INTEGER(C_INT) :: ok
+INTEGER :: k
+!
+ok = -1
+mats = 0.0_C_DOUBLE
+IF(n /= spc_n) RETURN
+DO k = 1, n
+   mats(:, :, k) = TRANSPOSE(spc_mat(:, :, k))     ! row-major for C
+ENDDO
+ok = 0
+!
+END FUNCTION capi_get_symmetry
+!
+!*******************************************************************************
+!
+FUNCTION capi_site_symmetry(pos, first, mats, ops, extra, info, point, fixed) &
+         BIND(C, NAME='dc_site_symmetry') RESULT(nops)
+!
+!  The site symmetry of a position, by DISCUS's own routine (get_wyckoff,
+!  the command "wyckoff"): every space-group operation that maps pos onto
+!  itself, up to a lattice translation. pos(3): fractional position; with
+!  first /= 0 it is moved into the first unit cell first (and returned
+!  there). Out, for up to 48 operations: mats[48][4][4] (C order; the
+!  operation with the lattice translation that brings the image back onto
+!  pos added), ops[48] the 1-based number of the operation in
+!  dc_get_symmetry, extra[48] 1 if a lattice translation was needed;
+!  info[3] = multiplicity, number of operations in the group (spc_n),
+!  point-group number (0: unknown); point[8] the point-group symbol and
+!  fixed[3][16] DISCUS's description of the special position (e.g. "  x",
+!  " 1/4"). Returns the number of operations in the site's group, or -1
+!  (error recorded, e.g. no unit cell).
+!
+USE crystal_mod,     ONLY: cr_v
+USE wyckoff_mod,     ONLY: spc_n, wyc_n, wyc_mat, wyc_list, wyc_extra, wyc_point_no, &
+                           wyc_point_names, wyc_fix_pos, WYC_MAX
+USE spcgr_apply,     ONLY: get_wyckoff
+USE errlist_mod,     ONLY: ier_num, ier_typ, ier_msg, ER_APPL
+USE precision_mod,   ONLY: PREC_DP
+REAL(C_DOUBLE),         DIMENSION(3),        INTENT(INOUT) :: pos
+INTEGER(C_INT),                              VALUE         :: first
+REAL(C_DOUBLE),         DIMENSION(4, 4, 48), INTENT(OUT)   :: mats
+INTEGER(C_INT),         DIMENSION(48),       INTENT(OUT)   :: ops, extra
+INTEGER(C_INT),         DIMENSION(3),        INTENT(OUT)   :: info
+CHARACTER(KIND=C_CHAR), DIMENSION(8),        INTENT(OUT)   :: point
+CHARACTER(KIND=C_CHAR), DIMENSION(48),       INTENT(OUT)   :: fixed
+INTEGER(C_INT) :: nops
+REAL(KIND=PREC_DP), DIMENSION(3) :: vec
+CHARACTER(LEN=8) :: pname
+INTEGER :: k, i
+!
+nops = -1
+mats = 0.0_C_DOUBLE
+ops = 0
+extra = 0
+info = 0
+point = ' '
+fixed = ' '
+IF(cr_v <= 0.0_PREC_DP .OR. spc_n < 1) THEN
+   ier_num = -35
+   ier_typ = ER_APPL
+   ier_msg(1) = 'A proper unit cell must be defined'
+   ier_msg(2) = 'dc_site_symmetry'
+   CALL errlist_discus
+   RETURN
+ENDIF
+vec = REAL(pos, PREC_DP)
+CALL get_wyckoff(vec, .FALSE., 0, first /= 0)
+IF(ier_num /= 0) THEN
+   CALL errlist_discus
+   RETURN
+ENDIF
+pos = REAL(vec, C_DOUBLE)
+nops = MIN(wyc_n, WYC_MAX, 48)
+DO k = 1, nops
+   mats(:, :, k) = TRANSPOSE(wyc_mat(:, :, k))
+   ops(k) = wyc_list(k)
+   IF(wyc_extra(k)) extra(k) = 1
+ENDDO
+info(1) = spc_n / MAX(wyc_n, 1)
+info(2) = spc_n
+info(3) = wyc_point_no
+pname = wyc_point_names(MAX(0, MIN(32, wyc_point_no)))
+DO i = 1, 8
+   point(i) = pname(i:i)
+ENDDO
+DO k = 1, 3
+   DO i = 1, 16
+      fixed((k - 1) * 16 + i) = wyc_fix_pos(k)(i:i)
+   ENDDO
+ENDDO
+!
+END FUNCTION capi_site_symmetry
 !
 END MODULE diffuse_capi

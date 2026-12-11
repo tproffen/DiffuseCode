@@ -14,7 +14,7 @@ is finished.
 * WP0 test baseline, WP1 packaging (`pip install .`, conda, docs online),
   WP2 core (library mode, errors, output capture, reset, random state).
 * Option B: Python reaches DISCUS only through the C interface
-  `libdiffuse_core` (`python/diffuse_capi.f90`, `diffuse_core.h`, version 8)
+  `libdiffuse_core` (`python/diffuse_capi.f90`, `diffuse_core.h`, version 9)
   and ctypes (`python/diffuse/_core.py`); no f2py, one `py3` wheel.
 * WP3 so far: crystal arrays out (`atoms`, `atom_types`, `adps`,
   `molecules`) and in (`make_crystal`, `from_ase`, `to_ase`);
@@ -74,6 +74,22 @@ is finished.
   (against NumPy counts and exact cases); notebooks
   `short_range_order.ipynb` and `average_structure.ipynb`. Not wrapped yet:
   connectivity, angle, range and environment neighbourhoods, molecule mode.
+* Geometry queries (Dec 2026, C API version 9), in
+  `python/diffuse/geometry.py` (attached to `Crystal`):
+  `metric_tensor()`, `reciprocal_metric_tensor()`, `reciprocal_lattice()`,
+  `reciprocal_vectors()`, `to_reciprocal()` / `to_direct()` (`d2r`, `r2d`),
+  `length()`, `angle()`, `cross()` (`vprod`), `project()` (`project`) in
+  NumPy with DISCUS's conventions (no 2π; space flags `d`/`r`);
+  `find_atoms(center, rmax, rmin, atoms=, periodic=)` (`find env`, NumPy
+  over the periodic images of the supercell; vacancies never found);
+  `symmetry_operations()` (`dc_symmetry_count` / `dc_get_symmetry`:
+  DISCUS's `spc_mat`) and `site_symmetry()` (`dc_site_symmetry`: DISCUS's
+  `get_wyckoff`, with multiplicity, point group and the special position
+  as text). Indices of operations are 0-based in Python (DISCUS's number
+  minus 1). Tests: `tests/python/test_wp3_geometry.py` (against `d2r`,
+  `r2d`, `vprod`, `project`, `find env` + `env[]`, `wyckoff` + `res[]`,
+  gemmi's operations, ASE's reciprocal cell); notebook
+  `python/examples/crystal_geometry.ipynb`, gallery `crystal_geometry.py`.
 
 **Next, in this order** (details in the sections below):
 1. ~~`crystal_from_sites`~~ and its stage B (done): `dc.Structure`
@@ -168,6 +184,7 @@ test that documents the current behaviour.
 | **Fixed** (Dec 2026, `chem.f90`): `chem bval` set error -75 before the element lookup and never cleared it, took the neighbour's element from the centre atom, and found no parameters for an anion centre (the table lists the cation first) | `bval` failed for every atom | `test_bond_valence_matches_chem_bval` |
 | **Fixed** (Dec 2026, `chem.f90`): `chem_set_neig` grew the correlation arrays but never the arrays of distance definitions (`alloc_chem_dist`: `chem_rmin`, `chem_rmax`, `chem_cang` ...), nor `chem_dir` | a second `set neig, dis` (or `number:2`) wrote past their end: heap corruption and a crash some commands later | `test_many_distance_neighbourhoods` |
 | **Fixed** (Dec 2026, `chem.f90`): `corr disp` with `dir, all` divided by the displacement projected on the other atom's instead of the whole displacement (and used 1 for the first atom) | perfectly correlated displacements gave 0.92 instead of 1; not the correlation coefficient the help describes | `test_displacement_correlations_exact`, `test_thermal_snapshot_matches_numpy` |
+| `project` (`do_proj`, `metric.f90`) computes the part of u along v as `v / (u·v) / (v·v)` instead of `v (u·v) / (v·v)` (the commented-out old loop has it right) | `res[1..3]` of `project` are wrong; the perpendicular part and the angle are right. `Crystal.project()` is not affected (NumPy) | `test_discus_project_parallel_part` |
 | DISCUS `replace` changes an atom's type but not its displacement-tensor entry (worked around: `dc_set_atom_types` sets it for isotropic types) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors` |
 
 `dc.make_crystal` works around the first one. The first two together mean:
@@ -456,10 +473,10 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 | DISCUS | Method | What it gives | Priority |
 |---|---|---|---|
 | `asym` | `crystal.asymmetric_unit()` | sites: name, position, B, occupancy | **P1** (with `crystal_from_sites`) |
-| `wyckoff` | `crystal.site_symmetry(position)` | symmetry operations at a position, multiplicity | P2 |
-| `show` (cell, metric ...) | `metric_tensor`, `reciprocal_lattice` | (`volume`, `lattice_vectors()` exist) | P2 |
+| `wyckoff` | `crystal.site_symmetry(position)`, `symmetry_operations()` | symmetry operations at a position, multiplicity, point group | **done** |
+| `show` (cell, metric ...) | `metric_tensor`, `reciprocal_lattice` | (`volume`, `lattice_vectors()` exist) | **done** |
 | chem `elem` | `crystal.composition()` | counts and fractions per atom type | **P1** |
-| `find` | `crystal.find_atoms(center, rmin, rmax, types=)` | atoms around a point | P2 |
+| `find` | `crystal.find_atoms(center, rmax, rmin, atoms=)` | atoms around a point (`find env`) | **done** |
 | chem `neig`, `env`, `coordination` | `crystal.neighbours(...)`, `crystal.coordination(...)` | neighbour lists and coordination numbers, DISCUS's definitions | **done** |
 | chem `blen`, `bang` | `crystal.bond_lengths(...)`, `crystal.bond_angles(...)` | bond-length and bond-angle distributions | **done** |
 | chem `bval` | `crystal.bond_valence(...)` | bond-valence sums (IUCr bvparm2020) | **done** |
@@ -467,8 +484,8 @@ plot) gives the list below. P1: most useful next; P3: later or niche.
 | chem `aver` | `crystal.average_structure()` | the average unit cell of a disordered crystal | **done** |
 | `connectivity` | `crystal.connectivity(...)` | DISCUS connectivity definitions (used by MMC and chem) | P2 |
 | `property` | `crystal.properties()`, `select()`, `set_property()` | the per-atom flags (normal, molecule, surface, inside, outside ...); user properties by connectivity wait for WP8 | **done** |
-| `d2r`, `r2d`, `vprod` | `crystal.to_reciprocal(v)`, `to_direct(v)`, `cross(u, v)` | vector maths in the crystal metric (could be pure Python) | P3 |
-| `project` | `crystal.project(...)` | projections in real and reciprocal space | P3 |
+| `d2r`, `r2d`, `vprod` | `crystal.to_reciprocal(v)`, `to_direct(v)`, `cross(u, v)`, `length`, `angle` | vector maths in the crystal metric (NumPy) | **done** |
+| `project` | `crystal.project(u, v)` | projections in real and reciprocal space | **done** (DISCUS's own is wrong, see bugs) |
 
 ### Changing the crystal
 
