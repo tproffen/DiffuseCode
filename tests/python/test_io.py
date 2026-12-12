@@ -130,22 +130,16 @@ LAMMPS_ORTHOGONAL = LAMMPS_TRICLINIC.replace("BOX BOUNDS xy xz yz pp pp pp", "BO
 AU3CU = [("AU", (0, 0, 0)), ("CU", (0.5, 0.5, 0)), ("CU", (0.5, 0, 0.5)), ("CU", (0, 0.5, 0.5))]
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "import lammps writes the title from an uninitialised variable: the .stru "
-    "file has garbage in its title line and read stru fails (error -89). "
-    "Remove this mark once fixed."))
 def test_read_lammps_triclinic_box(dc, tmp_path):
+    """Fixed DISCUS bug: the title of the .stru file was never set."""
     (tmp_path / "au3cu.lammpstrj").write_text(LAMMPS_TRICLINIC)
     cr = dc.io.read(tmp_path / "au3cu.lammpstrj", names=["AU", "CU"])
     assert cr.lattice == pytest.approx((4, 4, 4, 90, 90, 90))
     assert_same_sites(AU3CU, sites(cr))
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "import lammps reads only triclinic boxes (BOX BOUNDS xy xz yz); an "
-    "orthogonal box leaves the lattice parameters unset. Remove this mark "
-    "once fixed."))
 def test_read_lammps_orthogonal_box(dc, tmp_path):
+    """Fixed DISCUS bug: only triclinic boxes (BOX BOUNDS xy xz yz) were read."""
     (tmp_path / "au3cu.lammpstrj").write_text(LAMMPS_ORTHOGONAL)
     cr = dc.io.read(tmp_path / "au3cu.lammpstrj", names=["AU", "CU"])
     assert cr.lattice == pytest.approx((4, 4, 4, 90, 90, 90))
@@ -170,15 +164,19 @@ def cmaker_text():
     return "\n".join(lines) + "\n"
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "import cmaker reads the lengths a, b, c twice and never the angles: the "
-    "cell has angles 0 and read cell refuses it (error -93). Remove this mark "
-    "once fixed."))
 def test_read_cmaker(dc, tmp_path):
+    """Fixed DISCUS bug: the lengths were read twice, the angles never."""
     (tmp_path / "zno.txt").write_text(cmaker_text())
     cr = dc.io.read(tmp_path / "zno.txt", format="cmaker")
     assert cr.lattice == pytest.approx((3.25, 3.25, 5.2, 90, 90, 120))
     assert_same_sites([("ZN", (1 / 3, 2 / 3, 0)), ("O", (1 / 3, 2 / 3, 0.38))], sites(cr))
+
+
+def test_read_cmaker_bad_file_is_an_error(dc, tmp_path):
+    """Fixed DISCUS bug: a line it could not read stopped the program."""
+    (tmp_path / "bad.txt").write_text(cmaker_text().replace(f"{3.25:10.7f}", "  x.y.z   ", 1))
+    with pytest.raises(dc.MacroError, match="CrystalMaker"):
+        dc.io.read(tmp_path / "bad.txt", format="cmaker")
 
 
 # ---------------------------------------------------------------------- xyz
@@ -280,15 +278,22 @@ def test_read_vasp_written_by_ase(dc, tmp_path):
     assert cr.lattice == pytest.approx((7.22, 7.22, 7.22, 90, 90, 90))
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "export vasp writes the VASP 4 layout without the line of element symbols, "
-    "so no reader (ASE, VASP 5+) can tell the elements. Remove this mark once "
-    "fixed."))
 def test_vasp_export_read_back(dc, tmp_path):
-    # (CuO would pass: ASE takes the elements from the title line "CuO ...")
+    """Fixed DISCUS bug: the line of element symbols was missing (VASP 4
+    layout), and atoms of several types with one name came out of order.
+    A CIF in P1 gives one type per atom: the hardest case for the order."""
     cr = dc.read_structure(ANATASE, supercell=(1, 2, 2))
-    back = dc.io.read(dc.io.write(cr, tmp_path / "POSCAR"))
-    assert sorted(back.atoms()[0]) == sorted(element(n) for n in cr.atoms()[0])
+    p1 = dc.read_structure(cr.export(tmp_path / "p1.cif"))
+    assert len(p1.atom_types()[0]) > 2
+    for crystal in (cr, p1):
+        lines = dc.io.write(crystal, tmp_path / "POSCAR").read_text().splitlines()
+        assert lines[5].split() == ["Ti", "O"]
+        back = dc.io.read(tmp_path / "POSCAR")
+        cells = np.array(crystal.supercell or dc.session()._c.cell()[2]) if crystal is cr else 1
+        names, xyz = crystal.atoms()
+        assert_same_sites([(element(n), np.mod(x / cells, 1)) for n, x in zip(names, xyz)],
+                          [(element(n), np.mod(x, 1)) for n, x in zip(*back.atoms())],
+                          names=element)
 
 
 def test_ase_format_both_ways(dc, tmp_path):

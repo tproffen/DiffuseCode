@@ -574,11 +574,10 @@ class Crystal:
 
         Notes
         -----
-        A known DISCUS limitation: atom types that differ only in their
-        symmetry-rotated displacement tensors are told apart when saved but
-        not when read back (all atoms of a name then get the first type's
-        tensor). Crystals with isotropic or unrotated tensors read back
-        exactly.
+        A crystal with symmetry-rotated displacement tensors (several
+        tensors for one atom type) is saved with each atom's U_ij on its
+        line (``format numbers,XYZBPMMOSU``), so it reads back exactly;
+        other crystals are saved in the usual format.
 
         Examples
         --------
@@ -622,11 +621,9 @@ class Crystal:
             ``_atoms_01.txt``).
         space_group : str, optional
             CIF only: ``"P1"`` (default, every atom listed) or
-            ``"original"``, the crystal's space group, meant for a crystal
-            of one unit cell. Known DISCUS bug: with ``"original"`` the
-            file lists every atom of the unit cell together with the
-            symmetry operations, so readers generate too many atoms; use
-            ``"P1"`` until this is fixed.
+            ``"original"``, the crystal's space group with its asymmetric
+            unit: the atoms made by the first symmetry operation, in one
+            unit cell (for a supercell, the first unit cell).
         version : {6, 7}, optional
             RMCProfile file version; default 7 for a file ending in
             ``.rmc7``, otherwise 6 (DISCUS writes version 7 files as
@@ -648,8 +645,9 @@ class Crystal:
         Notes
         -----
         CIF files hold isotropic displacement parameters (U_iso). The SHELX
-        export has a known DISCUS bug (atoms of the whole unit cell together
-        with the space-group symmetry); check the file before using it.
+        file holds the asymmetric unit with the space group's LATT/SYMM
+        (one unit cell; centrosymmetric groups need the centre of symmetry
+        at the origin, or ``origin="shift"``).
 
         Examples
         --------

@@ -146,16 +146,24 @@ def test_cell_comma_format_evaluates_expressions(dc, tmp_path):
                       [("CO", x) for x in np.mod(xyz, 1.0)])
 
 
-def test_cell_legacy_format_misreads_fractions(dc):
-    """Legacy format (bare 'atoms', values separated by blanks): no
-    expressions; Fortran list-directed input stops at '/', so '1./3.' is
-    read as 1. without a warning. 01.Simulation/calculate.cell uses this
-    format and puts Co at (0,0,0) instead of hcp's (1/3,2/3,0). Documents
-    the current behaviour; change this test if the reader learns
-    expressions or rejects such lines."""
+def test_cell_legacy_format_reads_fractions(dc):
+    """Legacy format (bare 'atoms', values separated by blanks).
+    01.Simulation/calculate.cell writes hcp Co at '1./3. 2./3.'. Fixed DISCUS
+    bug: list-directed input stopped at '/' and put Co at (0, 0, 0) without
+    a warning; such values now go through the expression evaluator."""
     cr = dc.read_structure(T / "01.Simulation/calculate.cell")
     _, xyz = cr.atoms()
-    assert np.allclose(np.mod(xyz[:, :2], 1.0), 0.0)
+    assert_same_sites([("CO", [1 / 3, 2 / 3, 0.0]), ("CO", [2 / 3, 1 / 3, 0.5])],
+                      [("CO", x) for x in np.mod(xyz, 1.0)])
+
+
+def test_cell_legacy_format_plain_numbers(dc, tmp_path):
+    f = tmp_path / "hcp.cell"
+    f.write_text(HCP_HEAD + "atoms\nco 0.3333333 0.6666667 0.0 1.0\n")
+    _, xyz = dc.read_structure(f).atoms()
+    assert_same_sites([("CO", [1 / 3, 2 / 3, 0.0]), ("CO", [2 / 3, 1 / 3, 0.5])],
+                      [("CO", x) for x in np.mod(xyz, 1.0)])
+    assert dc.read_structure(f).atom_types()[1][0] == pytest.approx(1.0)
 
 
 # ------------------------------------------------------------- supercells
@@ -278,15 +286,17 @@ def test_rmcprofile_export_import_round_trip(dc, path, tmp_path):
 
 
 def test_vasp_export(dc, tmp_path):
-    """VASP 4 layout: lattice vectors, counts per element, direct coordinates."""
+    """VASP 5 layout: lattice vectors, element symbols, counts per element,
+    direct coordinates. (Before the fix: VASP 4, without the symbols.)"""
     cr = dc.read_structure(CUO)
     dc.run_macro("discus\n  export vasp, out.vasp\nexit", cwd=tmp_path)
     lines = (tmp_path / "out.vasp").read_text().splitlines()
     scale = float(lines[1])
     vectors = scale * np.array([[float(v) for v in lines[i].split()] for i in (2, 3, 4)])
-    counts = [int(v) for v in lines[5].split()]
-    assert lines[6].strip().lower().startswith("direct")
-    xyz = np.array([[float(v) for v in line.split()[:3]] for line in lines[7:7 + sum(counts)]])
+    assert lines[5].split() == ["Cu", "O"]
+    counts = [int(v) for v in lines[6].split()]
+    assert lines[7].strip().lower().startswith("direct")
+    xyz = np.array([[float(v) for v in line.split()[:3]] for line in lines[8:8 + sum(counts)]])
     a, b, c = np.linalg.norm(vectors, axis=1)
     alpha = np.degrees(np.arccos(vectors[1] @ vectors[2] / (b * c)))
     beta = np.degrees(np.arccos(vectors[0] @ vectors[2] / (a * c)))
@@ -297,12 +307,14 @@ def test_vasp_export(dc, tmp_path):
     np.testing.assert_allclose(xyz, ref, atol=1e-6)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "export shelx writes every atom of the unit cell but keeps the space-group "
-    "symmetry (LATT/SYMM) and sets occupancies to 0.5; re-importing CuO gives "
-    "32 atoms instead of 8. Remove this mark once the export is fixed."))
-def test_shelx_export_import_round_trip(dc, tmp_path):
-    _, ref, back = export_import(dc, CUO, "shelx", "ins", tmp_path)
+@pytest.mark.parametrize("path", [s[0] for s in STRUCTURES if s[1] != "Pn-3m"],
+                         ids=lambda p: p.stem)
+def test_shelx_export_import_round_trip(dc, tmp_path, path):
+    """Fixed DISCUS bug: export shelx wrote every atom of the unit cell
+    with LATT/SYMM, so CuO came back with 32 atoms instead of 8. It now
+    writes the asymmetric unit (Pn-3m origin 1 is refused: 1bar not at 0)."""
+    src, ref, back = export_import(dc, path, "shelx", "ins", tmp_path)
+    assert back.natoms == src.natoms
     assert_same_sites(ref, sites(back), names=element)
 
 

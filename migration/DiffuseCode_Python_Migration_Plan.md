@@ -381,9 +381,10 @@ editing methods, chem analysis and geometry queries (Handover in
 CrystalMaker, VASP, Scatty), xyz (plain and extended) and every ASE format.
 The "done when" holds: round trips of the golden structures give identical
 arrays, and `Crystal.save()` writes byte for byte what the `discus_suite`
-binary writes for all nine. Left for WP3: the DISCUS crystal-I/O bugs
-listed in `WP3_Next_Steps.md` (strict xfail tests); then the option E
-pilot.
+binary writes for all nine. Nine DISCUS crystal-I/O bugs were fixed with
+it (prep_anis, rotated tensors on save, CIF and SHELX export with the space
+group, VASP export, old `.cell` fractions, LAMMPS and CrystalMaker import;
+table in `WP3_Next_Steps.md`). Next: the option E pilot.
 
 **Planned: ASE bridge.** `Crystal.to_ase()` (and `from_ase`) converting to and from an `ase.Atoms` object (cell from `Crystal.lattice_vectors()`, positions from `Crystal.cartesian()`, element symbols from the DISCUS atom names). Opens the ASE ecosystem: its file formats, analysis tools, calculators and viewers (nglview, x3d), without the package maintaining them. Noted Nov 2026 with the py3Dmol viewer (`Crystal.view()`). *Done Nov 2026* with crystal in: `Crystal.to_ase()` and `dc.from_ase()`; ASE is a default dependency (inclusive install, see WP1).
 

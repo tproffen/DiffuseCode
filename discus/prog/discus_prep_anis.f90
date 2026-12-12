@@ -56,6 +56,9 @@ integer :: iatom    ! Loop index atoms
 integer :: iref     ! Reference atom, symmetrically equivalent atoms take this atom as model
 integer :: j, l     ! Dummy loop indices
 integer :: ncheck   ! Number of atoms to check
+integer :: ipass, klist, nlist                    ! Passes over the atoms, list of atoms
+integer, dimension(:)  , allocatable :: ilist     ! Atoms of a pass
+integer, dimension(:,:), allocatable :: adp_of    ! ADP type by atom type and operation
 logical :: lold        ! RLookup previous ADPs
 logical :: lanis       ! This atom has anisotropic ADP
 logical :: lsuccess    ! Success in subroutines
@@ -121,7 +124,18 @@ enddo
 ss = seknds (0.0)
 zeit = 0.0D0
 ncheck = min(5*cr_ncatoms, natom)
-loop_atoms:do iatom=1,ncheck 
+!  The full work is done for the first ncheck atoms; every later atom with
+!  the same atom type and symmetry operation as one of them takes its ADP
+!  type (before, later atoms were never assigned one and kept tensor 1);
+!  any other atom gets the full work in a second pass.
+allocate(ilist(natom))
+nlist = ncheck
+do iatom = 1, ncheck
+   ilist(iatom) = iatom
+enddo
+passes: do ipass = 1, 2
+loop_atoms:do klist=1,nlist
+   iatom = ilist(klist)
 !ss = seknds (ss )
    j = 0
    lsuccess= .false.
@@ -293,6 +307,29 @@ loop_atoms:do iatom=1,ncheck
 !write(*,'(a,i3, a,6f10.5)') ' PRIN', 2, ' | ', cr_prin(:,2,cr_nanis)
 !write(*,'(a,i3, a,6f10.5)') ' PRIN', 3, ' | ', cr_prin(:,3,cr_nanis)
 enddo loop_atoms
+if(ipass == 2 .or. ncheck >= natom) exit passes
+!  Later atoms: the ADP type of the first atom with the same type and operation
+allocate(adp_of(0:maxval(cr_iscat(1,1:natom)), 0:max(1, maxval(cr_iscat(2,1:natom)))))
+adp_of = 0
+do iatom = 1, ncheck
+   if(adp_of(cr_iscat(1,iatom), cr_iscat(2,iatom)) == 0)                    &
+      adp_of(cr_iscat(1,iatom), cr_iscat(2,iatom)) = cr_iscat(3,iatom)
+enddo
+nlist = 0
+do iatom = ncheck + 1, natom
+   j = adp_of(cr_iscat(1,iatom), max(0, cr_iscat(2,iatom)))
+   if(j > 0) then
+      cr_iscat(3,iatom) = j
+      cr_ianis(iatom)   = iatom
+   else
+      nlist = nlist + 1
+      ilist(nlist) = iatom
+   endif
+enddo
+deallocate(adp_of)
+if(nlist == 0) exit passes
+enddo passes
+deallocate(ilist)
 cr_is_anis = .FALSE.     ! Assume isotropic
 do j=1, cr_nanis
    if((abs(cr_prin(4,1,j    )-cr_prin(4,2,j   ))>TOL  .or.  &

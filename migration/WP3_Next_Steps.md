@@ -120,10 +120,9 @@ is finished.
    `symmetry`); notebook `python/examples/asymmetric_unit_and_symmetry.ipynb`.
 2. ~~`cut()`, `replace()`, `remove()`, `thermal_displacements()`,
    `transform()`, `snapshot()`~~ (done), then the chem analysis (section 3).
-3. ~~File I/O, `dc.io`~~ (done); next the DISCUS crystal-I/O bugs in the
-   table below (prep_anis, rotated tensors on save, CIF `original`, SHELX
-   export, old `.cell` fractions, the LAMMPS, CrystalMaker and VASP
-   import/export bugs).
+3. ~~File I/O, `dc.io`, and the DISCUS crystal-I/O bugs~~ (done: prep_anis,
+   rotated tensors on save, CIF `original`, SHELX export, old `.cell`
+   fractions, LAMMPS, CrystalMaker and VASP; bug table below).
 4. The option E pilot with benchmarks (section 2).
 5. WP4: single-crystal Fourier as the first vertical slice.
 
@@ -131,9 +130,9 @@ is finished.
 * `Crystal.atoms()` is cached: calling it does not load that crystal into
   DISCUS again. Before a raw `run_macro` on a crystal, call a method that
   loads it (any analysis or editing method), as the chem tests do.
-* The DISCUS bugs in the table below (crystal I/O). In short: do not trust
-  a saved and re-read `.stru` with anisotropic ADPs in a supercell; export
-  CIF in P1.
+* The open DISCUS bugs in the table below (crystal I/O). The nine I/O
+  bugs found up to Dec 2026 are fixed; still open: `occupancy:clear`,
+  vacancies in `.stru` files after two round trips, `replace` and tensors.
 * `dc.session()._c` (the C interface) acts on whatever crystal DISCUS holds
   *now*; a `Crystal` method may load another crystal first. In tests, read
   what you need right after loading.
@@ -201,16 +200,16 @@ RMCProfile, LAMMPS, CrystalMaker), VASP, xyz and any ASE format
 
 ### DISCUS bugs found so far (crystal I/O)
 
-Kept as strict xfail tests (they turn red once fixed), the last one as a
-test that documents the current behaviour.
+Open bugs are kept as strict xfail tests (they turn red once fixed); fixed
+ones keep their test, which now checks the right behaviour.
 
 | Bug | Effect | Test |
 |---|---|---|
-| `read stru` sets the displacement tensors of the first 5 × (atoms per cell) atoms only (`prep_anis`); later atoms keep tensor 1 | a saved supercell with anisotropic ADPs reads back with wrong tensors: a Fourier map changes by up to 3 %; isotropic crystals only report it wrong (`adps()`), their calculations use B | `test_save_anisotropic_supercell` |
-| `save` writes one atom type per distinct tensor, `read stru` assigns atoms by name, B and occupancy | symmetry-rotated tensors are lost (236 of 384 atoms, anatase 4×4×2) | `test_save_and_read_keep_rotated_tensors` |
-| `export cif` with `spcgr:original` lists the whole unit cell with the space group's operations | readers (DISCUS, gemmi) generate 80 atoms for anatase instead of 12 | `test_export_cif_original_space_group` |
-| `export shelx` writes the whole unit cell but keeps LATT/SYMM and occupancy 0.5 | re-imported CuO has 32 atoms instead of 8 | `test_shelx_export_import_round_trip` |
-| `.cell` files in the old format read fractions such as 1/3 as 1. | silently wrong positions | `test_cell_legacy_format_misreads_fractions` |
+| **Fixed** (Dec 2026, `discus_prep_anis.f90`): `read stru` set the displacement tensors of the first 5 × (atoms per cell) atoms only (`prep_anis`); later atoms kept tensor 1. Now later atoms take the ADP type of the first atom with the same type and symmetry operation (a second pass does any other) | a saved supercell with anisotropic ADPs reads back with wrong tensors: a Fourier map changes by up to 3 %; isotropic crystals only report it wrong (`adps()`), their calculations use B | `test_save_anisotropic_supercell` |
+| **Fixed** (Dec 2026, `discus_save.f90`, `structur.f90`): `save` wrote one atom type per distinct tensor, `read stru` assigned atoms by name, B and occupancy. When a type has several tensors, `save` now writes each atom's U_ij (`format numbers,XYZBPMMOSU`, already known to the reader) and `read stru` picks the type by it; other crystals are saved as before (still byte-identical to the old output) | symmetry-rotated tensors are lost (236 of 384 atoms, anatase 4×4×2) | `test_save_and_read_keep_rotated_tensors` |
+| **Fixed** (Dec 2026, `discus_plot_export.f90`): `export cif` with `spcgr:original` listed the whole unit cell with the space group's operations; it now lists the asymmetric unit (atoms of operation 1, first unit cell) | readers (DISCUS, gemmi) generate 80 atoms for anatase instead of 12 | `test_export_cif_original_space_group` |
+| **Fixed** (Dec 2026, `discus_export.f90`): `export shelx` wrote the whole unit cell with LATT/SYMM; it now writes the asymmetric unit (the 0.5 occupancies are SHELX's site factors, right for the asymmetric unit) | re-imported CuO has 32 atoms instead of 8 | `test_shelx_export_import_round_trip` |
+| **Fixed** (Dec 2026, `atom_line.f90`): `.cell` files in the old format read fractions such as 1/3 as 1. (list-directed input stops at `/`); a value that is not a plain number now goes through the expression evaluator | silently wrong positions | `test_cell_legacy_format_reads_fractions` |
 | `read cell ..., occupancy:clear` given explicitly keeps the occupancies (only a missing option clears them) | partial occupancies survive although clearing was asked for | `test_read_cell_explicit_clear_clears_occupancy` |
 | `read stru` of a `.stru` with vacancies sets B of type 0 to 1 and gives it a tensor; saved again and read, the vacancies become a new atom type `VOID` | vacancies turn into atoms named VOID after two file round trips | `test_vacancies_survive_stru_files` |
 | **Fixed** (Dec 2026, `discus_reduce.f90`): `reduce_atoms` treated vacancies as atoms named VOID with B and occupancy of type 0 | after reading a crystal back from internal storage (or a file), the next save/read made vacancies a real atom type | `test_snapshot_of_a_crystal_with_vacancies` |
@@ -221,15 +220,15 @@ test that documents the current behaviour.
 | **Fixed** (Dec 2026, `chem.f90`): `chem_set_neig` grew the correlation arrays but never the arrays of distance definitions (`alloc_chem_dist`: `chem_rmin`, `chem_rmax`, `chem_cang` ...), nor `chem_dir` | a second `set neig, dis` (or `number:2`) wrote past their end: heap corruption and a crash some commands later | `test_many_distance_neighbourhoods` |
 | **Fixed** (Dec 2026, `chem.f90`): `corr disp` with `dir, all` divided by the displacement projected on the other atom's instead of the whole displacement (and used 1 for the first atom) | perfectly correlated displacements gave 0.92 instead of 1; not the correlation coefficient the help describes | `test_displacement_correlations_exact`, `test_thermal_snapshot_matches_numpy` |
 | **Fixed** (Dec 2026, `metric.f90`): `project` (`do_proj`) computed the part of u along v as `v / (u·v) / (v·v)` instead of `v (u·v) / (v·v)` (the commented-out old loop had it right) | `res[1..3]` of `project` were wrong; the perpendicular part and the angle were right | `test_discus_project_parallel_part` |
-| `import lammps` writes the title line of the `.stru` file from an uninitialised variable | garbage in the title: `read stru` fails (error -89) | `test_read_lammps_triclinic_box` |
-| `import lammps` handles only triclinic boxes (`BOX BOUNDS xy xz yz`) | an orthogonal box leaves the lattice parameters unset | `test_read_lammps_orthogonal_box` |
-| `import cmaker` reads the lengths a, b, c twice and never the angles; a line it cannot read stops the program (no `iostat`) | angles 0: `read cell` refuses the cell (error -93); a malformed file ends the Python process | `test_read_cmaker` |
-| `export vasp` writes the VASP 4 layout, without the line of element symbols | ASE and VASP 5+ cannot tell the elements (ASE guesses them from the title line, which works for CuO by luck) | `test_vasp_export_read_back` |
+| **Fixed** (Dec 2026, `structur.f90`): `import lammps` wrote the title line of the `.stru` file from an uninitialised variable | garbage in the title: `read stru` fails (error -89) | `test_read_lammps_triclinic_box` |
+| **Fixed** (Dec 2026): `import lammps` handled only triclinic boxes (`BOX BOUNDS xy xz yz`) | an orthogonal box leaves the lattice parameters unset | `test_read_lammps_orthogonal_box` |
+| **Fixed** (Dec 2026): `import cmaker` read the lengths a, b, c twice and never the angles; a line it cannot read stops the program (no `iostat`) | angles 0: `read cell` refuses the cell (error -93); a malformed file ends the Python process | `test_read_cmaker` |
+| **Fixed** (Dec 2026, `discus_export.f90`): `export vasp` wrote the VASP 4 layout, without the line of element symbols, and atoms of several types with one name out of the order of the counts | ASE and VASP 5+ cannot tell the elements (ASE guesses them from the title line, which works for CuO by luck) | `test_vasp_export_read_back` |
 | DISCUS `replace` changes an atom's type but not its displacement-tensor entry (worked around: `dc_set_atom_types` sets it for isotropic types) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors` |
 
-`dc.make_crystal` works around the first one. The first two together mean:
-until fixed, keep anisotropic supercells as Python arrays (or as the
-`.cell` file they came from), not as saved `.stru` files.
+Since the fixes to `prep_anis` and `save` (Dec 2026), saved `.stru` files
+with anisotropic supercells and symmetry-rotated tensors read back exactly;
+`dc_set_crystal` no longer needs its own work-around for `prep_anis`.
 
 `make_crystal` takes **every atom**: the space group is recorded (Fourier
 symmetry, export), not applied. That is right for anything built or changed

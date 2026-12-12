@@ -540,8 +540,7 @@ INTEGER(C_INT) :: ok
 !
 INTEGER, PARAMETER :: MAXW = 1
 REAL(KIND=PREC_DP), DIMENSION(MAXW) :: werte
-INTEGER :: ianz, i, k, j, ncheck, ncatoms_saved
-INTEGER, DIMENSION(:), ALLOCATABLE :: type_adp
+INTEGER :: ianz, i, k, j
 LOGICAL :: lout
 !
 ok = -1
@@ -665,27 +664,10 @@ CALL setup_lattice(cr_a0, cr_ar, cr_eps, cr_gten, cr_reps, cr_rten, cr_win, cr_w
                    cr_tran_g, cr_tran_gi, cr_tran_f, cr_tran_fi)
 CALL get_symmetry_matrices
 IF(ier_num /= 0) RETURN
-!  ADPs. prep_anis sets the tensor of the first 5 * cr_ncatoms atoms only.
-!  Here every atom is "first" (cr_iscat(2,i) = 1, nothing is rotated), so
-!  all atoms of a type share one tensor: copy it to the others. If a type
-!  first appears beyond that range, let prep_anis look at every atom.
-ncheck = MIN(cr_natoms, 5 * cr_ncatoms)
-ALLOCATE(type_adp(0:cr_nscat))
-type_adp = 0
-DO i = 1, ncheck
-   type_adp(cr_iscat(1, i)) = 1
-ENDDO
-ncatoms_saved = cr_ncatoms
-IF(ANY(type_adp(1:cr_nscat) == 0)) cr_ncatoms = cr_natoms
+!  ADPs: prep_anis, as after read stru (it now assigns every atom; before,
+!  only the first 5 * cr_ncatoms, and this function copied the rest)
 CALL prep_anis(cr_natoms, .TRUE.)
-cr_ncatoms = ncatoms_saved
 IF(ier_num /= 0) RETURN
-type_adp = 0
-DO i = 1, cr_natoms
-   IF(type_adp(cr_iscat(1, i)) == 0) type_adp(cr_iscat(1, i)) = cr_iscat(3, i)
-   IF(i > ncheck) cr_iscat(3, i) = type_adp(cr_iscat(1, i))
-ENDDO
-DEALLOCATE(type_adp)
 CALL do_stack_rese
 four_last = FOUR_NN
 END SUBROUTINE set_it

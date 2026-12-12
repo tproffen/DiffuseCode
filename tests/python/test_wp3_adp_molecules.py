@@ -14,7 +14,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from test_wp3_structures import T
+from test_wp3_structures import CUO, T
 
 CMM2 = T / "01.Simulation/cmm2_scat.cell"          # water molecules
 HEXAGONAL = T / "05.Stack/STACK_TYPES/hexagonal.cell"   # anisotropic Co, P6
@@ -199,17 +199,29 @@ def test_type_first_seen_late_gets_its_tensor(dc):
     np.testing.assert_allclose(cr.adps(), u, atol=1e-12)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "DISCUS bug: 'save' writes one atom type per distinct ADP tensor (TI, O, O with "
-    "U11 and U22 swapped), but the atom lines only carry the name, so 'read stru' "
-    "puts every O on the first O type: the symmetry-rotated tensors are lost "
-    "(236 of 384 atoms in anatase 4x4x2). Remove this mark once fixed."))
 def test_save_and_read_keep_rotated_tensors(dc, anatase, tmp_path):
+    """Fixed DISCUS bug: 'save' wrote one atom type per distinct tensor (TI,
+    O, O with U11 and U22 swapped) but the atom lines carried only the
+    name, so 'read stru' put every O on the first O type (236 of 384 atoms
+    lost their rotated tensor). The atom lines now carry U_ij when a type
+    has several tensors; read stru picks the type by it."""
     u_ref = anatase.adps()
+    f_ref = dc.fourier(anatase, ll=(-4, -4, 1), lr=(4, -4, 1), ul=(-4, 4, 1),
+                       npoints=(41, 41)).intensity
     dc.run_macro("discus\n  save\n    outfile saved.stru\n    write all\n    run\n  exit\nexit",
                  cwd=tmp_path)
+    assert "format numbers,XYZBPMMOSU" in (tmp_path / "saved.stru").read_text()
     back = dc.read_structure(tmp_path / "saved.stru")
-    np.testing.assert_allclose(back.adps(), u_ref, atol=1e-9)
+    np.testing.assert_allclose(back.adps(), u_ref, atol=1e-6)
+    f = dc.fourier(back, ll=(-4, -4, 1), lr=(4, -4, 1), ul=(-4, 4, 1), npoints=(41, 41)).intensity
+    np.testing.assert_allclose(f, f_ref, rtol=1e-5, atol=1e-8 * f_ref.max())
+
+
+def test_isotropic_save_keeps_its_format(dc, tmp_path):
+    """Crystals without rotated tensors are saved exactly as before."""
+    cr = dc.read_structure(CUO, supercell=2)
+    text = cr.save(tmp_path / "cuo.stru").read_text()
+    assert "format numbers,XYZBPMMOS\n" in text
 
 
 def test_ase_round_trip_keeps_tensors(dc, anatase):

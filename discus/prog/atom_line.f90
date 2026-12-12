@@ -348,6 +348,7 @@ integer :: iianz   ! Number of comma delimited values in the line
 integer :: ios    ! I/O status flag
 integer :: i      ! Dummy index
 integer :: j      ! Dummy index
+integer :: nval   ! Number of values in a blank separated line
 !real(kind=PREC_DP), dimension(1:MAXW) :: wwerte
 real(kind=PREC_DP), dimension(1:1   ) :: wwerte
 !
@@ -480,14 +481,45 @@ if_style: if(at_style==AT_COMMA) then             ! x,y,z,B, ...
       exit if_style
    endif got_params
 else                             if_style
-    if(at_vals==AT_XYZB) then              ! x y z B no comma
-   read(line(ibl:length), *, iostat=ios) (werte(j), j = 1, 4)
-   elseif(at_vals==AT_XYZ) then!   if_style         ! x y z   no comma
-   read(line(ibl:length), *, iostat=ios) (werte(j), j = 1, 3)
-   elseif(at_vals==AT_XYZBP) then! if_style         ! x y z B P   no comma
-   read(line(ibl:length), *, iostat=ios) (werte(j), j = 1, 5)
+   nval = 0
+   if(at_vals==AT_XYZB) then              ! x y z B no comma
+      nval = 4
+   elseif(at_vals==AT_XYZ) then           ! x y z   no comma
+      nval = 3
+   elseif(at_vals==AT_XYZBP) then         ! x y z B P   no comma
+      nval = 5
    endif
-!else                             if_style
+!  Blank separated values. List-directed input stops at '/', so a fraction
+!  such as 1./3. was read as 1. without a warning; a value that is not a
+!  plain number goes through the expression evaluator, as in the comma format.
+   ianz = 0
+   j    = ibl
+   do while(j <= length .and. ianz < nval)
+      do while(j <= length)
+         if(line(j:j) /= ' ' .and. line(j:j) /= achar(9)) exit
+         j = j + 1
+      enddo
+      if(j > length) exit
+      i = j
+      do while(j <= length)
+         if(line(j:j) == ' ' .or. line(j:j) == achar(9)) exit
+         j = j + 1
+      enddo
+      ianz = ianz + 1
+      cpara(ianz) = line(i:j-1)
+      lpara(ianz) = j - i
+   enddo
+   do j = 1, ianz
+      read(cpara(j)(1:lpara(j)), *, iostat=ios) werte(j)
+      if(ios /= 0 .or. index(cpara(j)(1:lpara(j)), '/') > 0) then
+         ccpara(1) = cpara(j)
+         llpara(1) = lpara(j)
+         iianz     = 1
+         call ber_params(iianz, ccpara, llpara, wwerte, iianz)
+         if(ier_num /= 0) exit if_style
+         werte(j) = wwerte(1)
+      endif
+   enddo
 endif   if_style
 endif if_number
 at_natoms = at_natoms + 1

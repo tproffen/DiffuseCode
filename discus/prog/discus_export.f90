@@ -292,6 +292,7 @@ CHARACTER(LEN=19)        :: origfile = ' '
 CHARACTER(LEN= 5)        :: befehl   = 'lcell'
 integer :: is_cond   ! return condition from element guess work
 INTEGER                  :: i, j, k, l,i1, i2
+INTEGER, DIMENSION(3)    :: cell0      ! first unit cell of a forced supercell
 INTEGER                  :: length
 INTEGER                  :: lbef
 INTEGER                  :: lattice = 1
@@ -670,20 +671,40 @@ WRITE(IWR, 2300)             ! WGHT
 if(diff_exti > 0.0_PREC_DP) write(IWR, '(a4,1x,f9.5)') 'EXTI',diff_exti ! EXTI
 WRITE(IWR, 2400)             ! FVAR
 !
+!  The file holds the asymmetric unit (LATT/SYMM generate the rest): the
+!  atoms made by the first symmetry operation (cr_iscat(2,:)==1), in a
+!  forced supercell those in the unit cell of the first one. Listing every
+!  atom of the unit cell made SHELX (and DISCUS's import) generate each
+!  atom again for every operation.
+!
+cell0 = 0
+IF(ANY(cr_icc > 1)) THEN
+   DO i=1, cr_natoms
+      IF(cr_iscat(2,i) == 1) THEN
+         cell0 = FLOOR(cr_pos(:,i) + TOL)
+         EXIT
+      ENDIF
+   ENDDO
+ENDIF
+!
 !  First write atoms that are not part of a molecule
 !
 DO i=1, cr_natoms
-   IF(cr_mole(i)==0) THEN
+   IF(cr_mole(i)==0 .AND. in_asym(i)) THEN
       CALL shelx_write_atom(IWR,i, unique_n, unique_names, cr_natoms, shelx_names, shelx_look)
    ENDIF
 ENDDO
 !
-!  Now write any molecule
+!  Now write any molecule (its atoms in the asymmetric unit)
 !
+l = 0
 DO i=1,mole_num_mole
-   WRITE(IWR,2450) i
+   IF(.NOT. ANY([(in_asym(mole_cont(mole_off(i) + j)), j = 1, mole_len(i))])) CYCLE
+   l = l + 1
+   WRITE(IWR,2450) l
    DO j = 1, mole_len (i)
       k = mole_cont (mole_off (i) + j)
+      IF(in_asym(k)) &
       CALL shelx_write_atom(IWR,k, unique_n, unique_names, cr_natoms, shelx_names, shelx_look)
    ENDDO
 ENDDO
@@ -721,6 +742,14 @@ CLOSE(IWR)
 2600 FORMAT('HKLF 4'   )
 2700 FORMAT('END   '   )
 !
+CONTAINS
+!
+LOGICAL FUNCTION in_asym(iatom)
+!  Atom iatom belongs to the asymmetric unit written to the file
+INTEGER, INTENT(IN) :: iatom
+in_asym = cr_iscat(2, iatom) == 1
+IF(in_asym .AND. ANY(cr_icc > 1)) in_asym = ALL(FLOOR(cr_pos(:, iatom) + TOL) == cell0)
+END FUNCTION in_asym
 !
 END SUBROUTINE discus2ins
 !
@@ -1233,6 +1262,23 @@ ELSE
                        cr_v    *REAL(cr_icc(3))/(cr_a0(1)*cr_a0(2)*sind(cr_win(3)))
 ENDIF
 !
+!  Line of element symbols (VASP 5 and later; readers need it to tell the
+!  elements), then the number of atoms of each
+string = '   '
+ll     =  3
+DO i=1, MAXSCAT
+   IF(atom_number(i) > 0) THEN
+      j = 1                           ! the element: the leading letters of the name
+      DO WHILE(j < 3)
+         IF(.NOT.(  (atom_names(i)(j+1:j+1) >= 'a' .AND. atom_names(i)(j+1:j+1) <= 'z')  &
+               .OR. (atom_names(i)(j+1:j+1) >= 'A' .AND. atom_names(i)(j+1:j+1) <= 'Z'))) EXIT
+         j = j + 1
+      ENDDO
+      WRITE(string(ll+1:ll+13),'(A12,1x)') ADJUSTR(atom_names(i)(1:j))
+      ll = ll + 13
+   ENDIF
+ENDDO
+WRITE(IWR, '(a)')   string(1:LEN_TRIM(string))
 string = '   '
 ll     =  3
 DO i=1, MAXSCAT
@@ -1245,13 +1291,16 @@ WRITE(IWR, '(a)')   string(1:LEN_TRIM(string))
 WRITE(IWR, '(a)')   'Direct'
 !
 !
-! Finished header, loop over all atom types and all atoms
+! Finished header, loop over the names counted above and all atoms of each
+! name (several atom types may share a name), in the order of the counts.
 ! Property induced selection rules hold, VOIDS are never written
 !
 shift(:) = REAL(NINT(cr_dim(:,1)))
 DO iscat=1,MAXSCAT
+   IF(atom_number(iscat) == 0) CYCLE
    DO iatom=1,cr_natoms
-      IF(cr_iscat(1,iatom)==iscat) THEN
+      IF(cr_iscat(1,iatom) == 0) CYCLE
+      IF(atom_names(cr_iscat(1,iatom))(1:4)==atom_names(iscat)(1:4)) THEN
          IF(cr_at_lis(cr_iscat(1,iatom))/='VOID') THEN
             IF (check_select_status (iatom, .true., cr_prop (iatom),  cr_sel_prop) ) THEN
                   WRITE(IWR, 1700) ((cr_pos(i,iatom)-shift(i))/REAL(cr_icc(i)),i=1,3)

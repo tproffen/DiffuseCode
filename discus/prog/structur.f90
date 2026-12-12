@@ -1530,7 +1530,7 @@ main: DO  ! while (cr_natoms.lt.nmax)  ! end of loop via EOF in input
          cr_surf(:,i) = 0                      ! Currently no save nor read for surface
          cr_magn(:,i) = 0.0_PREC_DP !werte(19:22)           ! Read for MAGNETIC_WORK
          cr_valu(  i) = 0.0_PREC_DP !werte(19:22)           ! Read for    VALUE_WORK
-         IF(MAXVAL(ABS(werte(13:16)))> 0.0) cr_magnetic = .TRUE.  ! Crystal has magnetic atoms
+         IF(MAXVAL(ABS(werte(19:22)))> 0.0) cr_magnetic = .TRUE.  ! Crystal has magnetic atoms (13:18: U_ij)
 !                                                                       
       j = -1             ! Default to type not found
       if_blk: IF(line(1:ibl) .ne.'    ') THEN 
@@ -2766,6 +2766,7 @@ USE molecule_mod
 USE prop_para_mod
 USE spcgr_apply
 use atom_line_mod
+use crystal_mod, only: hdr_anis => cr_anis    ! tensors of the header (anis lines)
 !
 use blanks_mod
 use charact_mod
@@ -2813,7 +2814,7 @@ INTEGER , PARAMETER :: maxw = 22! SHOULD READ : MAX(7, AT_MAXP)
 character(len=4)    :: nw_name     ! temporary atom name
 CHARACTER(LEN=10)   :: befehl 
 CHARACTER(LEN=PREC_STRING) ::  line, zeile 
-INTEGER             :: i, j, ibl, lbef 
+INTEGER             :: i, j, k, ibl, lbef 
 INTEGER             :: iatom
 INTEGER             :: iimole
 INTEGER             :: lline 
@@ -2923,7 +2924,7 @@ loop_main: do          ! Loop to read all atom lines
 !     cr_anis_full(:,i) = werte(13:18)            ! Copy Uij
       cr_magn(0:3,i) = 0.0_PREC_DP! werte(19:22)               ! MAGNETIC_WORK
       cr_valu(    i) = 0.0_PREC_DP! werte(19:22)               !    VALUE_WORK
-      IF(MAXVAL(ABS(werte(13:16)))>0.0) cr_magnetic = .TRUE.
+      IF(MAXVAL(ABS(werte(19:22)))>0.0) cr_magnetic = .TRUE.   ! 13:18 are U_ij
       cr_prop (i) = nint (werte (5) ) 
 !
       ibl = ibl - 1 
@@ -2932,6 +2933,20 @@ loop_main: do          ! Loop to read all atom lines
       j = atom_get_type(MAXSCAT, 0, cr_nscat, MAXMASK,   &
                         cr_at_lis, cr_dw, cr_occ,        &
                         nw_name, dw1, occ1, uni_mask)
+!     Atom lines with U_ij (save writes them when an atom type has several
+!     symmetry-rotated tensors): of the types with this name, B and
+!     occupancy, take the one with this tensor
+      if(j > 0 .and. at_vals == AT_XYZBPMMOSU) then
+         do k = j, cr_nscat
+            if(cr_at_lis(k) /= cr_at_lis(j)) cycle
+            if(abs(cr_dw(k) - cr_dw(j)) > 1.0D-6) cycle
+            if(abs(cr_occ(k) - cr_occ(j)) > 1.0D-6) cycle
+            if(maxval(abs(hdr_anis(:, k) - werte(13:18))) < 2.0D-6) then
+               j = k
+               exit
+            endif
+         enddo
+      endif
       cond_new: if(j==-1) then           ! New atom type
          IF (cr_nscat.eq.MAXSCAT) THEN 
 !                                                                       
@@ -5042,11 +5057,15 @@ CHARACTER(LEN=*)                 , INTENT(OUT)   :: ofile
       ENDIF 
 !                                                                       
       nline     = 1
+      latt      = 0.0_PREC_DP
+      natoms    = 0
 header: DO
          READ (ird, 1000, iostat=iostatus) line
          IF(iostatus /= 0) THEN
             CLOSE(ird)
             CLOSE(iwr)
+            ier_num    = -3
+            ier_typ    = ER_IO
             ier_msg(1) = 'Error reading CrystalMaker file'
             WRITE(ier_msg(2),5000) nline
             RETURN
@@ -5064,17 +5083,21 @@ cmd:        IF(str_comp(line(1:4),'Unit', 4, length, 4)) THEN
                   RETURN
                ENDIF
                length = len_str (line) 
-               READ(line,1500) latt(1),latt(2),latt(3)
-               nline = nline + 1
+               READ(line,1500, iostat=iostatus) latt(1),latt(2),latt(3)
+               IF(iostatus == 0) THEN
+                  READ (ird, 1000, iostat=iostatus) line      ! the angles
+                  nline = nline + 1
+               ENDIF
+               IF(iostatus == 0) READ(line,1500, iostat=iostatus) latt(4),latt(5),latt(6)
                IF(iostatus /= 0) THEN
                   CLOSE(ird)
                   CLOSE(iwr)
+                  ier_num    = -3
+                  ier_typ    = ER_IO
                   ier_msg(1) = 'Error reading CrystalMaker file'
                   WRITE(ier_msg(2),5000) nline
                   RETURN
                ENDIF
-               length = len_str (line) 
-               READ(line,1500) latt(1),latt(2),latt(3)
             ELSEIF(str_comp(line(1:4),'List', 4, length, 4)) THEN
                indx1 = INDEX(line,'all')
                indx2 = INDEX(line,'atoms')
@@ -5107,6 +5130,8 @@ cmd:        IF(str_comp(line(1:4),'Unit', 4, length, 4)) THEN
          IF(iostatus /= 0) THEN
             CLOSE(ird)
             CLOSE(iwr)
+            ier_num    = -3
+            ier_typ    = ER_IO
             ier_msg(1) = 'Error reading CrystalMaker file'
             WRITE(ier_msg(2),5000) nline
             RETURN
@@ -7457,6 +7482,7 @@ IF (i.eq.0) THEN
    ofile  = cpara(1)(1:lpara(1)) //'.stru' 
    title  = cpara(1)(1:lpara(1))
 ELSE 
+   title  = cpara(1)(1:i-1)                     ! was left unset: garbage in the title
    IF(    cpara(1)(lpara(1)-3:lpara(1)) == '.out') THEN
       ofile  = cpara (1) (1:lpara(1)-3) //'stru' 
    ELSEIF(cpara(1)(lpara(1)-3:lpara(1)) == '.OUT') THEN
@@ -7490,7 +7516,26 @@ header: do
          read(ird,'(a)', iostat=ios) line
          read(line,*) natoms
       elseif(line(7:16)=='BOX BOUNDS') then
-         if(line(18:25)=='xy xz yz') then
+         if(line(18:25)/='xy xz yz') then        ! orthogonal box: "lo hi" per line
+            xy = 0.0_PREC_DP
+            xz = 0.0_PREC_DP
+            yz = 0.0_PREC_DP
+            read(ird,'(a)', iostat=ios) line
+            read(line,*, iostat=ios) xyz_lh(1,1), xyz_lh(1,2)
+            if(ios==0) read(ird,'(a)', iostat=ios) line
+            if(ios==0) read(line,*, iostat=ios) xyz_lh(2,1), xyz_lh(2,2)
+            if(ios==0) read(ird,'(a)', iostat=ios) line
+            if(ios==0) read(line,*, iostat=ios) xyz_lh(3,1), xyz_lh(3,2)
+            if(ios/=0) then
+               ier_num = -3
+               ier_typ = ER_IO
+               ier_msg(1) = 'Error reading the LAMMPS box bounds'
+               close(ird)
+               return
+            endif
+            lat(1:3) = xyz_lh(:,2) - xyz_lh(:,1)
+            lat(4:6) = 90.0_PREC_DP
+         else
             read(ird,'(a)', iostat=ios) line
             read(line,*) xlo_bound, xhi_bound, xy
             read(ird,'(a)', iostat=ios) line
