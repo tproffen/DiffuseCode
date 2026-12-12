@@ -452,6 +452,8 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="errors_and_seeds.html">Errors and reproducible random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chem_analysis.html">Bonds, coordination and bond valence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crystal_geometry.html">Geometry in the crystal’s metric</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pdf_demo.html">Pair distribution functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="fourier_demo.html">Single-crystal diffraction and diffuse scattering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="crystal_editing.html">Editing a crystal: a nanoparticle alloy</a></li>
@@ -524,13 +526,25 @@ documentation is built, so the output and plots here are real results.</p>
 <code class="docutils literal notranslate"><span class="pre">asymmetric_unit_and_symmetry.ipynb</span></code>, crystals from an asymmetric unit and
 finding their symmetry, and <code class="docutils literal notranslate"><span class="pre">atom_properties.ipynb</span></code>, marking and selecting
 atoms by property, and <code class="docutils literal notranslate"><span class="pre">editing_crystals.ipynb</span></code>, nanoparticles, alloys,
-vacancies, thermal displacements, new cells and undo) yourself, copy the
+vacancies, thermal displacements, new cells and undo, and
+<code class="docutils literal notranslate"><span class="pre">bonds_and_bond_valence.ipynb</span></code>, neighbours, coordination, bond lengths and
+angles and bond-valence sums, <code class="docutils literal notranslate"><span class="pre">short_range_order.ipynb</span></code>, occupancy and
+displacement correlations, and <code class="docutils literal notranslate"><span class="pre">average_structure.ipynb</span></code>, the average unit
+cell of a disordered crystal, and <code class="docutils literal notranslate"><span class="pre">crystal_geometry.ipynb</span></code>, metric,
+vectors in direct and reciprocal space, atoms around a point and site
+symmetry) yourself, copy the
 folder <code class="docutils literal notranslate"><span class="pre">python/examples</span></code> out of your DiffuseCode clone first, for example
 <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span> <span class="pre">python/examples</span> <span class="pre">~/diffuse-examples</span></code>: Jupyter saves a notebook with
 its results, which would change the file in the clone and block <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A failed DISCUS command raises diffuse.MacroError, which carries DISCUS&#x27;s error number, type and message. The Python process keeps running and the next call works."><img alt="" src="../_images/sphx_glr_errors_and_seeds_thumb.png" />
 <p><a class="reference internal" href="errors_and_seeds.html"><span class="doc">Errors and reproducible random numbers</span></a></p>
   <div class="sphx-glr-thumbnail-title">Errors and reproducible random numbers</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="DISCUS finds the neighbours of every atom (the search behind chem env, blen, bang and bval); diffuse.Crystal.coordination, bond_lengths, bond_angles and bond_valence turn the pairs into the usual numbers. Bond-valence parameters come from the IUCr table bvparm2020.cif (I. D. Brown). The notebook bonds_and_bond_valence.ipynb shows more."><img alt="" src="../_images/sphx_glr_chem_analysis_thumb.png" />
+<p><a class="reference internal" href="chem_analysis.html"><span class="doc">Bonds, coordination and bond valence</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bonds, coordination and bond valence</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Metric tensors and the reciprocal lattice, vectors in direct and reciprocal space (DISCUS&#x27;s d2r, r2d, vprod and project), the atoms around a point (``find env``) and the symmetry of a position (``wyckoff``), as methods of diffuse.Crystal. The notebook crystal_geometry.ipynb shows more."><img alt="" src="../_images/sphx_glr_crystal_geometry_thumb.png" />
+<p><a class="reference internal" href="crystal_geometry.html"><span class="doc">Geometry in the crystal’s metric</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Geometry in the crystal's metric</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Calculate the pair distribution function G(r) with diffuse.pdf: how a finite Q range adds termination ripples, and how X-rays and neutrons weight the atom pairs differently."><img alt="" src="../_images/sphx_glr_pdf_demo_thumb.png" />
 <p><a class="reference internal" href="pdf_demo.html"><span class="doc">Pair distribution functions</span></a></p>
   <div class="sphx-glr-thumbnail-title">Pair distribution functions</div>

@@ -11,7 +11,13 @@ To run them (and the notebooks ``interactive_plots.ipynb``,
 ``asymmetric_unit_and_symmetry.ipynb``, crystals from an asymmetric unit and
 finding their symmetry, and ``atom_properties.ipynb``, marking and selecting
 atoms by property, and ``editing_crystals.ipynb``, nanoparticles, alloys,
-vacancies, thermal displacements, new cells and undo) yourself, copy the
+vacancies, thermal displacements, new cells and undo, and
+``bonds_and_bond_valence.ipynb``, neighbours, coordination, bond lengths and
+angles and bond-valence sums, ``short_range_order.ipynb``, occupancy and
+displacement correlations, and ``average_structure.ipynb``, the average unit
+cell of a disordered crystal, and ``crystal_geometry.ipynb``, metric,
+vectors in direct and reciprocal space, atoms around a point and site
+symmetry) yourself, copy the
 folder ``python/examples`` out of your DiffuseCode clone first, for example
 ``cp -r python/examples ~/diffuse-examples``: Jupyter saves a notebook with
 its results, which would change the file in the clone and block ``git pull``.
@@ -42,6 +48,40 @@ its results, which would change the file in the clone and block ``git pull``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Errors and reproducible random numbers</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="DISCUS finds the neighbours of every atom (the search behind chem env, blen, bang and bval); diffuse.Crystal.coordination, bond_lengths, bond_angles and bond_valence turn the pairs into the usual numbers. Bond-valence parameters come from the IUCr table bvparm2020.cif (I. D. Brown). The notebook bonds_and_bond_valence.ipynb shows more.">
+
+.. only:: html
+
+  .. image:: /gallery/images/thumb/sphx_glr_chem_analysis_thumb.png
+    :alt:
+
+  :doc:`/gallery/chem_analysis`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bonds, coordination and bond valence</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Metric tensors and the reciprocal lattice, vectors in direct and reciprocal space (DISCUS&#x27;s d2r, r2d, vprod and project), the atoms around a point (``find env``) and the symmetry of a position (``wyckoff``), as methods of diffuse.Crystal. The notebook crystal_geometry.ipynb shows more.">
+
+.. only:: html
+
+  .. image:: /gallery/images/thumb/sphx_glr_crystal_geometry_thumb.png
+    :alt:
+
+  :doc:`/gallery/crystal_geometry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Geometry in the crystal's metric</div>
     </div>
 
 
@@ -158,6 +198,8 @@ its results, which would change the file in the clone and block ``git pull``.
    :hidden:
 
    /gallery/errors_and_seeds
+   /gallery/chem_analysis
+   /gallery/crystal_geometry
    /gallery/pdf_demo
    /gallery/fourier_demo
    /gallery/crystal_editing

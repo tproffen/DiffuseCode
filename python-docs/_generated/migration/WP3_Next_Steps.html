@@ -520,7 +520,7 @@ is finished.</p>
 <li><p>WP0 test baseline, WP1 packaging (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code>, conda, docs online),
 WP2 core (library mode, errors, output capture, reset, random state).</p></li>
 <li><p>Option B: Python reaches DISCUS only through the C interface
-<code class="docutils literal notranslate"><span class="pre">libdiffuse_core</span></code> (<code class="docutils literal notranslate"><span class="pre">python/diffuse_capi.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">diffuse_core.h</span></code>, version 4)
+<code class="docutils literal notranslate"><span class="pre">libdiffuse_core</span></code> (<code class="docutils literal notranslate"><span class="pre">python/diffuse_capi.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">diffuse_core.h</span></code>, version 9)
 and ctypes (<code class="docutils literal notranslate"><span class="pre">python/diffuse/_core.py</span></code>); no f2py, one <code class="docutils literal notranslate"><span class="pre">py3</span></code> wheel.</p></li>
 <li><p>WP3 so far: crystal arrays out (<code class="docutils literal notranslate"><span class="pre">atoms</span></code>, <code class="docutils literal notranslate"><span class="pre">atom_types</span></code>, <code class="docutils literal notranslate"><span class="pre">adps</span></code>,
 <code class="docutils literal notranslate"><span class="pre">molecules</span></code>) and in (<code class="docutils literal notranslate"><span class="pre">make_crystal</span></code>, <code class="docutils literal notranslate"><span class="pre">from_ase</span></code>, <code class="docutils literal notranslate"><span class="pre">to_ase</span></code>);
@@ -556,6 +556,45 @@ Removed atoms stay as vacancies, as in DISCUS. Two DISCUS fixes were
 needed (bug table below). Tests: <code class="docutils literal notranslate"><span class="pre">tests/python/test_wp3_crystal_edit.py</span></code>;
 notebook <code class="docutils literal notranslate"><span class="pre">python/examples/editing_crystals.ipynb</span></code>, gallery
 <code class="docutils literal notranslate"><span class="pre">crystal_editing.py</span></code>.</p></li>
+<li><p>Chem analysis, part 1 (Dec 2026, C API version 8): <code class="docutils literal notranslate"><span class="pre">Crystal.neighbours()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">coordination()</span></code>, <code class="docutils literal notranslate"><span class="pre">bond_lengths()</span></code>, <code class="docutils literal notranslate"><span class="pre">bond_angles()</span></code>, <code class="docutils literal notranslate"><span class="pre">bond_valence()</span></code>
+(code in <code class="docutils literal notranslate"><span class="pre">python/diffuse/chem.py</span></code>, attached to <code class="docutils literal notranslate"><span class="pre">Crystal</span></code>). One C
+function, <code class="docutils literal notranslate"><span class="pre">dc_find_neighbours</span></code> / <code class="docutils literal notranslate"><span class="pre">dc_get_neighbours</span></code>, runs DISCUS’s
+<code class="docutils literal notranslate"><span class="pre">do_find_env</span></code> for every centre atom and returns all pairs (with the
+periodic image’s position); the rest is NumPy with <code class="docutils literal notranslate"><span class="pre">chem</span> <span class="pre">blen</span></code>/<code class="docutils literal notranslate"><span class="pre">bang</span></code>’s
+grouping and bins. Bond valence uses the IUCr table
+<code class="docutils literal notranslate"><span class="pre">python/diffuse/data/bvparm2020.cif</span></code> (Thomas’s choice; first entry per
+pair, “unchecked” only as a last resort). Three DISCUS fixes (bug table).
+Tests: <code class="docutils literal notranslate"><span class="pre">tests/python/test_wp3_chem.py</span></code> (against <code class="docutils literal notranslate"><span class="pre">chem</span> <span class="pre">blen</span></code>, <code class="docutils literal notranslate"><span class="pre">bang</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bval</span></code> and a brute-force search); notebook
+<code class="docutils literal notranslate"><span class="pre">python/examples/bonds_and_bond_valence.ipynb</span></code>, gallery
+<code class="docutils literal notranslate"><span class="pre">chem_analysis.py</span></code>.</p></li>
+<li><p>Chem analysis, parts 2 and 3 (Dec 2026, no new C function):
+<code class="docutils literal notranslate"><span class="pre">dc.Neighbourhood.by_vectors()</span></code> / <code class="docutils literal notranslate"><span class="pre">by_distance()</span></code> (DISCUS <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">vec</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">neig</span></code>), <code class="docutils literal notranslate"><span class="pre">Crystal.correlations()</span></code> (<code class="docutils literal notranslate"><span class="pre">corr</span> <span class="pre">occ</span></code>),
+<code class="docutils literal notranslate"><span class="pre">displacement_correlations()</span></code> (<code class="docutils literal notranslate"><span class="pre">corr</span> <span class="pre">disp</span></code>) and <code class="docutils literal notranslate"><span class="pre">average_structure()</span></code>
+(<code class="docutils literal notranslate"><span class="pre">chem</span> <span class="pre">aver</span></code>, with <code class="docutils literal notranslate"><span class="pre">to_crystal()</span></code>), in <code class="docutils literal notranslate"><span class="pre">python/diffuse/disorder.py</span></code>:
+macros, results from <code class="docutils literal notranslate"><span class="pre">res[]</span></code> and the printed table. Two more DISCUS
+fixes (bug table). Tests: <code class="docutils literal notranslate"><span class="pre">tests/python/test_wp3_correlations.py</span></code>
+(against NumPy counts and exact cases); notebooks
+<code class="docutils literal notranslate"><span class="pre">short_range_order.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">average_structure.ipynb</span></code>. Not wrapped yet:
+connectivity, angle, range and environment neighbourhoods, molecule mode.</p></li>
+<li><p>Geometry queries (Dec 2026, C API version 9), in
+<code class="docutils literal notranslate"><span class="pre">python/diffuse/geometry.py</span></code> (attached to <code class="docutils literal notranslate"><span class="pre">Crystal</span></code>):
+<code class="docutils literal notranslate"><span class="pre">metric_tensor()</span></code>, <code class="docutils literal notranslate"><span class="pre">reciprocal_metric_tensor()</span></code>, <code class="docutils literal notranslate"><span class="pre">reciprocal_lattice()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">reciprocal_vectors()</span></code>, <code class="docutils literal notranslate"><span class="pre">to_reciprocal()</span></code> / <code class="docutils literal notranslate"><span class="pre">to_direct()</span></code> (<code class="docutils literal notranslate"><span class="pre">d2r</span></code>, <code class="docutils literal notranslate"><span class="pre">r2d</span></code>),
+<code class="docutils literal notranslate"><span class="pre">length()</span></code>, <code class="docutils literal notranslate"><span class="pre">angle()</span></code>, <code class="docutils literal notranslate"><span class="pre">cross()</span></code> (<code class="docutils literal notranslate"><span class="pre">vprod</span></code>), <code class="docutils literal notranslate"><span class="pre">project()</span></code> (<code class="docutils literal notranslate"><span class="pre">project</span></code>) in
+NumPy with DISCUS’s conventions (no 2π; space flags <code class="docutils literal notranslate"><span class="pre">d</span></code>/<code class="docutils literal notranslate"><span class="pre">r</span></code>);
+<code class="docutils literal notranslate"><span class="pre">find_atoms(center,</span> <span class="pre">rmax,</span> <span class="pre">rmin,</span> <span class="pre">atoms=,</span> <span class="pre">periodic=)</span></code> (<code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">env</span></code>, NumPy
+over the periodic images of the supercell; vacancies never found);
+<code class="docutils literal notranslate"><span class="pre">symmetry_operations()</span></code> (<code class="docutils literal notranslate"><span class="pre">dc_symmetry_count</span></code> / <code class="docutils literal notranslate"><span class="pre">dc_get_symmetry</span></code>:
+DISCUS’s <code class="docutils literal notranslate"><span class="pre">spc_mat</span></code>) and <code class="docutils literal notranslate"><span class="pre">site_symmetry()</span></code> (<code class="docutils literal notranslate"><span class="pre">dc_site_symmetry</span></code>: DISCUS’s
+<code class="docutils literal notranslate"><span class="pre">get_wyckoff</span></code>, with multiplicity, point group and the special position
+as text). Indices of operations are 0-based in Python (DISCUS’s number
+minus 1). Tests: <code class="docutils literal notranslate"><span class="pre">tests/python/test_wp3_geometry.py</span></code> (against <code class="docutils literal notranslate"><span class="pre">d2r</span></code>,
+<code class="docutils literal notranslate"><span class="pre">r2d</span></code>, <code class="docutils literal notranslate"><span class="pre">vprod</span></code>, <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">env</span></code> + <code class="docutils literal notranslate"><span class="pre">env[]</span></code>, <code class="docutils literal notranslate"><span class="pre">wyckoff</span></code> + <code class="docutils literal notranslate"><span class="pre">res[]</span></code>,
+gemmi’s operations, ASE’s reciprocal cell); notebook
+<code class="docutils literal notranslate"><span class="pre">python/examples/crystal_geometry.ipynb</span></code>, gallery <code class="docutils literal notranslate"><span class="pre">crystal_geometry.py</span></code>.</p></li>
 </ul>
 <p><strong>Next, in this order</strong> (details in the sections below):</p>
 <ol class="arabic simple">
@@ -570,6 +609,9 @@ notebook <code class="docutils literal notranslate"><span class="pre">python/exa
 </ol>
 <p><strong>Watch out for:</strong></p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Crystal.atoms()</span></code> is cached: calling it does not load that crystal into
+DISCUS again. Before a raw <code class="docutils literal notranslate"><span class="pre">run_macro</span></code> on a crystal, call a method that
+loads it (any analysis or editing method), as the chem tests do.</p></li>
 <li><p>The DISCUS bugs in the table below (crystal I/O). In short: do not trust
 a saved and re-read <code class="docutils literal notranslate"><span class="pre">.stru</span></code> with anisotropic ADPs in a supercell; export
 CIF in P1.</p></li>
@@ -696,6 +738,30 @@ test that documents the current behaviour.</p>
 <tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">transfrm.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">tran</span></code> made the crystal P1 but kept each atom’s symmetry-operation number (<code class="docutils literal notranslate"><span class="pre">cr_iscat(2,:)</span></code>)</p></td>
 <td><p>a transformed crystal could not be read back from internal storage (<code class="docutils literal notranslate"><span class="pre">prep_anis</span></code>: singular matrix or “Uij do not comply with Wyckoff symmetry”)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_transform_loads_again_with_the_same_powder_pattern</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">do_find_mod.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">do_find_env</span></code> sorted the neighbour list (<code class="docutils literal notranslate"><span class="pre">atom_env</span></code>, <code class="docutils literal notranslate"><span class="pre">atom_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">atom_dis</span></code>) by distance but left <code class="docutils literal notranslate"><span class="pre">res[]</span></code> (the distances) in the old order</p></td>
+<td><p>every caller reading <code class="docutils literal notranslate"><span class="pre">res_para(k)</span></code> with <code class="docutils literal notranslate"><span class="pre">atom_env(k)</span></code> paired a neighbour with another neighbour’s distance: <code class="docutils literal notranslate"><span class="pre">chem</span> <span class="pre">blen</span></code> mixed up the atom-type pairs (wrong means and counts per pair; the total was right)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_bond_lengths_match_chem_blen</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">chem.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">chem</span> <span class="pre">blen</span></code> started the minimum bond length at 0</p></td>
+<td><p>the reported minimum was always 0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_bond_lengths_match_chem_blen</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">chem.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">chem</span> <span class="pre">bval</span></code> set error -75 before the element lookup and never cleared it, took the neighbour’s element from the centre atom, and found no parameters for an anion centre (the table lists the cation first)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bval</span></code> failed for every atom</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_bond_valence_matches_chem_bval</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">chem.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">chem_set_neig</span></code> grew the correlation arrays but never the arrays of distance definitions (<code class="docutils literal notranslate"><span class="pre">alloc_chem_dist</span></code>: <code class="docutils literal notranslate"><span class="pre">chem_rmin</span></code>, <code class="docutils literal notranslate"><span class="pre">chem_rmax</span></code>, <code class="docutils literal notranslate"><span class="pre">chem_cang</span></code> …), nor <code class="docutils literal notranslate"><span class="pre">chem_dir</span></code></p></td>
+<td><p>a second <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">neig,</span> <span class="pre">dis</span></code> (or <code class="docutils literal notranslate"><span class="pre">number:2</span></code>) wrote past their end: heap corruption and a crash some commands later</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_many_distance_neighbourhoods</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">chem.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">corr</span> <span class="pre">disp</span></code> with <code class="docutils literal notranslate"><span class="pre">dir,</span> <span class="pre">all</span></code> divided by the displacement projected on the other atom’s instead of the whole displacement (and used 1 for the first atom)</p></td>
+<td><p>perfectly correlated displacements gave 0.92 instead of 1; not the correlation coefficient the help describes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_displacement_correlations_exact</span></code>, <code class="docutils literal notranslate"><span class="pre">test_thermal_snapshot_matches_numpy</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">metric.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">project</span></code> (<code class="docutils literal notranslate"><span class="pre">do_proj</span></code>) computed the part of u along v as <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">/</span> <span class="pre">(u·v)</span> <span class="pre">/</span> <span class="pre">(v·v)</span></code> instead of <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">(u·v)</span> <span class="pre">/</span> <span class="pre">(v·v)</span></code> (the commented-out old loop had it right)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">res[1..3]</span></code> of <code class="docutils literal notranslate"><span class="pre">project</span></code> were wrong; the perpendicular part and the angle were right</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_discus_project_parallel_part</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>DISCUS <code class="docutils literal notranslate"><span class="pre">replace</span></code> changes an atom’s type but not its displacement-tensor entry (worked around: <code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code> sets it for isotropic types)</p></td>
 <td><p>a replaced atom kept the old atom’s tensor: wrong <code class="docutils literal notranslate"><span class="pre">adps()</span></code> and <code class="docutils literal notranslate"><span class="pre">ther</span></code>, and B reset on reading back</p></td>
@@ -1075,14 +1141,14 @@ plot) gives the list below. P1: most useful next; P3: later or niche.</p>
 <td><p><strong>P1</strong> (with <code class="docutils literal notranslate"><span class="pre">crystal_from_sites</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wyckoff</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">crystal.site_symmetry(position)</span></code></p></td>
-<td><p>symmetry operations at a position, multiplicity</p></td>
-<td><p>P2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.site_symmetry(position)</span></code>, <code class="docutils literal notranslate"><span class="pre">symmetry_operations()</span></code></p></td>
+<td><p>symmetry operations at a position, multiplicity, point group</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show</span></code> (cell, metric …)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">metric_tensor</span></code>, <code class="docutils literal notranslate"><span class="pre">reciprocal_lattice</span></code></p></td>
 <td><p>(<code class="docutils literal notranslate"><span class="pre">volume</span></code>, <code class="docutils literal notranslate"><span class="pre">lattice_vectors()</span></code> exist)</p></td>
-<td><p>P2</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">elem</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.composition()</span></code></p></td>
@@ -1090,34 +1156,34 @@ plot) gives the list below. P1: most useful next; P3: later or niche.</p>
 <td><p><strong>P1</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">crystal.find_atoms(center,</span> <span class="pre">rmin,</span> <span class="pre">rmax,</span> <span class="pre">types=)</span></code></p></td>
-<td><p>atoms around a point</p></td>
-<td><p>P2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.find_atoms(center,</span> <span class="pre">rmax,</span> <span class="pre">rmin,</span> <span class="pre">atoms=)</span></code></p></td>
+<td><p>atoms around a point (<code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">env</span></code>)</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">neig</span></code>, <code class="docutils literal notranslate"><span class="pre">env</span></code>, <code class="docutils literal notranslate"><span class="pre">coordination</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.neighbours(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">crystal.coordination(...)</span></code></p></td>
 <td><p>neighbour lists and coordination numbers, DISCUS’s definitions</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>chem <code class="docutils literal notranslate"><span class="pre">blen</span></code>, <code class="docutils literal notranslate"><span class="pre">bang</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.bond_lengths(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">crystal.bond_angles(...)</span></code></p></td>
 <td><p>bond-length and bond-angle distributions</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">bval</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.bond_valence(...)</span></code></p></td>
-<td><p>bond-valence sums</p></td>
-<td><p>P2</p></td>
+<td><p>bond-valence sums (IUCr bvparm2020)</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>chem <code class="docutils literal notranslate"><span class="pre">corr</span></code>, <code class="docutils literal notranslate"><span class="pre">homo</span></code>, <code class="docutils literal notranslate"><span class="pre">disp</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.correlations(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">crystal.displacement_correlations(...)</span></code></p></td>
 <td><p>occupancy and displacement correlations: the core of short-range-order analysis</p></td>
-<td><p><strong>P1</strong></p></td>
+<td><p><strong>done</strong> (<code class="docutils literal notranslate"><span class="pre">corr</span></code>; <code class="docutils literal notranslate"><span class="pre">homo</span></code>, <code class="docutils literal notranslate"><span class="pre">disp</span></code> not yet)</p></td>
 </tr>
 <tr class="row-odd"><td><p>chem <code class="docutils literal notranslate"><span class="pre">aver</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.average_structure()</span></code></p></td>
 <td><p>the average unit cell of a disordered crystal</p></td>
-<td><p>P2</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">connectivity</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">crystal.connectivity(...)</span></code></p></td>
@@ -1130,14 +1196,14 @@ plot) gives the list below. P1: most useful next; P3: later or niche.</p>
 <td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d2r</span></code>, <code class="docutils literal notranslate"><span class="pre">r2d</span></code>, <code class="docutils literal notranslate"><span class="pre">vprod</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">crystal.to_reciprocal(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">to_direct(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">cross(u,</span> <span class="pre">v)</span></code></p></td>
-<td><p>vector maths in the crystal metric (could be pure Python)</p></td>
-<td><p>P3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.to_reciprocal(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">to_direct(v)</span></code>, <code class="docutils literal notranslate"><span class="pre">cross(u,</span> <span class="pre">v)</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span></code>, <code class="docutils literal notranslate"><span class="pre">angle</span></code></p></td>
+<td><p>vector maths in the crystal metric (NumPy)</p></td>
+<td><p><strong>done</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">project</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">crystal.project(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">crystal.project(u,</span> <span class="pre">v)</span></code></p></td>
 <td><p>projections in real and reciprocal space</p></td>
-<td><p>P3</p></td>
+<td><p><strong>done</strong> (DISCUS’s own fixed, see bugs)</p></td>
 </tr>
 </tbody>
 </table>
