@@ -687,6 +687,7 @@ INTEGER, DIMENSION(0:3) :: wr_surf
 REAL(KIND=PREC_DP)   , DIMENSION(0:3) :: wr_magn
 LOGICAL lread 
 LOGICAL                            :: lsave
+LOGICAL                            :: w_uij  ! write U_ij per atom
 LOGICAL, DIMENSION(:), ALLOCATABLE :: lwrite ! flag if atom needs write
 integer, dimension(:,:), allocatable :: look_anis   ! atoms with unit cell have this ANIS ADP
 !                                                                       
@@ -912,8 +913,18 @@ IF (sav_w_ncell) THEN
    mole_num_mole, mole_num_type, mole_num_atom
 ENDIF 
 !
-write(ist, 3800)
-WRITE(ist, 3900) 
+!  Several ADP types for one atom type (symmetry-rotated tensors): the atom
+!  lines carry each atom's U_ij, so that read stru can tell the types apart
+!  (they share name, B and occupancy). Otherwise the format is unchanged.
+w_uij = .false.
+if(sav_w_adp) w_uij = any(look_anis(1:cr_nscat, 0) > 1)
+if(w_uij) then
+   write(ist, 3801)
+   write(ist, 3901)
+else
+   write(ist, 3800)
+   WRITE(ist, 3900) 
+endif
 !
 ALLOCATE(lwrite(1:cr_natoms))
 lwrite(:) = .true.
@@ -1001,12 +1012,21 @@ loop_atoms: DO i = i_start, i_end
       IF(sav_w_surf) wr_surf(0:3) = cr_surf(0:3,i)
       IF(sav_w_magn) wr_magn(0:3) = nint(cr_magn(0:3,i))   ! MAGNETIC_WORK
 !     IF(sav_w_valu) wr_valu      = nint(cr_valu(    i))   ! VALUE_WORK
+      if(w_uij) then
+      WRITE (ist, 4) cr_at_lis (cr_iscat (1,i) ),         &
+                     (cr_pos (j, i),j = 1, 3),          &
+                     cr_dw (cr_iscat (1,i) ), wr_prop,    &
+                     wr_mole, wr_cont, cr_occ(cr_iscat(1,i)), &
+                     c_surf(wr_surf(0  )), wr_surf(1:3  ), &
+                     cr_anis_full(:, max(1, cr_iscat(3,i)))
+      else
       WRITE (ist, 4) cr_at_lis (cr_iscat (1,i) ),         &
                      (cr_pos (j, i),j = 1, 3),          &
                      cr_dw (cr_iscat (1,i) ), wr_prop,    &
                      wr_mole, wr_cont, cr_occ(cr_iscat(1,i)), &
                      c_surf(wr_surf(0  )), wr_surf(1:3  )!, &
 !                    cr_anis_full(:,i)
+      endif
    ENDIF 
 ENDDO loop_atoms
 !
@@ -1035,6 +1055,10 @@ DEALLOCATE(lwrite)
 !3220 FORMAT    (('occ   ', f9.6,6(',',5x,f9.6))) 
 !3221 FORMAT    (('occ   ', f9.6)) 
  3800 format    ('format numbers,XYZBPMMOS')
+ 3801 format    ('format numbers,XYZBPMMOSU')
+ 3901 FORMAT    ('atoms      x,',14x,'y,',14x,'z,',13x,'Biso,', 4x,'Property,', &
+                 2x,'MoleNo,  MoleAt,   Occ,     St,  Sh,  Sk,  Sl',            &
+                 ',  U11,       U22,       U33,       U23,       U13,       U12')
 !3900 FORMAT    ('atoms      x,',14x,'y,',14x,'z,',13x,'Biso,', 4x,'Property,', &
 !                2x,'MoleNo,  MoleAt,   Occ,     St,  Sh,  Sk,  Sl',            &
 !                ',  U11,       U22,       U33,       U23,       U13,       U12')

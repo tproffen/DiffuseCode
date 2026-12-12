@@ -10,7 +10,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from test_wp3_structures import ANATASE, T, assert_same_sites, element, sites
+from test_wp3_structures import ANATASE, STRUCTURES, T, assert_same_sites, element, sites
 
 CMM2 = T / "01.Simulation/cmm2_scat.cell"            # molecules
 CUO = T / "02.Calculation_Scattering/cuo.cell"        # monoclinic, two types
@@ -105,18 +105,17 @@ def test_save_anisotropic_unit_cell(dc, tmp_path):
     assert_same(ref, snapshot(dc, back))
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "DISCUS bug: 'read stru' sets the displacement tensors of the first "
-    "5 x (atoms per unit cell) atoms only (prep_anis); every later atom keeps tensor 1 "
-    "(isotropic crystals only report it wrong in adps(); their calculations use B). "
-    "For this 3x2x2 Cu/Au crystal 21 of 48 atoms get the wrong tensor and a Fourier map "
-    "changes by up to 3 %. dc.make_crystal works around it; reading a .cell file is not "
-    "affected. Remove this mark once fixed."))
 def test_save_anisotropic_supercell(dc, tmp_path):
+    """Fixed DISCUS bug: 'read stru' (prep_anis) set the tensors of the first
+    5 x (atoms per unit cell) atoms only; later atoms kept tensor 1 (21 of 48
+    here) and a Fourier map changed by up to 3 %."""
     cr = made_crystal(dc, (3, 2, 2), u_aniso=ANISO)
     u = cr.adps()
+    f0 = dc.fourier(cr, ll=(-3, -3, 0), lr=(3, -3, 0), ul=(-3, 3, 0), npoints=(61, 61)).intensity
     back = dc.read_structure(cr.save(tmp_path / "made.stru"))
     np.testing.assert_allclose(back.adps(), u, atol=1e-9)
+    f1 = dc.fourier(back, ll=(-3, -3, 0), lr=(3, -3, 0), ul=(-3, 3, 0), npoints=(61, 61)).intensity
+    np.testing.assert_allclose(f1, f0, rtol=1e-6, atol=1e-9 * f0.max())
 
 
 def test_save_reloads_an_older_crystal(dc, tmp_path):
@@ -182,19 +181,31 @@ def test_export_cif_read_back_by_discus(dc, tmp_path):
     assert_same_sites(list(zip(names, np.mod(frac, 1))), sites(back))
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "DISCUS bug: 'export cif' with 'spcgr:original' writes every atom of the unit cell "
-    "together with the space group's operations, so readers (DISCUS and gemmi alike) "
-    "generate 80 atoms for anatase instead of 12. Remove this mark once fixed."))
-def test_export_cif_original_space_group(dc, tmp_path):
+@pytest.mark.parametrize("path", [ANATASE] + [s[0] for s in STRUCTURES], ids=lambda p: p.stem)
+def test_export_cif_original_space_group(dc, tmp_path, path):
     """For one unit cell, the original space group reads back to the same
-    crystal (DISCUS expands it again)."""
-    cr = dc.read_structure(ANATASE)
-    out = cr.export(tmp_path / "anatase.cif", space_group="original")
-    assert "I 41/a m d" in out.read_text() or "I41/amd" in out.read_text().replace(" ", "")
+    crystal (DISCUS expands it again). Fixed DISCUS bug: every atom of the
+    unit cell was listed with the operations (80 atoms for anatase, not 12)."""
+    cr = dc.read_structure(path)
+    ref = sites(cr)
+    out = cr.export(tmp_path / "crystal.cif", space_group="original")
+    assert cr.space_group.replace(" ", "") in out.read_text().replace(" ", "")
     back = dc.read_structure(out)
     assert back.natoms == cr.natoms
-    assert_same_sites(sites(cr), sites(back))
+    assert_same_sites(ref, sites(back))
+
+
+def test_export_cif_original_space_group_of_a_supercell(dc, tmp_path):
+    """A supercell written with its space group gives the asymmetric unit of
+    one unit cell; gemmi expands it to the same unit cell."""
+    gemmi = pytest.importorskip("gemmi")
+    unit = sites(dc.read_structure(ANATASE))
+    out = dc.read_structure(ANATASE, supercell=(2, 2, 1)).export(tmp_path / "a.cif",
+                                                                space_group="original")
+    st = gemmi.read_small_structure(str(out))
+    assert len(st.sites) == 2
+    assert_same_sites(unit, [(s.type_symbol, np.mod(np.array(s.fract.tolist()), 1.0))
+                             for s in st.get_all_unit_cell_sites()], names=element)
 
 
 def test_export_rmcprofile_read_back(dc, tmp_path):
@@ -230,9 +241,10 @@ def test_export_vasp_parsed(dc, tmp_path):
     out = cr.export(tmp_path / "POSCAR")
     lines = out.read_text().splitlines()
     vectors = float(lines[1]) * np.array([[float(v) for v in lines[i].split()] for i in (2, 3, 4)])
-    counts = [int(v) for v in lines[5].split()]
-    assert lines[6].strip().lower().startswith("direct")
-    xyz = np.array([[float(v) for v in ln.split()[:3]] for ln in lines[7:7 + sum(counts)]])
+    assert lines[5].split() == ["Cu", "O"]
+    counts = [int(v) for v in lines[6].split()]
+    assert lines[7].strip().lower().startswith("direct")
+    xyz = np.array([[float(v) for v in ln.split()[:3]] for ln in lines[8:8 + sum(counts)]])
     np.testing.assert_allclose(vectors, cr.lattice_vectors() * np.array([[1], [2], [2]]), atol=1e-6)
     names, frac = supercell_frame(cr)
     assert counts == [int((names == n).sum()) for n in dict.fromkeys(names)]
@@ -264,12 +276,18 @@ def test_export_scatty_parsed(dc, tmp_path):
     assert_same_sites(list(zip(names, np.mod(frac, 1))), pos, names=element)
 
 
-def test_export_shelx_writes_a_file(dc, tmp_path):
-    """The SHELX file is written with the cell and every atom; reading it back
-    hits a known DISCUS bug (test_wp3_structures.test_shelx_export_import_round_trip)."""
+def test_export_shelx_read_back(dc, tmp_path):
+    """The SHELX file holds the cell and the asymmetric unit (two sites for
+    CuO); dc.io reads it back as the same unit cell."""
     cr = dc.read_structure(CUO)
-    text = cr.export(tmp_path / "cuo.ins", cycles=5, wavelength="MOA1").read_text()
-    assert "CELL" in text and "L.S." in text
+    out = cr.export(tmp_path / "cuo.ins", cycles=5, wavelength="MOA1")
+    text = out.read_text()
+    assert "CELL" in text and "L.S.      5" in text
+    atoms = text.split("FVAR")[1].split("HKLF")[0].strip().splitlines()[1:]
+    assert [a.split()[0] for a in atoms] == ["CU01", "O201"]
+    ref = sites(cr)
+    back = dc.io.read(out)
+    assert_same_sites(ref, sites(back), names=element)
 
 
 @pytest.mark.parametrize("name, kwargs, error, match", [

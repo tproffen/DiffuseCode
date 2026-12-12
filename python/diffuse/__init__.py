@@ -20,12 +20,13 @@ from .fourier import FourierMap, fourier
 from .geometry import FoundAtoms, Projection, SiteSymmetry
 from .pdf import PDFPattern, pdf
 from .powder import PowderPattern, powder
+from . import io
 from .sites import Site, Structure, crystal_from_cif, crystal_from_sites
 
 __all__ = [
     "Crystal", "DiffuseError", "FoundAtoms", "FourierMap", "AverageStructure", "MacroError", "Neighbourhood", "PDFPattern",
     "PowderPattern", "Projection", "Property", "Session", "Site", "SiteSymmetry", "Structure", "StructureView",
-    "crystal_from_cif", "crystal_from_sites", "fourier", "from_ase", "make_crystal", "pdf", "powder", "read_structure", "reset", "run_macro", "seed",
+    "crystal_from_cif", "crystal_from_sites", "fourier", "io", "from_ase", "make_crystal", "pdf", "powder", "read_structure", "reset", "run_macro", "seed",
     "session",
 ]
 

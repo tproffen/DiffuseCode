@@ -281,6 +281,7 @@ REAL(kind=PREC_DP)    :: d, dist
 REAL(kind=PREC_DP),    DIMENSION(3) :: shift
 REAL(kind=PREC_DP),    DIMENSION(3) :: v
 INTEGER, DIMENSION(3) :: scalef
+INTEGER, DIMENSION(3) :: cell0       ! the first unit cell (spcgr original)
 INTEGER               :: i, j
 integer               :: ianis
 integer               :: do_system, do_number
@@ -312,6 +313,23 @@ IF(do_spcgr=='original') THEN
    do_spcgr_w = cr_spcgr   ! needs a copy as it is called with a fixed string from plot
    do_system = cr_syst
    do_number = cr_spcgrno
+!  With the space group's operations the file lists the asymmetric unit only:
+!  the atoms made by the first operation (cr_iscat(2,:)==1), in a supercell
+!  those in the unit cell of the first such atom, in the unit cell's metric.
+!  Listing every atom made readers generate each one again for every
+!  operation. (Atoms of a molecule may lie outside 0..1: kept as they are.)
+   scalef = 1
+   cell0  = 0
+   shift  = 0.0_PREC_DP
+   if(any(cr_icc > 1)) then
+      do i = 1, cr_natoms
+         if(cr_iscat(2, i) == 1) then
+            cell0 = floor(cr_pos(:, i) + TOL)
+            exit
+         endif
+      enddo
+      shift  = -real(cell0, kind=PREC_DP)
+   endif
 else
    do_spcgr_w = do_spcgr
    do_system = 1
@@ -364,7 +382,8 @@ DO i = 1, cr_natoms
 !       type has been selected and                                      
 !            all atoms are selected                            or       
 !                                                                       
-   IF(check_select_status(i, pl_latom(cr_iscat(1,i)), cr_prop(i), pl_sel_prop) ) THEN
+   IF(check_select_status(i, pl_latom(cr_iscat(1,i)), cr_prop(i), pl_sel_prop) .and. &
+      in_asym(i)) THEN
 !                                                                       
 !     --Check dimensions of plotting space                              
 !                                                                       
@@ -432,7 +451,8 @@ DO i = 1, cr_natoms
 !       type has been selected and                                      
 !            all atoms are selected                            or       
 !                                                                       
-   IF(check_select_status(i, pl_latom(cr_iscat(1,i)), cr_prop(i), pl_sel_prop) ) THEN
+   IF(check_select_status(i, pl_latom(cr_iscat(1,i)), cr_prop(i), pl_sel_prop) .and. &
+      in_asym(i)) THEN
 !                                                                       
 !     --Check dimensions of plotting space                              
 !                                                                       
@@ -529,6 +549,19 @@ ENDIF
              )
  1000 format(a, 3x,a,3x,3(f11.6,1x),4x,f8.6,a, f8.6) 
  2000 format(a4, 6f9.5)
+!
+!
+CONTAINS
+!
+logical function in_asym(iatom)
+!  True unless the space group is written ('original') and atom iatom is not
+!  part of the asymmetric unit in the first unit cell
+integer, intent(in) :: iatom
+in_asym = .true.
+if(do_spcgr/='original') return
+in_asym = cr_iscat(2, iatom) == 1
+if(in_asym .and. any(cr_icc > 1)) in_asym = all(floor(cr_pos(:, iatom) + TOL) == cell0)
+end function in_asym
 !
 END SUBROUTINE plot_cif                       
 !

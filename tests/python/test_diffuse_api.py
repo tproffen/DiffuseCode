@@ -57,9 +57,12 @@ def test_read_stru_as_is(dc):
 def test_read_errors(dc, tmp_path):
     with pytest.raises(FileNotFoundError):
         dc.read_structure(tmp_path / "missing.cif")
-    bad = tmp_path / "x.xyz"
+    bad = tmp_path / "x.pqr"
     bad.write_text("1\n\nC 0 0 0\n")
     with pytest.raises(dc.DiffuseError):
+        dc.read_structure(bad)
+    bad = bad.rename(tmp_path / "x.xyz")            # xyz, but without a cell
+    with pytest.raises(ValueError, match="lattice"):
         dc.read_structure(bad)
     with pytest.raises(ValueError):
         dc.read_structure(ANATASE, supercell=(0, 1, 1))

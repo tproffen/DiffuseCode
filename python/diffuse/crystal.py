@@ -12,15 +12,10 @@ import numpy as np
 
 from ._session import DiffuseError, session
 
-# Files that DISCUS reads as an asymmetric unit (then applies the space
-# group and builds the supercell) and files it reads as a whole crystal.
-_CELL_SUFFIXES = {".cell", ".cif"}
-_STRU_SUFFIXES = {".stru", ".h5", ".hdf5"}     # .h5/.hdf5: DISCUS's NeXus-like format
-
 # Crystal.save: DISCUS's own formats, by file suffix
 _SAVE_FORMATS = {".stru": "stru", ".h5": "nexus", ".hdf5": "nexus"}
 # Crystal.export: other programs' formats (DISCUS "export"), by file suffix
-_EXPORT_FORMATS = {".cif": "cif", ".ins": "shelx", ".rmc6f": "rmcprofile",
+_EXPORT_FORMATS = {".cif": "cif", ".ins": "shelx", ".rmc6f": "rmcprofile", ".rmc7": "rmcprofile",
                    ".vasp": "vasp", ".poscar": "vasp"}
 _EXPORT_SUFFIX = {"cif": ".cif", "shelx": ".ins", "rmcprofile": ".rmc6f"}  # DISCUS adds these
 
@@ -119,6 +114,7 @@ class Crystal:
     _arrays: dict | None = field(default=None, repr=False)   # how make_crystal made it
     _properties: np.ndarray | None = field(default=None, repr=False)  # set from Python
     _stored: object | None = field(default=None, repr=False)  # editing._Stored: kept in DISCUS
+    _read_as: dict | None = field(default=None, repr=False)  # dc.io.read format and options
 
     @property
     def label(self) -> str:
@@ -495,7 +491,7 @@ class Crystal:
         self._atoms = (names[types], pos)
         self._types = (names[1:], b_iso[1:], occupancy[1:])
 
-    def to_ase(self):
+    def to_ase(self, vacancies: bool = False):
         """The crystal as an ASE ``Atoms`` object.
 
         The ASE cell is the whole crystal (the supercell), with periodic
@@ -504,6 +500,13 @@ class Crystal:
         names (``"TI4+"`` becomes ``"Ti"``); the names themselves are kept
         in ``atoms.arrays["discus_names"]``, the displacement tensors of
         :meth:`adps` in ``atoms.arrays["discus_u_aniso"]``.
+
+        Parameters
+        ----------
+        vacancies : bool, optional
+            Keep vacancies (DISCUS's ``"VOID"``, for example after
+            :meth:`cut` or :meth:`remove`) as ASE's dummy atom ``"X"``.
+            Default False: they are left out.
 
         Returns
         -------
@@ -516,10 +519,12 @@ class Crystal:
         import ase
         names, _xyz = self.atoms()
         cells = np.array(self.supercell or _cells_now(), dtype=float)
-        atoms = ase.Atoms(symbols=[_element(n) for n in names], positions=self.cartesian(),
+        keep = np.ones(len(names), bool) if vacancies else names != "VOID"
+        atoms = ase.Atoms(symbols=["X" if n == "VOID" else _element(n) for n in names[keep]],
+                          positions=self.cartesian()[keep],
                           cell=self.lattice_vectors() * cells[:, None], pbc=True)
-        atoms.set_array("discus_names", np.array(names, dtype="U4"))
-        atoms.set_array("discus_u_aniso", self.adps())
+        atoms.set_array("discus_names", np.array(names[keep], dtype="U4"))
+        atoms.set_array("discus_u_aniso", self.adps()[keep])
         return atoms
 
     def positions(self) -> np.ndarray:
@@ -569,11 +574,10 @@ class Crystal:
 
         Notes
         -----
-        A known DISCUS limitation: atom types that differ only in their
-        symmetry-rotated displacement tensors are told apart when saved but
-        not when read back (all atoms of a name then get the first type's
-        tensor). Crystals with isotropic or unrotated tensors read back
-        exactly.
+        A crystal with symmetry-rotated displacement tensors (several
+        tensors for one atom type) is saved with each atom's U_ij on its
+        line (``format numbers,XYZBPMMOSU``), so it reads back exactly;
+        other crystals are saved in the usual format.
 
         Examples
         --------
@@ -598,7 +602,7 @@ class Crystal:
         return path
 
     def export(self, path, *, format: str | None = None, space_group: str = "P1",
-               version: int = 6, site: str = "average", **shelx) -> Path:
+               version: int | None = None, site: str = "average", **shelx) -> Path:
         """Write the crystal for another program (DISCUS ``export``).
 
         All formats hold every atom of the crystal; the whole crystal is one
@@ -617,13 +621,13 @@ class Crystal:
             ``_atoms_01.txt``).
         space_group : str, optional
             CIF only: ``"P1"`` (default, every atom listed) or
-            ``"original"``, the crystal's space group, meant for a crystal
-            of one unit cell. Known DISCUS bug: with ``"original"`` the
-            file lists every atom of the unit cell together with the
-            symmetry operations, so readers generate too many atoms; use
-            ``"P1"`` until this is fixed.
+            ``"original"``, the crystal's space group with its asymmetric
+            unit: the atoms made by the first symmetry operation, in one
+            unit cell (for a supercell, the first unit cell).
         version : {6, 7}, optional
-            RMCProfile file version.
+            RMCProfile file version; default 7 for a file ending in
+            ``.rmc7``, otherwise 6 (DISCUS writes version 7 files as
+            ``.rmc7``).
         site : {"average", "indiv"}, optional
             Scatty only: sites of the average unit cell, or one per atom.
         **shelx
@@ -641,8 +645,9 @@ class Crystal:
         Notes
         -----
         CIF files hold isotropic displacement parameters (U_iso). The SHELX
-        export has a known DISCUS bug (atoms of the whole unit cell together
-        with the space-group symmetry); check the file before using it.
+        file holds the asymmetric unit with the space group's LATT/SYMM
+        (one unit cell; centrosymmetric groups need the centre of symmetry
+        at the origin, or ``origin="shift"``).
 
         Examples
         --------
@@ -655,8 +660,15 @@ class Crystal:
         if fmt not in ("cif", "shelx", "rmcprofile", "vasp", "scatty"):
             raise ValueError(f"cannot tell the export format of {path.name!r}: use format= "
                              "'cif', 'shelx', 'rmcprofile', 'vasp' or 'scatty'")
-        if fmt in _EXPORT_SUFFIX and path.suffix.lower() != _EXPORT_SUFFIX[fmt]:
-            raise ValueError(f"DISCUS writes {fmt} files with the suffix {_EXPORT_SUFFIX[fmt]}")
+        if fmt == "rmcprofile" and version is None:
+            version = 7 if path.suffix.lower() == ".rmc7" else 6
+        if version is not None and fmt != "rmcprofile":
+            raise TypeError("version is an option of the RMCProfile export")
+        need = ".rmc7" if fmt == "rmcprofile" and version == 7 else _EXPORT_SUFFIX.get(fmt)
+        if need and path.suffix.lower() != need:
+            raise ValueError(f"DISCUS writes {fmt} files"
+                             + (f" of version {version}" if fmt == "rmcprofile" else "")
+                             + f" with the suffix {need}")
         options = []
         if fmt == "cif":
             sg = space_group.replace(" ", "")
@@ -845,11 +857,16 @@ def read_structure(path: str | os.PathLike,
                    supercell: tuple[int, int, int] | int | None = None) -> Crystal:
     """Read a structure file into DISCUS.
 
+    The same as :func:`diffuse.io.read` without its format options: the
+    suffix picks the format (see :func:`diffuse.io.formats`).
+
     Parameters
     ----------
     path : str or os.PathLike
         A ``.cif`` or ``.cell`` file (an asymmetric unit: DISCUS applies the
-        space group) or a ``.stru`` file (a whole crystal).
+        space group), a ``.stru`` or ``.h5`` file (a whole crystal), or any
+        other file :func:`diffuse.io.read` knows by its suffix (SHELX
+        ``.ins``/``.res``, RMCProfile ``.rmc6f``, VASP, xyz with a lattice).
     supercell : int or tuple of 3 int, optional
         Number of unit cells along a, b and c; an int means the same along
         all three. Default: 1 x 1 x 1 for ``.cif``/``.cell``, and a ``.stru``
@@ -876,25 +893,32 @@ def read_structure(path: str | os.PathLike,
     >>> cr.natoms  # doctest: +SKIP
     4800
     """
+    from . import io as _io
     path = Path(path).expanduser().resolve()
     if not path.is_file():
         raise FileNotFoundError(path)
-    suffix = path.suffix.lower()
-    if suffix not in _CELL_SUFFIXES | _STRU_SUFFIXES:
-        raise DiffuseError(f"unsupported structure file '{path.name}' "
-                           f"(use {', '.join(sorted(_CELL_SUFFIXES | _STRU_SUFFIXES))})")
-    if isinstance(supercell, int):
-        supercell = (supercell,) * 3
-    if supercell is not None:
-        supercell = tuple(int(n) for n in supercell)
-        if len(supercell) != 3 or min(supercell) < 1:
-            raise ValueError(f"supercell must be three positive integers, not {supercell}")
+    try:
+        return _io.read(path, supercell=supercell)
+    except ValueError as exc:
+        if "cannot tell the format" in str(exc):
+            raise DiffuseError(f"unsupported structure file '{path.name}' (see "
+                               "dc.io.formats(); dc.io.read takes format=)") from None
+        raise
 
-    if suffix in _STRU_SUFFIXES and supercell is None:
-        command = f"stru {path.name}"
+
+def _read_with_discus(path: Path, supercell, kind: str) -> Crystal:
+    """DISCUS ``read cell`` or ``read stru`` on a copy of ``path``.
+
+    ``kind="stru"`` with ``supercell=None`` reads the file as it is;
+    otherwise ``read cell`` takes the file as a unit cell and builds the
+    supercell (1 x 1 x 1 by default).
+    """
+    suffix = path.suffix.lower()
+    if kind == "stru" and supercell is None:
+        command = "stru structure" + suffix
     else:
         nx, ny, nz = supercell or (1, 1, 1)
-        command = f"cell {path.name}, {nx}, {ny}, {nz}"
+        command = f"cell structure{suffix}, {nx}, {ny}, {nz}"
 
     # DISCUS may write files next to the input (a CIF is converted to .stru
     # first), so read a copy in the session's scratch folder.
@@ -903,7 +927,6 @@ def read_structure(path: str | os.PathLike,
     shutil.rmtree(inputs, ignore_errors=True)
     inputs.mkdir()
     shutil.copy(path, inputs / ("structure" + suffix))
-    command = command.replace(path.name, "structure" + suffix, 1)
 
     s.run(f"discus\n  read\n    {command}\nexit\n", cwd=inputs)
     lattice, space_group, _cells, _per_cell = s._c.cell()
@@ -969,7 +992,8 @@ def make_crystal(lattice, names, positions, *, space_group: str = "P1",
     As in DISCUS, an atom type is a name together with its B, occupancy and
     anisotropic ADPs: two oxygen sites with different B are two types, both
     named ``"O"``.
-    Types are numbered in the order they first appear.
+    Types are numbered in the order they first appear. The name ``"VOID"``
+    makes a vacancy (DISCUS's type 0), as :meth:`Crystal.remove` does.
 
     Returns
     -------
@@ -1045,11 +1069,15 @@ def make_crystal(lattice, names, positions, *, space_group: str = "P1",
         if labels.shape != (len(names),):
             raise ValueError(f"types needs one label per atom, not shape {labels.shape}")
     # A type is (name, B, occupancy, U[, label]), numbered in order of first appearance
+    # "VOID" is a vacancy: DISCUS's type 0, without the property NORMAL.
     index: dict = {}
     types = np.empty(len(names), dtype=np.int32)
+    void = names == "VOID"
+    if void.all():
+        raise ValueError("a crystal needs at least one atom that is not VOID")
     for i, key in enumerate(zip(names, b_atom, occ_atom, map(tuple, u_atom.tolist()),
                                 labels.tolist())):
-        types[i] = index.setdefault(key, len(index) + 1)
+        types[i] = 0 if void[i] else index.setdefault(key, len(index) + 1)
     keys = list(index)
     mol = None
     if molecules is not None:
@@ -1074,7 +1102,7 @@ def make_crystal(lattice, names, positions, *, space_group: str = "P1",
                   occupancy=np.array([k[2] for k in keys]),
                   u_aniso=np.array([k[3] for k in keys]) if u_aniso is not None else None,
                   positions=xyz, types=types,
-                  properties=np.ones(len(names), dtype=np.int32),   # 1: a normal atom
+                  properties=(~void).astype(np.int32),   # 1: a normal atom, 0: a vacancy
                   molecules=mol)
     s = session()
     _send_arrays(arrays)
@@ -1130,7 +1158,7 @@ def from_ase(atoms, *, b_iso=0.0, occupancy=1.0, u_aniso=None,
     if "discus_names" in atoms.arrays:
         names = [str(n) for n in atoms.arrays["discus_names"]]
     else:
-        names = [s.upper() for s in atoms.get_chemical_symbols()]
+        names = ["VOID" if s == "X" else s.upper() for s in atoms.get_chemical_symbols()]
     if u_aniso is None and "discus_u_aniso" in atoms.arrays:
         u_aniso = np.asarray(atoms.arrays["discus_u_aniso"], dtype=float)
     return make_crystal(tuple(atoms.cell.cellpar()), names, atoms.get_scaled_positions(wrap=False),
@@ -1208,7 +1236,8 @@ def _ensure_loaded(crystal: Crystal) -> None:
     elif crystal._arrays is not None:
         _send_arrays(crystal._arrays)
     else:
-        fresh = read_structure(crystal.path, crystal.supercell)
+        from . import io as _io
+        fresh = _io.read(crystal.path, supercell=crystal.supercell, **(crystal._read_as or {}))
         if fresh.natoms != crystal.natoms:
             raise DiffuseError(f"{crystal.path.name} now gives {fresh.natoms} atoms, "
                                f"not {crystal.natoms}; has the file changed?")
