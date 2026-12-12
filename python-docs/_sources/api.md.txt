@@ -101,6 +101,21 @@ A :class:`Neighbourhood` says which pairs of atoms to correlate.
    :members: u_iso, to_crystal, plot
 ```
 
+## Reading and writing files
+
+```{eval-rst}
+.. autofunction:: diffuse.io.read
+
+.. autofunction:: diffuse.io.write
+
+.. autofunction:: diffuse.io.formats
+
+.. autoclass:: diffuse.io.FileFormat
+   :members:
+
+.. autoclass:: diffuse.io.FormatTable
+```
+
 ## Powder diffraction
 
 ```{eval-rst}

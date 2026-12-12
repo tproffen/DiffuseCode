@@ -17,7 +17,8 @@ angles and bond-valence sums, ``short_range_order.ipynb``, occupancy and
 displacement correlations, and ``average_structure.ipynb``, the average unit
 cell of a disordered crystal, and ``crystal_geometry.ipynb``, metric,
 vectors in direct and reciprocal space, atoms around a point and site
-symmetry) yourself, copy the
+symmetry, and ``file_formats.ipynb``, reading and writing every file format
+with ``dc.io``) yourself, copy the
 folder ``python/examples`` out of your DiffuseCode clone first, for example
 ``cp -r python/examples ~/diffuse-examples``: Jupyter saves a notebook with
 its results, which would change the file in the clone and block ``git pull``.
@@ -33,6 +34,23 @@ its results, which would change the file in the clone and block ``git pull``.
     <div class="sphx-glr-thumbnails">
 
 .. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="diffuse.io reads and writes every structure format the package knows: DISCUS&#x27;s own (``.cell``, .cif, .stru, .h5), the formats DISCUS imports and exports (SHELX, RMCProfile, LAMMPS, CrystalMaker, VASP, Scatty), xyz, and any format ASE knows. The notebook file_formats.ipynb shows more.">
+
+.. only:: html
+
+  .. image:: /gallery/images/thumb/sphx_glr_file_formats_thumb.png
+    :alt:
+
+  :doc:`/gallery/file_formats`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reading and writing crystal files</div>
+    </div>
+
 
 .. raw:: html
 
@@ -197,6 +215,7 @@ its results, which would change the file in the clone and block ``git pull``.
 .. toctree::
    :hidden:
 
+   /gallery/file_formats
    /gallery/errors_and_seeds
    /gallery/chem_analysis
    /gallery/crystal_geometry

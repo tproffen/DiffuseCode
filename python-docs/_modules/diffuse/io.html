@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>diffuse.io &#8212; DiffuseCode Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/diffuse/io';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">DiffuseCode Python</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../standalone.html">
+    The standalone program (discus_suite)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/testing.html">
+    DISCUS-suite macro tests
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/DiffuseCode_Python_Migration_Plan.html">
+    DiffuseCode: moving to a Python framework
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP0_Test_Baseline.html">
+    WP0 – Regression test baseline
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP0_Test_Coverage_Gaps.html">
+    Test coverage gaps – what to add and harden
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP2_Core_Survey.html">
+    WP2 – Core infrastructure: survey and first step
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP2_Binding_Decision.html">
+    WP2 – Binding decision: f2py or a C interface
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../_generated/migration/WP3_Next_Steps.html">
+    WP3 next steps: asymmetric unit from Python, and the option E pilot
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tproffen/DiffuseCode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../standalone.html">
+    The standalone program (discus_suite)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/testing.html">
+    DISCUS-suite macro tests
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/DiffuseCode_Python_Migration_Plan.html">
+    DiffuseCode: moving to a Python framework
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP0_Test_Baseline.html">
+    WP0 – Regression test baseline
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP0_Test_Coverage_Gaps.html">
+    Test coverage gaps – what to add and harden
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP2_Core_Survey.html">
+    WP2 – Core infrastructure: survey and first step
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP2_Binding_Decision.html">
+    WP2 – Binding decision: f2py or a C interface
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../_generated/migration/WP3_Next_Steps.html">
+    WP3 next steps: asymmetric unit from Python, and the option E pilot
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tproffen/DiffuseCode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../diffuse.html" class="nav-link">diffuse</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">diffuse.io</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for diffuse.io</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Reading and writing crystal structure files: ``dc.io``.</span>
+
+<span class="sd">One place for every file format the package knows::</span>
+
+<span class="sd">    import diffuse as dc</span>
+
+<span class="sd">    cr = dc.io.read("cuo.ins", supercell=(4, 4, 4))     # SHELX, through DISCUS's import</span>
+<span class="sd">    dc.io.write(cr, "cuo_444.xyz")                      # extended xyz</span>
+<span class="sd">    dc.io.formats()                                     # what each format reads and keeps</span>
+
+<span class="sd">:func:`read` picks the reader from the file suffix (or ``format=``):</span>
+<span class="sd">DISCUS's own readers (``.cell``, ``.cif``, ``.stru``, ``.h5``), DISCUS's</span>
+<span class="sd">``import`` for SHELX, RMCProfile, LAMMPS and CrystalMaker files, ASE for</span>
+<span class="sd">VASP and any other format ASE reads, and a reader of its own for xyz.</span>
+<span class="sd">:func:`write` calls :meth:`Crystal.save` or :meth:`Crystal.export`, or</span>
+<span class="sd">writes xyz (or any ASE format). :func:`diffuse.read_structure` is</span>
+<span class="sd">``dc.io.read`` without the format options.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._session</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiffuseError</span><span class="p">,</span> <span class="n">session</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"FileFormat"</span><span class="p">,</span> <span class="s2">"FormatTable"</span><span class="p">,</span> <span class="s2">"formats"</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">,</span> <span class="s2">"write"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="FileFormat">
+<a class="viewcode-back" href="../../api.html#diffuse.io.FileFormat">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FileFormat</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One entry of :func:`formats`."""</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""The value for ``format=``."""</span>
+    <span class="n">suffixes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""File suffixes recognised without ``format=``."""</span>
+    <span class="n">read</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""How it is read (empty: not read)."""</span>
+    <span class="n">write</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""How it is written (empty: not written)."""</span>
+    <span class="n">keeps</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""What a crystal keeps in this format."""</span></div>
+
+
+
+<span class="n">_FORMATS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"cell"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".cell"</span><span class="p">,),</span> <span class="s2">"DISCUS read cell"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
+               <span class="s2">"asymmetric unit + space group: types, B, occupancy, tensors, molecules"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"cif"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".cif"</span><span class="p">,),</span> <span class="s2">"DISCUS read cell"</span><span class="p">,</span> <span class="s2">"DISCUS export cif"</span><span class="p">,</span>
+               <span class="s2">"read: the asymmetric unit (see also crystal_from_cif); written: every atom "</span>
+               <span class="s2">"in P1, U_iso"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"stru"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".stru"</span><span class="p">,),</span> <span class="s2">"DISCUS read stru"</span><span class="p">,</span> <span class="s2">"DISCUS save"</span><span class="p">,</span>
+               <span class="s2">"everything: types, B, occupancy, tensors, properties, molecules, unit cells"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"nexus"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".h5"</span><span class="p">,</span> <span class="s2">".hdf5"</span><span class="p">),</span> <span class="s2">"DISCUS read stru"</span><span class="p">,</span> <span class="s2">"DISCUS save, format nexus"</span><span class="p">,</span>
+               <span class="s2">"as .stru, binary (also read by RMCProfile, Yell, Scatty)"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"shelx"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".ins"</span><span class="p">,</span> <span class="s2">".res"</span><span class="p">),</span> <span class="s2">"DISCUS import shelx"</span><span class="p">,</span> <span class="s2">"DISCUS export shelx"</span><span class="p">,</span>
+               <span class="s2">"asymmetric unit + space group, anisotropic U; occupancies are not read"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"rmcprofile"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".rmc6f"</span><span class="p">,</span> <span class="s2">".rmc7"</span><span class="p">,</span> <span class="s2">".cssr"</span><span class="p">),</span> <span class="s2">"DISCUS import rmcprofile"</span><span class="p">,</span>
+               <span class="s2">"DISCUS export rmcprofile"</span><span class="p">,</span> <span class="s2">"every atom, elements only (no charges, no B)"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"lammps"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".lammpstrj"</span><span class="p">,),</span> <span class="s2">"DISCUS import lammps"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
+               <span class="s2">"a LAMMPS dump (id type xs ys zs): positions; names from names=, "</span>
+               <span class="s2">"otherwise Q001, Q002 ..."</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"cmaker"</span><span class="p">,</span> <span class="p">(),</span> <span class="s2">"DISCUS import cmaker"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
+               <span class="s2">"a CrystalMaker atom list: names and positions, in P1"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"vasp"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".vasp"</span><span class="p">,</span> <span class="s2">".poscar"</span><span class="p">),</span> <span class="s2">"ASE"</span><span class="p">,</span> <span class="s2">"DISCUS export vasp"</span><span class="p">,</span>
+               <span class="s2">"every atom: elements and positions (files named POSCAR or CONTCAR too)"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"scatty"</span><span class="p">,</span> <span class="p">(),</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"DISCUS export scatty"</span><span class="p">,</span>
+               <span class="s2">"unit cell, box of cells, sites; the file ends in _atoms_01.txt"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"xyz"</span><span class="p">,</span> <span class="p">(</span><span class="s2">".xyz"</span><span class="p">,</span> <span class="s2">".extxyz"</span><span class="p">),</span> <span class="s2">"diffuse (plain), ASE (extended)"</span><span class="p">,</span>
+               <span class="s2">"diffuse (extended xyz)"</span><span class="p">,</span>
+               <span class="s2">"written: names, B, occupancy, tensors, unit cell, space group; "</span>
+               <span class="s2">"plain xyz: names and positions only"</span><span class="p">),</span>
+    <span class="n">FileFormat</span><span class="p">(</span><span class="s2">"ase"</span><span class="p">,</span> <span class="p">(),</span> <span class="s2">"ASE"</span><span class="p">,</span> <span class="s2">"ASE"</span><span class="p">,</span>
+               <span class="s2">"whatever the ASE format holds: elements and positions at least"</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">_BY_NAME</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">_FORMATS</span><span class="p">}</span>
+<span class="n">_BY_SUFFIX</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">_FORMATS</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">suffixes</span><span class="p">}</span>
+<span class="n">_NAMED</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"POSCAR"</span><span class="p">:</span> <span class="s2">"vasp"</span><span class="p">,</span> <span class="s2">"CONTCAR"</span><span class="p">:</span> <span class="s2">"vasp"</span><span class="p">}</span>
+
+<span class="c1"># Options each reader takes (beyond path, format and supercell)</span>
+<span class="n">_READ_OPTIONS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"shelx"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"names"</span><span class="p">},</span>
+    <span class="s2">"rmcprofile"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sort"</span><span class="p">},</span>
+    <span class="s2">"lammps"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"names"</span><span class="p">},</span>
+    <span class="s2">"xyz"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"lattice"</span><span class="p">,</span> <span class="s2">"box"</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">,</span> <span class="s2">"b_iso"</span><span class="p">,</span> <span class="s2">"occupancy"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">},</span>
+    <span class="s2">"vasp"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"b_iso"</span><span class="p">,</span> <span class="s2">"occupancy"</span><span class="p">},</span>
+    <span class="s2">"ase"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"b_iso"</span><span class="p">,</span> <span class="s2">"occupancy"</span><span class="p">,</span> <span class="s2">"frame"</span><span class="p">,</span> <span class="s2">"ase_format"</span><span class="p">},</span>
+<span class="p">}</span>
+<span class="c1"># DISCUS import: the subcommand and the suffix the input copy needs</span>
+<span class="n">_IMPORT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"shelx"</span><span class="p">:</span> <span class="s2">"shelx"</span><span class="p">,</span> <span class="s2">"rmcprofile"</span><span class="p">:</span> <span class="s2">"rmcprofile"</span><span class="p">,</span> <span class="s2">"lammps"</span><span class="p">:</span> <span class="s2">"lammps"</span><span class="p">,</span>
+           <span class="s2">"cmaker"</span><span class="p">:</span> <span class="s2">"cmaker"</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="FormatTable">
+<a class="viewcode-back" href="../../api.html#diffuse.io.FormatTable">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FormatTable</span><span class="p">(</span><span class="nb">list</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The list of :class:`FileFormat` returned by :func:`formats`, shown as</span>
+<span class="sd">    a table."""</span>
+
+    <span class="n">_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"suffixes"</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">,</span> <span class="s2">"write"</span><span class="p">,</span> <span class="s2">"keeps"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">suffixes</span><span class="p">),</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span> <span class="ow">or</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">write</span> <span class="ow">or</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">keeps</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_COLUMNS</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_rows</span><span class="p">()]</span>
+        <span class="n">widths</span> <span class="o">=</span> <span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"  "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">r</span><span class="p">[:</span><span class="mi">4</span><span class="p">],</span> <span class="n">widths</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"  "</span> <span class="o">+</span> <span class="n">r</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+                         <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_html_</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
+        <span class="n">head</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;th style='text-align:left'&gt;</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">&lt;/th&gt;"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_COLUMNS</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"&lt;tr&gt;"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;td style='text-align:left'&gt;</span><span class="si">{</span><span class="n">escape</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;"</span>
+                                        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"&lt;/tr&gt;"</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rows</span><span class="p">())</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;table&gt;&lt;tr&gt;</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2">&lt;/tr&gt;</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">&lt;/table&gt;"</span></div>
+
+
+
+<div class="viewcode-block" id="formats">
+<a class="viewcode-back" href="../../api.html#diffuse.io.formats">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">formats</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FormatTable</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The file formats :func:`read` and :func:`write` handle.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    FormatTable</span>
+<span class="sd">        A list of :class:`FileFormat` (name, suffixes, how it is read and</span>
+<span class="sd">        written, what a crystal keeps in it); it prints as a table, and</span>
+<span class="sd">        shows as one in a notebook.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import diffuse as dc</span>
+<span class="sd">    &gt;&gt;&gt; [f.name for f in dc.io.formats()][:4]</span>
+<span class="sd">    ['cell', 'cif', 'stru', 'nexus']</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">FormatTable</span><span class="p">(</span><span class="n">_FORMATS</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_format_of</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_BY_NAME</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown format </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">; one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_BY_NAME</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">name</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">_NAMED</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span> <span class="ow">or</span> <span class="n">_BY_SUFFIX</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot tell the format of </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> from its name: use "</span>
+                         <span class="sa">f</span><span class="s2">"format= (one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_BY_NAME</span><span class="p">)</span><span class="si">}</span><span class="s2">), or format='ase' "</span>
+                         <span class="sa">f</span><span class="s2">"for a format ASE </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">name</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------- read</span>
+<div class="viewcode-block" id="read">
+<a class="viewcode-back" href="../../api.html#diffuse.io.read">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read a crystal structure file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str or os.PathLike</span>
+<span class="sd">        The file. Its suffix picks the format (see :func:`formats`).</span>
+<span class="sd">    format : str, optional</span>
+<span class="sd">        Instead of the suffix: ``"cell"``, ``"cif"``, ``"stru"``,</span>
+<span class="sd">        ``"nexus"``, ``"shelx"``, ``"rmcprofile"``, ``"lammps"``,</span>
+<span class="sd">        ``"cmaker"``, ``"vasp"``, ``"xyz"`` or ``"ase"`` (any format ASE</span>
+<span class="sd">        reads; ``ase_format=`` names it if ASE cannot tell).</span>
+<span class="sd">    supercell : int or tuple of 3 int, optional</span>
+<span class="sd">        Number of unit cells along a, b and c, for formats that hold a unit</span>
+<span class="sd">        cell (``cell``, ``cif``, ``shelx``; or a ``.stru`` file taken as one</span>
+<span class="sd">        unit cell). Files holding a whole crystal are read as they are.</span>
+<span class="sd">    **options</span>
+<span class="sd">        Options of some formats:</span>
+
+<span class="sd">        * ``shelx``: ``names="sfac"`` (default; atom names from SFAC) or</span>
+<span class="sd">          ``"labels"`` (the atom labels of the file).</span>
+<span class="sd">        * ``rmcprofile``: ``sort=True`` breaks the crystal into unit cells</span>
+<span class="sd">          (DISCUS ``sort:discus``).</span>
+<span class="sd">        * ``lammps``: ``names``, the atom name of each LAMMPS atom type, in</span>
+<span class="sd">          order (default Q001, Q002 ...).</span>
+<span class="sd">        * ``xyz``: ``lattice=(a, b, c, alpha, beta, gamma)`` for a plain xyz</span>
+<span class="sd">          file, or ``box="auto"`` to put the atoms (a molecule, a</span>
+<span class="sd">          nanoparticle) in an orthogonal P1 box with ``padding`` Å (default</span>
+<span class="sd">          5) around them; ``b_iso``, ``occupancy`` as for</span>
+<span class="sd">          :func:`diffuse.make_crystal`; ``frame`` (default the last) of a</span>
+<span class="sd">          file with several.</span>
+<span class="sd">        * ``vasp``, ``ase``: ``b_iso``, ``occupancy``; ``ase``: ``frame``,</span>
+<span class="sd">          ``ase_format``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Crystal</span>
+<span class="sd">        The structure, now held by DISCUS.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If ``path`` does not exist.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the format cannot be told, or an option does not fit it.</span>
+<span class="sd">    MacroError</span>
+<span class="sd">        If DISCUS cannot read the file.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    write, formats, diffuse.crystal_from_cif</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import diffuse as dc</span>
+<span class="sd">    &gt;&gt;&gt; cr = dc.io.read("cuo.ins", supercell=4)  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; np = dc.io.read("particle.xyz", box="auto", b_iso=0.5)  # doctest: +SKIP</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_read_with_discus</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="n">_format_of</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_BY_NAME</span><span class="p">[</span><span class="n">fmt</span><span class="p">]</span><span class="o">.</span><span class="n">read</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2"> files can be written, not read"</span><span class="p">)</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">options</span><span class="p">)</span> <span class="o">-</span> <span class="n">_READ_OPTIONS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+        <span class="n">allowed</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_READ_OPTIONS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="p">()))</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2"> takes no option </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+                        <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" (it takes </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">allowed</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">allowed</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+    <span class="n">supercell</span> <span class="o">=</span> <span class="n">_supercell</span><span class="p">(</span><span class="n">supercell</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cell"</span><span class="p">,</span> <span class="s2">"cif"</span><span class="p">,</span> <span class="s2">"stru"</span><span class="p">,</span> <span class="s2">"nexus"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_read_with_discus</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">supercell</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stru"</span> <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"stru"</span><span class="p">,</span> <span class="s2">"nexus"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"cell"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="n">_IMPORT</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_import</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">fmt</span><span class="p">,</span> <span class="n">supercell</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">supercell</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2"> files hold a whole crystal: supercell= does not apply"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"xyz"</span><span class="p">:</span>
+        <span class="n">crystal</span> <span class="o">=</span> <span class="n">_read_xyz</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">crystal</span> <span class="o">=</span> <span class="n">_read_ase</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"vasp"</span> <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"vasp"</span> <span class="k">else</span> <span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"ase_format"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                            <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+    <span class="n">crystal</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>            <span class="c1"># for its label; it is loaded again from its arrays</span>
+    <span class="k">return</span> <span class="n">crystal</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_supercell</span><span class="p">(</span><span class="n">supercell</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">supercell</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">supercell</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)):</span>
+        <span class="n">supercell</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">supercell</span><span class="p">),)</span> <span class="o">*</span> <span class="mi">3</span>
+    <span class="n">supercell</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">supercell</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">supercell</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">supercell</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"supercell must be three positive integers, not </span><span class="si">{</span><span class="n">supercell</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">supercell</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_import</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">fmt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">supercell</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""DISCUS's ``import``: convert to a .cell or .stru file, then read that."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_read_with_discus</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"import </span><span class="si">{</span><span class="n">_IMPORT</span><span class="p">[</span><span class="n">fmt</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+    <span class="n">suffix</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"shelx"</span><span class="p">:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"names"</span><span class="p">,</span> <span class="s2">"sfac"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">names</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"sfac"</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"names must be 'sfac' or 'labels'"</span><span class="p">)</span>
+        <span class="n">words</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"names:chem"</span> <span class="k">if</span> <span class="n">names</span> <span class="o">==</span> <span class="s2">"sfac"</span> <span class="k">else</span> <span class="s2">"names:shelx"</span><span class="p">)</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="n">suffix</span> <span class="k">if</span> <span class="n">suffix</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">".ins"</span><span class="p">,</span> <span class="s2">".res"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">".ins"</span>
+    <span class="k">elif</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"rmcprofile"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sort"</span><span class="p">):</span>
+            <span class="n">words</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"sort:discus"</span><span class="p">)</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="n">suffix</span> <span class="k">if</span> <span class="n">suffix</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">".rmc6f"</span><span class="p">,</span> <span class="s2">".rmc7"</span><span class="p">,</span> <span class="s2">".cssr"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">".rmc6f"</span>
+    <span class="k">elif</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"lammps"</span><span class="p">:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"names"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">names</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">n</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">4</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="s1">',[]"</span><span class="se">\'</span><span class="s1"> '</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"names must be atom names of up to 4 characters"</span><span class="p">)</span>
+            <span class="n">words</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"atom:[</span><span class="si">{</span><span class="s1">','</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="s2">".out"</span>
+    <span class="k">elif</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"cmaker"</span><span class="p">:</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="s2">".txt"</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">session</span><span class="p">()</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"import"</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">folder</span> <span class="o">/</span> <span class="p">(</span><span class="s2">"structure"</span> <span class="o">+</span> <span class="n">suffix</span><span class="p">))</span>
+    <span class="n">words</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"structure"</span> <span class="o">+</span> <span class="n">suffix</span><span class="p">)</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="sa">f</span><span class="s2">"discus</span><span class="se">\n</span><span class="s2">  </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">exit</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">folder</span><span class="p">)</span>
+    <span class="n">made</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">".cell"</span><span class="p">,</span> <span class="s2">".stru"</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">made</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DISCUS's import </span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2"> wrote no structure for </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="s2">"cell"</span> <span class="k">if</span> <span class="n">made</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s2">".cell"</span> <span class="k">else</span> <span class="s2">"stru"</span>
+    <span class="n">crystal</span> <span class="o">=</span> <span class="n">_read_with_discus</span><span class="p">(</span><span class="n">made</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">supercell</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">)</span>
+    <span class="n">crystal</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
+    <span class="n">crystal</span><span class="o">.</span><span class="n">_read_as</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"format"</span><span class="p">:</span> <span class="n">fmt</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">crystal</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_xyz</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">lattice</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">padding</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">,</span>
+              <span class="n">b_iso</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""xyz: extended xyz (a Lattice= in the comment line) through ASE, plain</span>
+<span class="sd">    xyz with a reader of our own (DISCUS names such as O2- are kept)."""</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not an xyz file (fewer than two lines)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"lattice="</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">lattice</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> gives its own lattice: leave out lattice= and box="</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_read_ase</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"extxyz"</span><span class="p">,</span> <span class="n">b_iso</span><span class="o">=</span><span class="n">b_iso</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="n">occupancy</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="n">frame</span><span class="p">)</span>
+
+    <span class="n">frames</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">lines</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, line </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: expected the number of atoms"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">n</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> atoms announced in line </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">, "</span>
+                               <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)</span><span class="si">}</span><span class="s2"> found"</span><span class="p">)</span>
+        <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">n</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">frames</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> holds no atoms"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">frames</span><span class="p">[</span><span class="n">frame</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span><span class="si">}</span><span class="s2"> frame(s), not frame </span><span class="si">{</span><span class="n">frame</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="n">names</span><span class="p">,</span> <span class="n">xyz</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">block</span><span class="p">):</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">xyz</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]])</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: atom </span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> is not 'name x y z': </span><span class="si">{</span><span class="n">line</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+    <span class="n">xyz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">xyz</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_crystal</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">lattice</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is a plain xyz file without a cell: give "</span>
+                         <span class="s2">"lattice=(a, b, c, alpha, beta, gamma) or box='auto'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">box</span> <span class="o">!=</span> <span class="s2">"auto"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"box must be 'auto'"</span><span class="p">)</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">xyz</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">xyz</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">padding</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">lattice</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">size</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">)</span>
+        <span class="n">frac</span> <span class="o">=</span> <span class="p">(</span><span class="n">xyz</span> <span class="o">-</span> <span class="n">lo</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">padding</span><span class="p">))</span> <span class="o">/</span> <span class="n">size</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">lattice</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">lattice</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lattice</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"lattice must be (a, b, c, alpha, beta, gamma)"</span><span class="p">)</span>
+        <span class="n">frac</span> <span class="o">=</span> <span class="n">xyz</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">_lattice_vectors</span><span class="p">(</span><span class="n">lattice</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">make_crystal</span><span class="p">(</span><span class="n">lattice</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">frac</span><span class="p">,</span> <span class="n">b_iso</span><span class="o">=</span><span class="n">b_iso</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="n">occupancy</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lattice_vectors</span><span class="p">(</span><span class="n">lattice</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Rows a, b, c in the orientation of Crystal.lattice_vectors()."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Crystal</span>
+    <span class="k">return</span> <span class="n">Crystal</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">natoms</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                   <span class="n">lattice</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">lattice</span><span class="p">))</span><span class="o">.</span><span class="n">lattice_vectors</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_ase</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">ase_format</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">b_iso</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Through ASE; the DISCUS details our xyz writer adds are used if present."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">ase.io</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>      <span class="c1"># pragma: no cover - ASE is a dependency</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"reading this format needs ASE (pip install ase)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_ase</span><span class="p">,</span> <span class="n">make_crystal</span>
+    <span class="n">atoms</span> <span class="o">=</span> <span class="n">ase</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">frame</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">ase_format</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">atoms</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">rank</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">DiffuseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> holds no cell with three lattice vectors"</span><span class="p">)</span>
+    <span class="n">arrays</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">atoms</span><span class="o">.</span><span class="n">arrays</span><span class="p">,</span> <span class="n">atoms</span><span class="o">.</span><span class="n">info</span>
+    <span class="k">if</span> <span class="s2">"discus_cells"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">info</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">from_ase</span><span class="p">(</span><span class="n">atoms</span><span class="p">,</span> <span class="n">b_iso</span><span class="o">=</span><span class="n">b_iso</span><span class="p">,</span> <span class="n">occupancy</span><span class="o">=</span><span class="n">occupancy</span><span class="p">)</span>
+    <span class="c1"># written by dc.io.write: unit cells, B, occupancy, space group</span>
+    <span class="n">cells</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"discus_cells"</span><span class="p">])])</span>
+    <span class="k">if</span> <span class="s2">"discus_lattice"</span> <span class="ow">in</span> <span class="n">info</span><span class="p">:</span>             <span class="c1"># exact: the cell vectors carry rounding</span>
+        <span class="n">lattice</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"discus_lattice"</span><span class="p">])])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">lattice</span> <span class="o">=</span> <span class="n">atoms</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">cellpar</span><span class="p">()</span>
+        <span class="n">lattice</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">/=</span> <span class="n">cells</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"discus_names"</span><span class="p">]]</span> <span class="k">if</span> <span class="s2">"discus_names"</span> <span class="ow">in</span> <span class="n">arrays</span> <span class="k">else</span> \
+        <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">atoms</span><span class="o">.</span><span class="n">get_chemical_symbols</span><span class="p">()]</span>
+    <span class="n">frac</span> <span class="o">=</span> <span class="n">atoms</span><span class="o">.</span><span class="n">get_scaled_positions</span><span class="p">(</span><span class="n">wrap</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">*</span> <span class="n">cells</span>
+    <span class="n">space_group</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"discus_space_group"</span><span class="p">,</span> <span class="s2">"P1"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span> <span class="o">%</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">cells</span><span class="p">)):</span>        <span class="c1"># vacancies left out: one cell, P1</span>
+        <span class="n">lattice</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">*=</span> <span class="n">cells</span>
+        <span class="n">frac</span> <span class="o">/=</span> <span class="n">cells</span>
+        <span class="n">cells</span><span class="p">,</span> <span class="n">space_group</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span> <span class="s2">"P1"</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">arrays</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"discus_u_aniso"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">make_crystal</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">lattice</span><span class="p">),</span> <span class="n">names</span><span class="p">,</span> <span class="n">frac</span><span class="p">,</span> <span class="n">space_group</span><span class="o">=</span><span class="n">space_group</span><span class="p">,</span>
+                        <span class="n">b_iso</span><span class="o">=</span><span class="n">arrays</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"discus_b_iso"</span><span class="p">,</span> <span class="n">b_iso</span><span class="p">),</span>
+                        <span class="n">occupancy</span><span class="o">=</span><span class="n">arrays</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"discus_occupancy"</span><span class="p">,</span> <span class="n">occupancy</span><span class="p">),</span>
+                        <span class="n">u_aniso</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">u</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="k">else</span> <span class="n">u</span><span class="p">,</span>
+                        <span class="n">cells</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">))</span>
+
+
+<span class="c1"># --------------------------------------------------------------------- write</span>
+<div class="viewcode-block" id="write">
+<a class="viewcode-back" href="../../api.html#diffuse.io.write">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="n">crystal</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a crystal to a file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    crystal : Crystal</span>
+<span class="sd">    path : str or os.PathLike</span>
+<span class="sd">        The file. Its suffix picks the format (see :func:`formats`).</span>
+<span class="sd">    format : str, optional</span>
+<span class="sd">        Instead of the suffix: ``"stru"``, ``"nexus"`` (:meth:`Crystal.save`),</span>
+<span class="sd">        ``"cif"``, ``"shelx"``, ``"rmcprofile"``, ``"vasp"``, ``"scatty"``</span>
+<span class="sd">        (:meth:`Crystal.export`), ``"xyz"`` or ``"ase"`` (any format ASE</span>
+<span class="sd">        writes; ``ase_format=`` names it if ASE cannot tell from the name).</span>
+<span class="sd">    **options</span>
+<span class="sd">        Passed to :meth:`Crystal.export` (for example ``space_group``,</span>
+<span class="sd">        ``version``, ``site``, SHELX options); ``xyz`` and ``ase``:</span>
+<span class="sd">        ``vacancies=True`` keeps vacancies (``"VOID"``, as after</span>
+<span class="sd">        :meth:`Crystal.cut`) as dummy atoms ``X`` (default: left out);</span>
+<span class="sd">        ``ase``: ``ase_format``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pathlib.Path</span>
+<span class="sd">        The file written.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The xyz file is extended xyz: the whole crystal as the cell, the atom</span>
+<span class="sd">    names, B, occupancy and displacement tensors per atom, and the unit</span>
+<span class="sd">    cell, the number of unit cells and the space group, so :func:`read`</span>
+<span class="sd">    gives back the same crystal. Programs that read plain xyz take the</span>
+<span class="sd">    first four columns. Without its vacancies (the default) a crystal</span>
+<span class="sd">    reads back as one cell in P1 if the atoms no longer fill the unit</span>
+<span class="sd">    cells evenly.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; dc.io.write(cr, "anatase.xyz")  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; dc.io.write(cr, "anatase.rmc6f", version=7)  # doctest: +SKIP</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_output_path</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">_output_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="n">_format_of</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="s2">"write"</span><span class="p">)</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">_BY_NAME</span><span class="p">[</span><span class="n">fmt</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">info</span><span class="o">.</span><span class="n">write</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fmt</span><span class="si">}</span><span class="s2"> files can be read, not written"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"stru"</span><span class="p">,</span> <span class="s2">"nexus"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">options</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"save takes no options (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">options</span><span class="p">))</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">crystal</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">fmt</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cif"</span><span class="p">,</span> <span class="s2">"shelx"</span><span class="p">,</span> <span class="s2">"rmcprofile"</span><span class="p">,</span> <span class="s2">"vasp"</span><span class="p">,</span> <span class="s2">"scatty"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">crystal</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">fmt</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+    <span class="n">vacancies</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"vacancies"</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span> <span class="k">if</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"ase"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"xyz"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">options</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"xyz takes only vacancies, not </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">options</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_write_ase</span><span class="p">(</span><span class="n">crystal</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s2">"extxyz"</span><span class="p">,</span> <span class="n">vacancies</span><span class="p">)</span>
+    <span class="n">ase_format</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"ase_format"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">options</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ase takes only ase_format and vacancies, not "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">options</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_write_ase</span><span class="p">(</span><span class="n">crystal</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ase_format</span><span class="p">,</span> <span class="n">vacancies</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_ase</span><span class="p">(</span><span class="n">crystal</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">ase_format</span><span class="p">,</span> <span class="n">vacancies</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">ase.io</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_cells_now</span><span class="p">,</span> <span class="n">_ensure_loaded</span>
+    <span class="n">atoms</span> <span class="o">=</span> <span class="n">crystal</span><span class="o">.</span><span class="n">to_ase</span><span class="p">(</span><span class="n">vacancies</span><span class="o">=</span><span class="n">vacancies</span><span class="p">)</span>
+    <span class="n">_ensure_loaded</span><span class="p">(</span><span class="n">crystal</span><span class="p">)</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="n">crystal</span><span class="o">.</span><span class="n">atoms</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">_tnames</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">occ</span> <span class="o">=</span> <span class="n">crystal</span><span class="o">.</span><span class="n">atom_types</span><span class="p">()</span>
+    <span class="n">types</span> <span class="o">=</span> <span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">_c</span><span class="o">.</span><span class="n">atoms</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="nb">bool</span><span class="p">)</span> <span class="k">if</span> <span class="n">vacancies</span> <span class="k">else</span> <span class="n">names</span> <span class="o">!=</span> <span class="s2">"VOID"</span>
+    <span class="k">if</span> <span class="n">ase_format</span> <span class="o">==</span> <span class="s2">"extxyz"</span><span class="p">:</span>
+        <span class="n">b0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)])</span>      <span class="c1"># index 0: VOID</span>
+        <span class="n">occ0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">occ</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)])</span>
+        <span class="n">atoms</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="s2">"discus_b_iso"</span><span class="p">,</span> <span class="n">b0</span><span class="p">[</span><span class="n">types</span><span class="p">[</span><span class="n">keep</span><span class="p">]])</span>
+        <span class="n">atoms</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="s2">"discus_occupancy"</span><span class="p">,</span> <span class="n">occ0</span><span class="p">[</span><span class="n">types</span><span class="p">[</span><span class="n">keep</span><span class="p">]])</span>
+        <span class="n">atoms</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">"discus_cells"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">crystal</span><span class="o">.</span><span class="n">supercell</span> <span class="ow">or</span> <span class="n">_cells_now</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">atoms</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">"discus_lattice"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">crystal</span><span class="o">.</span><span class="n">lattice</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">atoms</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">"discus_space_group"</span><span class="p">]</span> <span class="o">=</span> <span class="n">crystal</span><span class="o">.</span><span class="n">space_group</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">atoms</span><span class="o">.</span><span class="n">arrays</span><span class="p">[</span><span class="s2">"discus_names"</span><span class="p">],</span> <span class="n">atoms</span><span class="o">.</span><span class="n">arrays</span><span class="p">[</span><span class="s2">"discus_u_aniso"</span><span class="p">]</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ase</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">atoms</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">ase_format</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright DiffuseCode developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

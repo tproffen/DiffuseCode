@@ -595,6 +595,27 @@ minus 1). Tests: <code class="docutils literal notranslate"><span class="pre">te
 <code class="docutils literal notranslate"><span class="pre">r2d</span></code>, <code class="docutils literal notranslate"><span class="pre">vprod</span></code>, <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">env</span></code> + <code class="docutils literal notranslate"><span class="pre">env[]</span></code>, <code class="docutils literal notranslate"><span class="pre">wyckoff</span></code> + <code class="docutils literal notranslate"><span class="pre">res[]</span></code>,
 gemmi’s operations, ASE’s reciprocal cell); notebook
 <code class="docutils literal notranslate"><span class="pre">python/examples/crystal_geometry.ipynb</span></code>, gallery <code class="docutils literal notranslate"><span class="pre">crystal_geometry.py</span></code>.</p></li>
+<li><p>File I/O, <code class="docutils literal notranslate"><span class="pre">dc.io</span></code> (Dec 2026, no new C function): <code class="docutils literal notranslate"><span class="pre">dc.io.read(path,</span> <span class="pre">format=,</span> <span class="pre">supercell=,</span> <span class="pre">**options)</span></code>, <code class="docutils literal notranslate"><span class="pre">dc.io.write(crystal,</span> <span class="pre">path,</span> <span class="pre">format=)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">dc.io.formats()</span></code> (a table of every format, how it is read and
+written, what it keeps) in <code class="docutils literal notranslate"><span class="pre">python/diffuse/io.py</span></code>;
+<code class="docutils literal notranslate"><span class="pre">dc.read_structure</span></code> is <code class="docutils literal notranslate"><span class="pre">dc.io.read</span></code> without options. New readers:
+DISCUS’s <code class="docutils literal notranslate"><span class="pre">import</span></code> for SHELX (<code class="docutils literal notranslate"><span class="pre">.ins</span></code>/<code class="docutils literal notranslate"><span class="pre">.res</span></code>, <code class="docutils literal notranslate"><span class="pre">names=</span></code>), RMCProfile
+(<code class="docutils literal notranslate"><span class="pre">.rmc6f</span></code>/<code class="docutils literal notranslate"><span class="pre">.rmc7</span></code>/<code class="docutils literal notranslate"><span class="pre">.cssr</span></code>, <code class="docutils literal notranslate"><span class="pre">sort=True</span></code> for unit cells), LAMMPS dumps
+(<code class="docutils literal notranslate"><span class="pre">names=</span></code>) and CrystalMaker (<code class="docutils literal notranslate"><span class="pre">format=&quot;cmaker&quot;</span></code>), run on a copy and the
+<code class="docutils literal notranslate"><span class="pre">.cell</span></code>/<code class="docutils literal notranslate"><span class="pre">.stru</span></code> it writes read; VASP and any ASE format (<code class="docutils literal notranslate"><span class="pre">format=&quot;ase&quot;</span></code>)
+through ASE; xyz: extended xyz through ASE, plain xyz with our own
+reader (DISCUS names kept; <code class="docutils literal notranslate"><span class="pre">lattice=</span></code> or <code class="docutils literal notranslate"><span class="pre">box=&quot;auto&quot;</span></code>). The xyz writer
+writes extended xyz with names, B, occupancy, tensors, unit cell, cells
+and space group, so it reads back as the same crystal; vacancies are
+left out unless <code class="docutils literal notranslate"><span class="pre">vacancies=True</span></code>. An imported <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> keeps its format
+and options (<code class="docutils literal notranslate"><span class="pre">Crystal._read_as</span></code>) and is imported again when reloaded.
+<code class="docutils literal notranslate"><span class="pre">make_crystal</span></code> now takes <code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code> as a vacancy (type 0, property 0;
+<code class="docutils literal notranslate"><span class="pre">dc_set_crystal</span></code> accepts type 0) and <code class="docutils literal notranslate"><span class="pre">to_ase(vacancies=)</span></code> leaves them
+out or writes them as <code class="docutils literal notranslate"><span class="pre">X</span></code>. <code class="docutils literal notranslate"><span class="pre">export(version=7)</span></code> writes <code class="docutils literal notranslate"><span class="pre">.rmc7</span></code> (DISCUS’s
+name for it). WP3’s “done when” is checked: <code class="docutils literal notranslate"><span class="pre">Crystal.save()</span></code> writes the
+same bytes as the <code class="docutils literal notranslate"><span class="pre">discus_suite</span></code> binary’s <code class="docutils literal notranslate"><span class="pre">save</span></code> for all nine golden
+structures. Tests: <code class="docutils literal notranslate"><span class="pre">tests/python/test_io.py</span></code>; notebook
+<code class="docutils literal notranslate"><span class="pre">python/examples/file_formats.ipynb</span></code>, gallery <code class="docutils literal notranslate"><span class="pre">file_formats.py</span></code>.</p></li>
 </ul>
 <p><strong>Next, in this order</strong> (details in the sections below):</p>
 <ol class="arabic simple">
@@ -604,6 +625,9 @@ gemmi’s operations, ASE’s reciprocal cell); notebook
 <code class="docutils literal notranslate"><span class="pre">symmetry</span></code>); notebook <code class="docutils literal notranslate"><span class="pre">python/examples/asymmetric_unit_and_symmetry.ipynb</span></code>.</p></li>
 <li><p>~~<code class="docutils literal notranslate"><span class="pre">cut()</span></code>, <code class="docutils literal notranslate"><span class="pre">replace()</span></code>, <code class="docutils literal notranslate"><span class="pre">remove()</span></code>, <code class="docutils literal notranslate"><span class="pre">thermal_displacements()</span></code>,
 <code class="docutils literal notranslate"><span class="pre">transform()</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot()</span></code>~~ (done), then the chem analysis (section 3).</p></li>
+<li><p>~~File I/O, <code class="docutils literal notranslate"><span class="pre">dc.io</span></code>, and the DISCUS crystal-I/O bugs~~ (done: prep_anis,
+rotated tensors on save, CIF <code class="docutils literal notranslate"><span class="pre">original</span></code>, SHELX export, old <code class="docutils literal notranslate"><span class="pre">.cell</span></code>
+fractions, LAMMPS, CrystalMaker and VASP; bug table below).</p></li>
 <li><p>The option E pilot with benchmarks (section 2).</p></li>
 <li><p>WP4: single-crystal Fourier as the first vertical slice.</p></li>
 </ol>
@@ -612,9 +636,9 @@ gemmi’s operations, ASE’s reciprocal cell); notebook
 <li><p><code class="docutils literal notranslate"><span class="pre">Crystal.atoms()</span></code> is cached: calling it does not load that crystal into
 DISCUS again. Before a raw <code class="docutils literal notranslate"><span class="pre">run_macro</span></code> on a crystal, call a method that
 loads it (any analysis or editing method), as the chem tests do.</p></li>
-<li><p>The DISCUS bugs in the table below (crystal I/O). In short: do not trust
-a saved and re-read <code class="docutils literal notranslate"><span class="pre">.stru</span></code> with anisotropic ADPs in a supercell; export
-CIF in P1.</p></li>
+<li><p>The open DISCUS bugs in the table below (crystal I/O). The nine I/O
+bugs found up to Dec 2026 are fixed; still open: <code class="docutils literal notranslate"><span class="pre">occupancy:clear</span></code>,
+vacancies in <code class="docutils literal notranslate"><span class="pre">.stru</span></code> files after two round trips, <code class="docutils literal notranslate"><span class="pre">replace</span></code> and tensors.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dc.session()._c</span></code> (the C interface) acts on whatever crystal DISCUS holds
 <em>now</em>; a <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> method may load another crystal first. In tests, read
 what you need right after loading.</p></li>
@@ -640,6 +664,12 @@ from the atom type; <code class="docutils literal notranslate"><span class="pre"
 Changing an atom’s type must also change its tensor entry:
 <code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code> does it for isotropic types, DISCUS’s <code class="docutils literal notranslate"><span class="pre">replace</span></code>
 does not.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dc.io.read</span></code> for DISCUS’s <code class="docutils literal notranslate"><span class="pre">import</span></code> formats copies the file to
+<code class="docutils literal notranslate"><span class="pre">session().workdir</span> <span class="pre">/</span> <span class="pre">&quot;import&quot;</span></code>, runs <code class="docutils literal notranslate"><span class="pre">import</span></code>, and reads the one
+<code class="docutils literal notranslate"><span class="pre">.cell</span></code>/<code class="docutils literal notranslate"><span class="pre">.stru</span></code> file it wrote; <code class="docutils literal notranslate"><span class="pre">Crystal.path</span></code> is the original file and
+<code class="docutils literal notranslate"><span class="pre">Crystal._read_as</span></code> the format and options, so <code class="docutils literal notranslate"><span class="pre">_ensure_loaded</span></code> imports
+it again. Crystals from xyz, VASP or ASE are made by <code class="docutils literal notranslate"><span class="pre">make_crystal</span></code>
+(reloaded from their arrays); their <code class="docutils literal notranslate"><span class="pre">path</span></code> is only their label.</p></li>
 <li><p>Each new feature gets a notebook in <code class="docutils literal notranslate"><span class="pre">python/examples/</span></code> that shows it
 (Thomas, Dec 2026), committed without outputs.</p></li>
 <li><p>Every behaviour change is checked against DISCUS doing the same from a
@@ -690,11 +720,15 @@ version 4; Python in <code class="docutils literal notranslate"><span class="pre
 identical arrays in round trips, and identical powder patterns, Fourier maps
 and PDFs. <code class="docutils literal notranslate"><span class="pre">Crystal.save()</span></code> (<code class="docutils literal notranslate"><span class="pre">.stru</span></code>, <code class="docutils literal notranslate"><span class="pre">.h5</span></code>) and <code class="docutils literal notranslate"><span class="pre">Crystal.export()</span></code> (CIF,
 SHELX, RMCProfile, VASP, Scatty) are in place, each tested by reading back
-what it writes (<code class="docutils literal notranslate"><span class="pre">tests/python/test_crystal_save_export.py</span></code>).</p>
+what it writes (<code class="docutils literal notranslate"><span class="pre">tests/python/test_crystal_save_export.py</span></code>); <code class="docutils literal notranslate"><span class="pre">save()</span></code>
+writes the same bytes as the <code class="docutils literal notranslate"><span class="pre">discus_suite</span></code> binary. <code class="docutils literal notranslate"><span class="pre">dc.io</span></code> reads and
+writes every format in one place, including DISCUS’s imports (SHELX,
+RMCProfile, LAMMPS, CrystalMaker), VASP, xyz and any ASE format
+(<code class="docutils literal notranslate"><span class="pre">tests/python/test_io.py</span></code>).</p>
 <section id="discus-bugs-found-so-far-crystal-i-o">
 <span id="discus-bugs-found-so-far-crystal-io"></span><h3>DISCUS bugs found so far (crystal I/O)<a class="headerlink" href="#discus-bugs-found-so-far-crystal-i-o" title="Link to this heading">#</a></h3>
-<p>Kept as strict xfail tests (they turn red once fixed), the last one as a
-test that documents the current behaviour.</p>
+<p>Open bugs are kept as strict xfail tests (they turn red once fixed); fixed
+ones keep their test, which now checks the right behaviour.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Bug</p></th>
@@ -703,25 +737,25 @@ test that documents the current behaviour.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> sets the displacement tensors of the first 5 × (atoms per cell) atoms only (<code class="docutils literal notranslate"><span class="pre">prep_anis</span></code>); later atoms keep tensor 1</p></td>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_prep_anis.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> set the displacement tensors of the first 5 × (atoms per cell) atoms only (<code class="docutils literal notranslate"><span class="pre">prep_anis</span></code>); later atoms kept tensor 1. Now later atoms take the ADP type of the first atom with the same type and symmetry operation (a second pass does any other)</p></td>
 <td><p>a saved supercell with anisotropic ADPs reads back with wrong tensors: a Fourier map changes by up to 3 %; isotropic crystals only report it wrong (<code class="docutils literal notranslate"><span class="pre">adps()</span></code>), their calculations use B</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_save_anisotropic_supercell</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save</span></code> writes one atom type per distinct tensor, <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> assigns atoms by name, B and occupancy</p></td>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_save.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">structur.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">save</span></code> wrote one atom type per distinct tensor, <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> assigned atoms by name, B and occupancy. When a type has several tensors, <code class="docutils literal notranslate"><span class="pre">save</span></code> now writes each atom’s U_ij (<code class="docutils literal notranslate"><span class="pre">format</span> <span class="pre">numbers,XYZBPMMOSU</span></code>, already known to the reader) and <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> picks the type by it; other crystals are saved as before (still byte-identical to the old output)</p></td>
 <td><p>symmetry-rotated tensors are lost (236 of 384 atoms, anatase 4×4×2)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_save_and_read_keep_rotated_tensors</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">cif</span></code> with <code class="docutils literal notranslate"><span class="pre">spcgr:original</span></code> lists the whole unit cell with the space group’s operations</p></td>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_plot_export.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">cif</span></code> with <code class="docutils literal notranslate"><span class="pre">spcgr:original</span></code> listed the whole unit cell with the space group’s operations; it now lists the asymmetric unit (atoms of operation 1, first unit cell)</p></td>
 <td><p>readers (DISCUS, gemmi) generate 80 atoms for anatase instead of 12</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_export_cif_original_space_group</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">shelx</span></code> writes the whole unit cell but keeps LATT/SYMM and occupancy 0.5</p></td>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_export.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">shelx</span></code> wrote the whole unit cell with LATT/SYMM; it now writes the asymmetric unit (the 0.5 occupancies are SHELX’s site factors, right for the asymmetric unit)</p></td>
 <td><p>re-imported CuO has 32 atoms instead of 8</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_shelx_export_import_round_trip</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.cell</span></code> files in the old format read fractions such as 1/3 as 1.</p></td>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">atom_line.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">.cell</span></code> files in the old format read fractions such as 1/3 as 1. (list-directed input stops at <code class="docutils literal notranslate"><span class="pre">/</span></code>); a value that is not a plain number now goes through the expression evaluator</p></td>
 <td><p>silently wrong positions</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">test_cell_legacy_format_misreads_fractions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_cell_legacy_format_reads_fractions</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span> <span class="pre">...,</span> <span class="pre">occupancy:clear</span></code> given explicitly keeps the occupancies (only a missing option clears them)</p></td>
 <td><p>partial occupancies survive although clearing was asked for</p></td>
@@ -763,6 +797,22 @@ test that documents the current behaviour.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">res[1..3]</span></code> of <code class="docutils literal notranslate"><span class="pre">project</span></code> were wrong; the perpendicular part and the angle were right</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_discus_project_parallel_part</span></code></p></td>
 </tr>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">structur.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">lammps</span></code> wrote the title line of the <code class="docutils literal notranslate"><span class="pre">.stru</span></code> file from an uninitialised variable</p></td>
+<td><p>garbage in the title: <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> fails (error -89)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_read_lammps_triclinic_box</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026): <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">lammps</span></code> handled only triclinic boxes (<code class="docutils literal notranslate"><span class="pre">BOX</span> <span class="pre">BOUNDS</span> <span class="pre">xy</span> <span class="pre">xz</span> <span class="pre">yz</span></code>)</p></td>
+<td><p>an orthogonal box leaves the lattice parameters unset</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_read_lammps_orthogonal_box</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026): <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">cmaker</span></code> read the lengths a, b, c twice and never the angles; a line it cannot read stops the program (no <code class="docutils literal notranslate"><span class="pre">iostat</span></code>)</p></td>
+<td><p>angles 0: <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span></code> refuses the cell (error -93); a malformed file ends the Python process</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_read_cmaker</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_export.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">vasp</span></code> wrote the VASP 4 layout, without the line of element symbols, and atoms of several types with one name out of the order of the counts</p></td>
+<td><p>ASE and VASP 5+ cannot tell the elements (ASE guesses them from the title line, which works for CuO by luck)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_vasp_export_read_back</span></code></p></td>
+</tr>
 <tr class="row-odd"><td><p>DISCUS <code class="docutils literal notranslate"><span class="pre">replace</span></code> changes an atom’s type but not its displacement-tensor entry (worked around: <code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code> sets it for isotropic types)</p></td>
 <td><p>a replaced atom kept the old atom’s tensor: wrong <code class="docutils literal notranslate"><span class="pre">adps()</span></code> and <code class="docutils literal notranslate"><span class="pre">ther</span></code>, and B reset on reading back</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_replace_b_iso_tensors</span></code></p></td>
@@ -770,9 +820,9 @@ test that documents the current behaviour.</p>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">dc.make_crystal</span></code> works around the first one. The first two together mean:
-until fixed, keep anisotropic supercells as Python arrays (or as the
-<code class="docutils literal notranslate"><span class="pre">.cell</span></code> file they came from), not as saved <code class="docutils literal notranslate"><span class="pre">.stru</span></code> files.</p>
+<p>Since the fixes to <code class="docutils literal notranslate"><span class="pre">prep_anis</span></code> and <code class="docutils literal notranslate"><span class="pre">save</span></code> (Dec 2026), saved <code class="docutils literal notranslate"><span class="pre">.stru</span></code> files
+with anisotropic supercells and symmetry-rotated tensors read back exactly;
+<code class="docutils literal notranslate"><span class="pre">dc_set_crystal</span></code> no longer needs its own work-around for <code class="docutils literal notranslate"><span class="pre">prep_anis</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">make_crystal</span></code> takes <strong>every atom</strong>: the space group is recorded (Fourier
 symmetry, export), not applied. That is right for anything built or changed
 in Python, but it leaves out the crystallographer’s usual description.</p>

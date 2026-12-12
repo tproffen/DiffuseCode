@@ -49,7 +49,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Errors and reproducible random numbers" href="errors_and_seeds.html" />
+    <link rel="next" title="Reading and writing crystal files" href="file_formats.html" />
     <link rel="prev" title="Installation" href="../install.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -451,6 +451,7 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="file_formats.html">Reading and writing crystal files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="errors_and_seeds.html">Errors and reproducible random numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chem_analysis.html">Bonds, coordination and bond valence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="crystal_geometry.html">Geometry in the crystal’s metric</a></li>
@@ -532,11 +533,15 @@ angles and bond-valence sums, <code class="docutils literal notranslate"><span c
 displacement correlations, and <code class="docutils literal notranslate"><span class="pre">average_structure.ipynb</span></code>, the average unit
 cell of a disordered crystal, and <code class="docutils literal notranslate"><span class="pre">crystal_geometry.ipynb</span></code>, metric,
 vectors in direct and reciprocal space, atoms around a point and site
-symmetry) yourself, copy the
+symmetry, and <code class="docutils literal notranslate"><span class="pre">file_formats.ipynb</span></code>, reading and writing every file format
+with <code class="docutils literal notranslate"><span class="pre">dc.io</span></code>) yourself, copy the
 folder <code class="docutils literal notranslate"><span class="pre">python/examples</span></code> out of your DiffuseCode clone first, for example
 <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span> <span class="pre">python/examples</span> <span class="pre">~/diffuse-examples</span></code>: Jupyter saves a notebook with
 its results, which would change the file in the clone and block <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A failed DISCUS command raises diffuse.MacroError, which carries DISCUS&#x27;s error number, type and message. The Python process keeps running and the next call works."><img alt="" src="../_images/sphx_glr_errors_and_seeds_thumb.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="diffuse.io reads and writes every structure format the package knows: DISCUS&#x27;s own (``.cell``, .cif, .stru, .h5), the formats DISCUS imports and exports (SHELX, RMCProfile, LAMMPS, CrystalMaker, VASP, Scatty), xyz, and any format ASE knows. The notebook file_formats.ipynb shows more."><img alt="" src="../_images/sphx_glr_file_formats_thumb.png" />
+<p><a class="reference internal" href="file_formats.html"><span class="doc">Reading and writing crystal files</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Reading and writing crystal files</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A failed DISCUS command raises diffuse.MacroError, which carries DISCUS&#x27;s error number, type and message. The Python process keeps running and the next call works."><img alt="" src="../_images/sphx_glr_errors_and_seeds_thumb.png" />
 <p><a class="reference internal" href="errors_and_seeds.html"><span class="doc">Errors and reproducible random numbers</span></a></p>
   <div class="sphx-glr-thumbnail-title">Errors and reproducible random numbers</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="DISCUS finds the neighbours of every atom (the search behind chem env, blen, bang and bval); diffuse.Crystal.coordination, bond_lengths, bond_angles and bond_valence turn the pairs into the usual numbers. Bond-valence parameters come from the IUCr table bvparm2020.cif (I. D. Brown). The notebook bonds_and_bond_valence.ipynb shows more."><img alt="" src="../_images/sphx_glr_chem_analysis_thumb.png" />
@@ -588,11 +593,11 @@ its results, which would change the file in the clone and block <code class="doc
       </div>
     </a>
     <a class="right-next"
-       href="errors_and_seeds.html"
+       href="file_formats.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Errors and reproducible random numbers</p>
+        <p class="prev-next-title">Reading and writing crystal files</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:02.713** total execution time for 9 files **from gallery**:
+**00:05.819** total execution time for 10 files **from gallery**:
 
 .. container::
 
@@ -33,29 +33,32 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_fourier_demo.py` (``fourier_demo.py``)
-     - 00:01.156
-     - 0.0
-   * - :ref:`sphx_glr_gallery_crystals_from_python.py` (``crystals_from_python.py``)
-     - 00:00.617
-     - 0.0
-   * - :ref:`sphx_glr_gallery_powder_demo.py` (``powder_demo.py``)
-     - 00:00.194
+     - 00:02.063
      - 0.0
    * - :ref:`sphx_glr_gallery_crystal_editing.py` (``crystal_editing.py``)
-     - 00:00.172
+     - 00:01.264
+     - 0.0
+   * - :ref:`sphx_glr_gallery_file_formats.py` (``file_formats.py``)
+     - 00:00.728
+     - 0.0
+   * - :ref:`sphx_glr_gallery_crystals_from_python.py` (``crystals_from_python.py``)
+     - 00:00.622
+     - 0.0
+   * - :ref:`sphx_glr_gallery_powder_demo.py` (``powder_demo.py``)
+     - 00:00.319
      - 0.0
    * - :ref:`sphx_glr_gallery_chem_analysis.py` (``chem_analysis.py``)
-     - 00:00.164
+     - 00:00.263
      - 0.0
    * - :ref:`sphx_glr_gallery_pdf_demo.py` (``pdf_demo.py``)
-     - 00:00.157
+     - 00:00.250
      - 0.0
    * - :ref:`sphx_glr_gallery_sites_and_space_groups.py` (``sites_and_space_groups.py``)
-     - 00:00.152
-     - 0.0
-   * - :ref:`sphx_glr_gallery_errors_and_seeds.py` (``errors_and_seeds.py``)
-     - 00:00.058
+     - 00:00.235
      - 0.0
    * - :ref:`sphx_glr_gallery_crystal_geometry.py` (``crystal_geometry.py``)
-     - 00:00.043
+     - 00:00.069
+     - 0.0
+   * - :ref:`sphx_glr_gallery_errors_and_seeds.py` (``errors_and_seeds.py``)
+     - 00:00.005
      - 0.0

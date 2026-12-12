@@ -514,11 +514,15 @@
 <dt class="sig sig-object py" id="diffuse.read_structure">
 <span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">read_structure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#read_structure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.read_structure" title="Link to this definition">#</a></dt>
 <dd><p>Read a structure file into DISCUS.</p>
+<p>The same as <a class="reference internal" href="#diffuse.io.read" title="diffuse.io.read"><code class="xref py py-func docutils literal notranslate"><span class="pre">diffuse.io.read()</span></code></a> without its format options: the
+suffix picks the format (see <a class="reference internal" href="#diffuse.io.formats" title="diffuse.io.formats"><code class="xref py py-func docutils literal notranslate"><span class="pre">diffuse.io.formats()</span></code></a>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – A <code class="docutils literal notranslate"><span class="pre">.cif</span></code> or <code class="docutils literal notranslate"><span class="pre">.cell</span></code> file (an asymmetric unit: DISCUS applies the
-space group) or a <code class="docutils literal notranslate"><span class="pre">.stru</span></code> file (a whole crystal).</p></li>
+space group), a <code class="docutils literal notranslate"><span class="pre">.stru</span></code> or <code class="docutils literal notranslate"><span class="pre">.h5</span></code> file (a whole crystal), or any
+other file <a class="reference internal" href="#diffuse.io.read" title="diffuse.io.read"><code class="xref py py-func docutils literal notranslate"><span class="pre">diffuse.io.read()</span></code></a> knows by its suffix (SHELX
+<code class="docutils literal notranslate"><span class="pre">.ins</span></code>/<code class="docutils literal notranslate"><span class="pre">.res</span></code>, RMCProfile <code class="docutils literal notranslate"><span class="pre">.rmc6f</span></code>, VASP, xyz with a lattice).</p></li>
 <li><p><strong>supercell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><em>3 int</em><em>, </em><em>optional</em>) – Number of unit cells along a, b and c; an int means the same along
 all three. Default: 1 x 1 x 1 for <code class="docutils literal notranslate"><span class="pre">.cif</span></code>/<code class="docutils literal notranslate"><span class="pre">.cell</span></code>, and a <code class="docutils literal notranslate"><span class="pre">.stru</span></code>
 file is read as it is.</p></li>
@@ -839,7 +843,8 @@ follows from <code class="docutils literal notranslate"><span class="pre">molecu
 <p>As in DISCUS, an atom type is a name together with its B, occupancy and
 anisotropic ADPs: two oxygen sites with different B are two types, both
 named <code class="docutils literal notranslate"><span class="pre">&quot;O&quot;</span></code>.
-Types are numbered in the order they first appear.</p>
+Types are numbered in the order they first appear. The name <code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code>
+makes a vacancy (DISCUS’s type 0), as <a class="reference internal" href="#diffuse.Crystal.remove" title="diffuse.Crystal.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.remove()</span></code></a> does.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>Crystal</em> – The structure, now held by DISCUS.</p>
@@ -913,7 +918,7 @@ sets it); <code class="docutils literal notranslate"><span class="pre">atoms.arr
 
 <dl class="py class">
 <dt class="sig sig-object py" id="diffuse.Crystal">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">Crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">natoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_properties</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_stored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.</span></span><span class="sig-name descname"><span class="pre">Crystal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">natoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_arrays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_properties</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_stored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_read_as</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal" title="Link to this definition">#</a></dt>
 <dd><p>A structure loaded into DISCUS. Create it with <a class="reference internal" href="#diffuse.read_structure" title="diffuse.read_structure"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_structure()</span></code></a>
 (from a file), <a class="reference internal" href="#diffuse.make_crystal" title="diffuse.make_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_crystal()</span></code></a> (from arrays) or <a class="reference internal" href="#diffuse.from_ase" title="diffuse.from_ase"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_ase()</span></code></a>.</p>
 <p>DISCUS holds one structure at a time. A <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> remembers how it was
@@ -931,6 +936,7 @@ made, so a calculation on an older <code class="docutils literal notranslate"><s
 <li><p><strong>_arrays</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em> | </em><em>None</em>)</p></li>
 <li><p><strong>_properties</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>)</p></li>
 <li><p><strong>_stored</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>_read_as</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -1295,7 +1301,7 @@ on another crystal, and <a class="reference internal" href="#diffuse.Crystal.sav
 
 <dl class="py method">
 <dt class="sig sig-object py" id="diffuse.Crystal.to_ase">
-<span class="sig-name descname"><span class="pre">to_ase</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.to_ase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.to_ase" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">to_ase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vacancies</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.to_ase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.to_ase" title="Link to this definition">#</a></dt>
 <dd><p>The crystal as an ASE <code class="docutils literal notranslate"><span class="pre">Atoms</span></code> object.</p>
 <p>The ASE cell is the whole crystal (the supercell), with periodic
 boundaries; positions are Cartesian, in the orientation of
@@ -1304,8 +1310,13 @@ names (<code class="docutils literal notranslate"><span class="pre">&quot;TI4+&q
 in <code class="docutils literal notranslate"><span class="pre">atoms.arrays[&quot;discus_names&quot;]</span></code>, the displacement tensors of
 <a class="reference internal" href="#diffuse.Crystal.adps" title="diffuse.Crystal.adps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adps()</span></code></a> in <code class="docutils literal notranslate"><span class="pre">atoms.arrays[&quot;discus_u_aniso&quot;]</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>ase.Atoms</em></p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vacancies</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Keep vacancies (DISCUS’s <code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code>, for example after
+<a class="reference internal" href="#diffuse.Crystal.cut" title="diffuse.Crystal.cut"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cut()</span></code></a> or <a class="reference internal" href="#diffuse.Crystal.remove" title="diffuse.Crystal.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a>) as ASE’s dummy atom <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code>.
+Default False: they are left out.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ase.Atoms</em></p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -1378,11 +1389,10 @@ crystals, also read by RMCProfile, Yell and Scatty).</p></li>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>A known DISCUS limitation: atom types that differ only in their
-symmetry-rotated displacement tensors are told apart when saved but
-not when read back (all atoms of a name then get the first type’s
-tensor). Crystals with isotropic or unrotated tensors read back
-exactly.</p>
+<p>A crystal with symmetry-rotated displacement tensors (several
+tensors for one atom type) is saved with each atom’s U_ij on its
+line (<code class="docutils literal notranslate"><span class="pre">format</span> <span class="pre">numbers,XYZBPMMOSU</span></code>), so it reads back exactly;
+other crystals are saved in the usual format.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"anatase.cif"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"anatase_442.stru"</span><span class="p">)</span>
@@ -1394,7 +1404,7 @@ exactly.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="diffuse.Crystal.export">
-<span class="sig-name descname"><span class="pre">export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'average'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">shelx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.export"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.export" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'P1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">site</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'average'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">shelx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/crystal.html#Crystal.export"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.Crystal.export" title="Link to this definition">#</a></dt>
 <dd><p>Write the crystal for another program (DISCUS <code class="docutils literal notranslate"><span class="pre">export</span></code>).</p>
 <p>All formats hold every atom of the crystal; the whole crystal is one
 cell (a supercell of 4 x 4 x 2 unit cells is written as one cell of
@@ -1409,12 +1419,12 @@ file named <code class="docutils literal notranslate"><span class="pre">POSCAR</
 <li><p><strong>format</strong> (<em>{&quot;cif&quot;</em><em>, </em><em>&quot;shelx&quot;</em><em>, </em><em>&quot;rmcprofile&quot;</em><em>, </em><em>&quot;vasp&quot;</em><em>, </em><em>&quot;scatty&quot;}</em><em>, </em><em>optional</em>) – Instead of the suffix; Scatty needs it (its files end in
 <code class="docutils literal notranslate"><span class="pre">_atoms_01.txt</span></code>).</p></li>
 <li><p><strong>space_group</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – CIF only: <code class="docutils literal notranslate"><span class="pre">&quot;P1&quot;</span></code> (default, every atom listed) or
-<code class="docutils literal notranslate"><span class="pre">&quot;original&quot;</span></code>, the crystal’s space group, meant for a crystal
-of one unit cell. Known DISCUS bug: with <code class="docutils literal notranslate"><span class="pre">&quot;original&quot;</span></code> the
-file lists every atom of the unit cell together with the
-symmetry operations, so readers generate too many atoms; use
-<code class="docutils literal notranslate"><span class="pre">&quot;P1&quot;</span></code> until this is fixed.</p></li>
-<li><p><strong>version</strong> (<em>{6</em><em>, </em><em>7}</em><em>, </em><em>optional</em>) – RMCProfile file version.</p></li>
+<code class="docutils literal notranslate"><span class="pre">&quot;original&quot;</span></code>, the crystal’s space group with its asymmetric
+unit: the atoms made by the first symmetry operation, in one
+unit cell (for a supercell, the first unit cell).</p></li>
+<li><p><strong>version</strong> (<em>{6</em><em>, </em><em>7}</em><em>, </em><em>optional</em>) – RMCProfile file version; default 7 for a file ending in
+<code class="docutils literal notranslate"><span class="pre">.rmc7</span></code>, otherwise 6 (DISCUS writes version 7 files as
+<code class="docutils literal notranslate"><span class="pre">.rmc7</span></code>).</p></li>
 <li><p><strong>site</strong> (<em>{&quot;average&quot;</em><em>, </em><em>&quot;indiv&quot;}</em><em>, </em><em>optional</em>) – Scatty only: sites of the average unit cell, or one per atom.</p></li>
 <li><p><strong>**shelx</strong> – SHELX only: <code class="docutils literal notranslate"><span class="pre">cycles</span></code> (least-squares cycles), <code class="docutils literal notranslate"><span class="pre">force</span></code>
 (bool, allow atoms outside the unit cell), <code class="docutils literal notranslate"><span class="pre">origin</span></code> (“no”,
@@ -1432,8 +1442,9 @@ changes the crystal), <code class="docutils literal notranslate"><span class="pr
 </dl>
 <p class="rubric">Notes</p>
 <p>CIF files hold isotropic displacement parameters (U_iso). The SHELX
-export has a known DISCUS bug (atoms of the whole unit cell together
-with the space-group symmetry); check the file before using it.</p>
+file holds the asymmetric unit with the space group’s LATT/SYMM
+(one unit cell; centrosymmetric groups need the centre of symmetry
+at the origin, or <code class="docutils literal notranslate"><span class="pre">origin=&quot;shift&quot;</span></code>).</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">read_structure</span><span class="p">(</span><span class="s2">"anatase.cif"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"anatase.rmc6f"</span><span class="p">)</span>
@@ -3695,6 +3706,195 @@ group is recorded, not applied.</p>
 </dd></dl>
 
 </section>
+<section id="reading-and-writing-files">
+<h2>Reading and writing files<a class="headerlink" href="#reading-and-writing-files" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="diffuse.io.read">
+<span class="sig-prename descclassname"><span class="pre">diffuse.io.</span></span><span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">supercell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/io.html#read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.io.read" title="Link to this definition">#</a></dt>
+<dd><p>Read a crystal structure file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – The file. Its suffix picks the format (see <a class="reference internal" href="#diffuse.io.formats" title="diffuse.io.formats"><code class="xref py py-func docutils literal notranslate"><span class="pre">formats()</span></code></a>).</p></li>
+<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Instead of the suffix: <code class="docutils literal notranslate"><span class="pre">&quot;cell&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cif&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stru&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;nexus&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;shelx&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rmcprofile&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lammps&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;cmaker&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;vasp&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ase&quot;</span></code> (any format ASE
+reads; <code class="docutils literal notranslate"><span class="pre">ase_format=</span></code> names it if ASE cannot tell).</p></li>
+<li><p><strong>supercell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><em>3 int</em><em>, </em><em>optional</em>) – Number of unit cells along a, b and c, for formats that hold a unit
+cell (<code class="docutils literal notranslate"><span class="pre">cell</span></code>, <code class="docutils literal notranslate"><span class="pre">cif</span></code>, <code class="docutils literal notranslate"><span class="pre">shelx</span></code>; or a <code class="docutils literal notranslate"><span class="pre">.stru</span></code> file taken as one
+unit cell). Files holding a whole crystal are read as they are.</p></li>
+<li><p><strong>**options</strong> – <p>Options of some formats:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">shelx</span></code>: <code class="docutils literal notranslate"><span class="pre">names=&quot;sfac&quot;</span></code> (default; atom names from SFAC) or
+<code class="docutils literal notranslate"><span class="pre">&quot;labels&quot;</span></code> (the atom labels of the file).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmcprofile</span></code>: <code class="docutils literal notranslate"><span class="pre">sort=True</span></code> breaks the crystal into unit cells
+(DISCUS <code class="docutils literal notranslate"><span class="pre">sort:discus</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lammps</span></code>: <code class="docutils literal notranslate"><span class="pre">names</span></code>, the atom name of each LAMMPS atom type, in
+order (default Q001, Q002 …).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xyz</span></code>: <code class="docutils literal notranslate"><span class="pre">lattice=(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">alpha,</span> <span class="pre">beta,</span> <span class="pre">gamma)</span></code> for a plain xyz
+file, or <code class="docutils literal notranslate"><span class="pre">box=&quot;auto&quot;</span></code> to put the atoms (a molecule, a
+nanoparticle) in an orthogonal P1 box with <code class="docutils literal notranslate"><span class="pre">padding</span></code> Å (default
+5) around them; <code class="docutils literal notranslate"><span class="pre">b_iso</span></code>, <code class="docutils literal notranslate"><span class="pre">occupancy</span></code> as for
+<a class="reference internal" href="#diffuse.make_crystal" title="diffuse.make_crystal"><code class="xref py py-func docutils literal notranslate"><span class="pre">diffuse.make_crystal()</span></code></a>; <code class="docutils literal notranslate"><span class="pre">frame</span></code> (default the last) of a
+file with several.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vasp</span></code>, <code class="docutils literal notranslate"><span class="pre">ase</span></code>: <code class="docutils literal notranslate"><span class="pre">b_iso</span></code>, <code class="docutils literal notranslate"><span class="pre">occupancy</span></code>; <code class="docutils literal notranslate"><span class="pre">ase</span></code>: <code class="docutils literal notranslate"><span class="pre">frame</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ase_format</span></code>.</p></li>
+</ul>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Crystal</em> – The structure, now held by DISCUS.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">path</span></code> does not exist.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the format cannot be told, or an option does not fit it.</p></li>
+<li><p><a class="reference internal" href="#diffuse.MacroError" title="diffuse.MacroError"><strong>MacroError</strong></a> – If DISCUS cannot read the file.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#diffuse.io.write" title="diffuse.io.write"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write</span></code></a>, <a class="reference internal" href="#diffuse.io.formats" title="diffuse.io.formats"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formats</span></code></a>, <a class="reference internal" href="#diffuse.crystal_from_cif" title="diffuse.crystal_from_cif"><code class="xref py py-obj docutils literal notranslate"><span class="pre">diffuse.crystal_from_cif</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cr</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"cuo.ins"</span><span class="p">,</span> <span class="n">supercell</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"particle.xyz"</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">b_iso</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="diffuse.io.write">
+<span class="sig-prename descclassname"><span class="pre">diffuse.io.</span></span><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">crystal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/io.html#write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.io.write" title="Link to this definition">#</a></dt>
+<dd><p>Write a crystal to a file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>crystal</strong> (<a class="reference internal" href="#diffuse.Crystal" title="diffuse.Crystal"><em>Crystal</em></a>)</p></li>
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – The file. Its suffix picks the format (see <a class="reference internal" href="#diffuse.io.formats" title="diffuse.io.formats"><code class="xref py py-func docutils literal notranslate"><span class="pre">formats()</span></code></a>).</p></li>
+<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Instead of the suffix: <code class="docutils literal notranslate"><span class="pre">&quot;stru&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;nexus&quot;</span></code> (<code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.save()</span></code>),
+<code class="docutils literal notranslate"><span class="pre">&quot;cif&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;shelx&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rmcprofile&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;vasp&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;scatty&quot;</span></code>
+(<code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.export()</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ase&quot;</span></code> (any format ASE
+writes; <code class="docutils literal notranslate"><span class="pre">ase_format=</span></code> names it if ASE cannot tell from the name).</p></li>
+<li><p><strong>**options</strong> – Passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.export()</span></code> (for example <code class="docutils literal notranslate"><span class="pre">space_group</span></code>,
+<code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">site</span></code>, SHELX options); <code class="docutils literal notranslate"><span class="pre">xyz</span></code> and <code class="docutils literal notranslate"><span class="pre">ase</span></code>:
+<code class="docutils literal notranslate"><span class="pre">vacancies=True</span></code> keeps vacancies (<code class="docutils literal notranslate"><span class="pre">&quot;VOID&quot;</span></code>, as after
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Crystal.cut()</span></code>) as dummy atoms <code class="docutils literal notranslate"><span class="pre">X</span></code> (default: left out);
+<code class="docutils literal notranslate"><span class="pre">ase</span></code>: <code class="docutils literal notranslate"><span class="pre">ase_format</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>pathlib.Path</em> – The file written.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The xyz file is extended xyz: the whole crystal as the cell, the atom
+names, B, occupancy and displacement tensors per atom, and the unit
+cell, the number of unit cells and the space group, so <a class="reference internal" href="#diffuse.io.read" title="diffuse.io.read"><code class="xref py py-func docutils literal notranslate"><span class="pre">read()</span></code></a>
+gives back the same crystal. Programs that read plain xyz take the
+first four columns. Without its vacancies (the default) a crystal
+reads back as one cell in P1 if the atoms no longer fill the unit
+cells evenly.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dc</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">cr</span><span class="p">,</span> <span class="s2">"anatase.xyz"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dc</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">cr</span><span class="p">,</span> <span class="s2">"anatase.rmc6f"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="diffuse.io.formats">
+<span class="sig-prename descclassname"><span class="pre">diffuse.io.</span></span><span class="sig-name descname"><span class="pre">formats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/io.html#formats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.io.formats" title="Link to this definition">#</a></dt>
+<dd><p>The file formats <a class="reference internal" href="#diffuse.io.read" title="diffuse.io.read"><code class="xref py py-func docutils literal notranslate"><span class="pre">read()</span></code></a> and <a class="reference internal" href="#diffuse.io.write" title="diffuse.io.write"><code class="xref py py-func docutils literal notranslate"><span class="pre">write()</span></code></a> handle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>FormatTable</em> – A list of <a class="reference internal" href="#diffuse.io.FileFormat" title="diffuse.io.FileFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">FileFormat</span></code></a> (name, suffixes, how it is read and
+written, what a crystal keeps in it); it prints as a table, and
+shows as one in a notebook.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#diffuse.io.FormatTable" title="diffuse.io.FormatTable"><em>FormatTable</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">diffuse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">dc</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">formats</span><span class="p">()][:</span><span class="mi">4</span><span class="p">]</span>
+<span class="go">['cell', 'cif', 'stru', 'nexus']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="diffuse.io.FileFormat">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.io.</span></span><span class="sig-name descname"><span class="pre">FileFormat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffixes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">read</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">write</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keeps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/io.html#FileFormat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.io.FileFormat" title="Link to this definition">#</a></dt>
+<dd><p>One entry of <a class="reference internal" href="#diffuse.io.formats" title="diffuse.io.formats"><code class="xref py py-func docutils literal notranslate"><span class="pre">formats()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>suffixes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>read</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>write</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+<li><p><strong>keeps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.io.FileFormat.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#diffuse.io.FileFormat.name" title="Link to this definition">#</a></dt>
+<dd><p>The value for <code class="docutils literal notranslate"><span class="pre">format=</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.io.FileFormat.suffixes">
+<span class="sig-name descname"><span class="pre">suffixes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#diffuse.io.FileFormat.suffixes" title="Link to this definition">#</a></dt>
+<dd><p>File suffixes recognised without <code class="docutils literal notranslate"><span class="pre">format=</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.io.FileFormat.read">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#diffuse.io.FileFormat.read" title="Link to this definition">#</a></dt>
+<dd><p>not read).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How it is read (empty</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.io.FileFormat.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#diffuse.io.FileFormat.write" title="Link to this definition">#</a></dt>
+<dd><p>not written).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How it is written (empty</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="diffuse.io.FileFormat.keeps">
+<span class="sig-name descname"><span class="pre">keeps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#diffuse.io.FileFormat.keeps" title="Link to this definition">#</a></dt>
+<dd><p>What a crystal keeps in this format.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="diffuse.io.FormatTable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">diffuse.io.</span></span><span class="sig-name descname"><span class="pre">FormatTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/diffuse/io.html#FormatTable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diffuse.io.FormatTable" title="Link to this definition">#</a></dt>
+<dd><p>The list of <a class="reference internal" href="#diffuse.io.FileFormat" title="diffuse.io.FileFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">FileFormat</span></code></a> returned by <a class="reference internal" href="#diffuse.io.formats" title="diffuse.io.formats"><code class="xref py py-func docutils literal notranslate"><span class="pre">formats()</span></code></a>, shown as
+a table.</p>
+</dd></dl>
+
+</section>
 <section id="powder-diffraction">
 <h2>Powder diffraction<a class="headerlink" href="#powder-diffraction" title="Link to this heading">#</a></h2>
 <dl class="py function">
@@ -4718,6 +4918,21 @@ concerned).</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.AverageStructure.plot"><code class="docutils literal notranslate"><span class="pre">AverageStructure.plot()</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-writing-files">Reading and writing files</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.read"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.write"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.formats"><code class="docutils literal notranslate"><span class="pre">formats()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.FileFormat"><code class="docutils literal notranslate"><span class="pre">FileFormat</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.FileFormat.name"><code class="docutils literal notranslate"><span class="pre">FileFormat.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.FileFormat.suffixes"><code class="docutils literal notranslate"><span class="pre">FileFormat.suffixes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.FileFormat.read"><code class="docutils literal notranslate"><span class="pre">FileFormat.read</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.FileFormat.write"><code class="docutils literal notranslate"><span class="pre">FileFormat.write</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.FileFormat.keeps"><code class="docutils literal notranslate"><span class="pre">FileFormat.keeps</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diffuse.io.FormatTable"><code class="docutils literal notranslate"><span class="pre">FormatTable</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#powder-diffraction">Powder diffraction</a><ul class="pst-show_toc_level nav section-nav flex-column">

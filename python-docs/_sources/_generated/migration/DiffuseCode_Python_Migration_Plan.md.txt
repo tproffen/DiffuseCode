@@ -372,9 +372,19 @@ Dec 2026: an asymmetric unit plus space group from Python
 (`dc.crystal_from_sites`, `dc.crystal_from_cif` through gemmi,
 `Crystal.asymmetric_unit()`, `composition()`): DISCUS's `spcgr_*` symmetry
 code expands the sites in memory (`dc_set_cell`), giving the same arrays as
-`read cell` for the golden structures and the same expansion as gemmi. Next,
-detailed in `WP3_Next_Steps.md`: the spglib cross-check and an
-asymmetric-unit object, the crystal methods, and the option E pilot.
+`read cell` for the golden structures and the same expansion as gemmi.
+Then `dc.Structure` and `find_symmetry()` (spglib), atom properties, the
+editing methods, chem analysis and geometry queries (Handover in
+`WP3_Next_Steps.md`). The deliverable `dc.io` is in place: `dc.io.read`,
+`dc.io.write` and `dc.io.formats()` cover DISCUS's formats (`.cell`,
+`.cif`, `.stru`, HDF5), its imports and exports (SHELX, RMCProfile, LAMMPS,
+CrystalMaker, VASP, Scatty), xyz (plain and extended) and every ASE format.
+The "done when" holds: round trips of the golden structures give identical
+arrays, and `Crystal.save()` writes byte for byte what the `discus_suite`
+binary writes for all nine. Nine DISCUS crystal-I/O bugs were fixed with
+it (prep_anis, rotated tensors on save, CIF and SHELX export with the space
+group, VASP export, old `.cell` fractions, LAMMPS and CrystalMaker import;
+table in `WP3_Next_Steps.md`). Next: the option E pilot.
 
 **Planned: ASE bridge.** `Crystal.to_ase()` (and `from_ase`) converting to and from an `ase.Atoms` object (cell from `Crystal.lattice_vectors()`, positions from `Crystal.cartesian()`, element symbols from the DISCUS atom names). Opens the ASE ecosystem: its file formats, analysis tools, calculators and viewers (nglview, x3d), without the package maintaining them. Noted Nov 2026 with the py3Dmol viewer (`Crystal.view()`). *Done Nov 2026* with crystal in: `Crystal.to_ase()` and `dc.from_ase()`; ASE is a default dependency (inclusive install, see WP1).
 
