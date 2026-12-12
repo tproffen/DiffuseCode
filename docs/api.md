@@ -28,7 +28,10 @@
              export, to_ase, view, volume, a, label, properties, select, set_property,
              cut, replace, remove, thermal_displacements, transform, snapshot, restore,
              neighbours, coordination, bond_lengths, bond_angles, bond_valence,
-             correlations, displacement_correlations, average_structure
+             correlations, displacement_correlations, average_structure,
+             metric_tensor, reciprocal_metric_tensor, reciprocal_lattice, reciprocal_vectors,
+             to_reciprocal, to_direct, length, angle, cross, project, find_atoms,
+             symmetry_operations, site_symmetry
 
 .. autoclass:: Property
    :members:
@@ -36,6 +39,23 @@
 
 .. autoclass:: StructureView
    :members: show, write_html
+```
+
+## Geometry in the crystal's metric
+
+Results of :meth:`Crystal.project`, :meth:`Crystal.find_atoms` and
+:meth:`Crystal.site_symmetry`.
+
+```{eval-rst}
+.. autoclass:: Projection
+
+.. autoclass:: FoundAtoms
+   :members: counts
+
+.. autoclass:: SiteSymmetry
+   :members: special, operations_xyz
+
+.. autofunction:: diffuse.geometry.operation_xyz
 ```
 
 ## Analysing a crystal

@@ -17,13 +17,14 @@ from ._session import DiffuseError, MacroError, Session, session
 from .crystal import Crystal, Property, StructureView, from_ase, make_crystal, read_structure
 from .disorder import AverageStructure, Neighbourhood
 from .fourier import FourierMap, fourier
+from .geometry import FoundAtoms, Projection, SiteSymmetry
 from .pdf import PDFPattern, pdf
 from .powder import PowderPattern, powder
 from .sites import Site, Structure, crystal_from_cif, crystal_from_sites
 
 __all__ = [
-    "Crystal", "DiffuseError", "FourierMap", "AverageStructure", "MacroError", "Neighbourhood", "PDFPattern",
-    "PowderPattern", "Property", "Session", "Site", "Structure", "StructureView",
+    "Crystal", "DiffuseError", "FoundAtoms", "FourierMap", "AverageStructure", "MacroError", "Neighbourhood", "PDFPattern",
+    "PowderPattern", "Projection", "Property", "Session", "Site", "SiteSymmetry", "Structure", "StructureView",
     "crystal_from_cif", "crystal_from_sites", "fourier", "from_ase", "make_crystal", "pdf", "powder", "read_structure", "reset", "run_macro", "seed",
     "session",
 ]

@@ -24,8 +24,9 @@
 extern "C" {
 #endif
 
-#define DC_API_VERSION      8     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
-                                     6: properties, 7: atom types, 8: neighbours */
+#define DC_API_VERSION      9     /* 2: crystal out, 3: in, 4: ADPs, molecules, 5: sites,
+                                     6: properties, 7: atom types, 8: neighbours,
+                                     9: symmetry operations, site symmetry */
 #define DC_ERR_CLASS_LEN    4     /* "COMM", "I/O ", "FORT" ...            */
 #define DC_ERR_TEXT_LEN     45    /* standard message                      */
 #define DC_ERR_MSGS_LEN     560   /* 7 extra lines of 80 characters        */
@@ -154,6 +155,23 @@ int     dc_set_atom_types(int64_t n, const int *types);
 int64_t dc_find_neighbours(int64_t n, const int *center, const int *neighbour,
                            double rmin, double rmax, int quick, const int periodic[3]);
 int     dc_get_neighbours(int64_t n, int64_t *i, int64_t *j, double *d, double *pos);
+
+/* Space-group operations of the current crystal as DISCUS uses them (its
+ * setting and order, centring included; 1 is the identity): mats[n][4][4],
+ * augmented matrices acting on fractional (x, y, z, 1); n must be
+ * dc_symmetry_count(). Returns 0, or -1 for a wrong n.
+ * dc_site_symmetry: DISCUS's "wyckoff" for one position pos[3] (moved into
+ * the first unit cell if first != 0): the operations that map it onto
+ * itself, up to 48: mats[48][4][4] (with the lattice translation needed),
+ * ops[48] their numbers (1-based), extra[48] 1 where a lattice translation
+ * was needed; info[3] = multiplicity, operations in the group, point-group
+ * number; point[8] the point-group symbol; fixed[3][16] the special
+ * position as text. Returns the number of operations, or -1 (error
+ * recorded).                                                               */
+int     dc_symmetry_count(void);
+int     dc_get_symmetry(int n, double *mats);
+int     dc_site_symmetry(double pos[3], int first, double *mats, int *ops, int *extra,
+                         int info[3], char point[8], char fixed[48]);
 
 #ifdef __cplusplus
 }

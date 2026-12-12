@@ -83,6 +83,8 @@ sig = {
     "dc_set_atom_types": ([i64, i32a], i32),
     "dc_find_neighbours": ([i64, i32a, i32a, f64, f64, i32, i32a], i64),
     "dc_get_neighbours": ([i64, i64a, i64a, f64a, f64a], i32),
+    "dc_symmetry_count": ([], i32), "dc_get_symmetry": ([i32, f64a], i32),
+    "dc_site_symmetry": ([f64a, i32, f64a, i32a, i32a, i32a, ch, ch], i32),
 }
 for name, (args, res) in sig.items():
     f = getattr(lib, name); f.argtypes = args; f.restype = res
@@ -267,6 +269,17 @@ r["neig_vec"] = float(np.abs(np.linalg.norm((npos - pos[ni - 1]) * 3.5234, axis=
 r["neig_again"] = lib.dc_get_neighbours(m, ni, nj, nd, npos)   # freed
 lib.dc_clear_error(); r["neig_bad_n"] = [lib.dc_find_neighbours(n + 1, np.ones(n + 1, np.int32),
                                          np.ones(n + 1, np.int32), 0.0, 2.6, 1, per), last_error()[0]]
+# Space-group operations and site symmetry (same fcc Ni, Fm-3m)
+ns = lib.dc_symmetry_count(); mats = np.zeros((ns, 4, 4))
+r["symm"] = [ns, lib.dc_get_symmetry(ns, mats), bool(np.allclose(mats[0], np.eye(4))),
+             bool(np.allclose(mats[:, 3], [0, 0, 0, 1]))]
+r["symm_bad_n"] = lib.dc_get_symmetry(ns + 1, np.zeros((ns + 1, 4, 4)))
+spos = np.array([1.0, 0.5, 0.0]); smat = np.zeros((48, 4, 4))
+sops, sext, sinfo = np.zeros(48, np.int32), np.zeros(48, np.int32), np.zeros(3, np.int32)
+spt, sfix = ctypes.create_string_buffer(8), ctypes.create_string_buffer(48)
+nw = lib.dc_site_symmetry(spos, 1, smat, sops, sext, sinfo, spt, sfix)
+r["site"] = [nw, sinfo.tolist(), spt.raw.decode().strip(), spos.tolist(), int(sops[0]),
+             bool(np.allclose(np.einsum("nij,j->ni", smat[:nw], [0, 0.5, 0, 1]), [0, 0.5, 0, 1]))]
 run("discus\n  r[3] = n[1]\nexit"); r["atoms_before"] = value("r[3]")
 lib.dc_reset(); run("discus\n  r[3] = n[1]\nexit"); r["atoms_after_reset"] = value("r[3]")
 lib.dc_flush_output()
@@ -291,7 +304,7 @@ def capi(tmp_path_factory):
 
 
 def test_version_and_commands(capi):
-    assert capi["version"] == 8
+    assert capi["version"] == 9
     assert capi["run"] == 0
     assert capi["value"] == 42.0
 
@@ -421,6 +434,18 @@ def test_set_atom_types(capi):
     assert capi["set_types_bad"][0] == -1 and capi["set_types_bad"][1] < 0
     assert capi["set_types_bad_n"] == -1
     assert capi["types_unchanged"] == [0, 1, 1, 1]
+
+
+def test_symmetry(capi):
+    """dc_symmetry_count / dc_get_symmetry / dc_site_symmetry: DISCUS's
+    operations of Fm-3m (192 in the cell, 1 the identity) and its
+    "wyckoff" at (1, 1/2, 0), moved into the first cell: site 4b of
+    Fm-3m (multiplicity 4, m-3m, 48 operations)."""
+    assert capi["symm"] == [192, 0, True, True]
+    assert capi["symm_bad_n"] == -1
+    nw, info, point, pos, first, keeps = capi["site"]
+    assert nw == 48 and info == [4, 192, 32] and point == "m -3 m"
+    assert pos == [0.0, 0.5, 0.0] and first == 1 and keeps
 
 
 def test_neighbours(capi):
