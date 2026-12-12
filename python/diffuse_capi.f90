@@ -561,7 +561,7 @@ IF(ntypes < 1 .OR. natoms < 1 .OR. ncatoms < 1 .OR. MINVAL(icc) < 1) THEN
    ier_msg(1) = 'dc_set_crystal: empty crystal or bad cell counts'
    RETURN
 ENDIF
-IF(MINVAL(types) < 1 .OR. MAXVAL(types) > ntypes) THEN
+IF(MINVAL(types) < 0 .OR. MAXVAL(types) > ntypes) THEN   ! 0: a vacancy (VOID)
    ier_num = -6
    ier_typ = ER_APPL
    ier_msg(1) = 'dc_set_crystal: atom type out of range'
@@ -771,7 +771,7 @@ IF(ntypes < 1 .OR. nsites < 1 .OR. MINVAL(icc) < 1) THEN
    ier_msg(1) = 'dc_set_cell: no sites, or bad cell counts'
    RETURN
 ENDIF
-IF(MINVAL(types) < 1 .OR. MAXVAL(types) > ntypes) THEN
+IF(MINVAL(types) < 0 .OR. MAXVAL(types) > ntypes) THEN   ! 0: a vacancy (VOID)
    ier_num = -6
    ier_typ = ER_APPL
    ier_msg(1) = 'dc_set_cell: atom type out of range'

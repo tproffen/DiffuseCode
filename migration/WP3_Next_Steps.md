@@ -90,6 +90,28 @@ is finished.
   `r2d`, `vprod`, `project`, `find env` + `env[]`, `wyckoff` + `res[]`,
   gemmi's operations, ASE's reciprocal cell); notebook
   `python/examples/crystal_geometry.ipynb`, gallery `crystal_geometry.py`.
+* File I/O, `dc.io` (Dec 2026, no new C function): `dc.io.read(path,
+  format=, supercell=, **options)`, `dc.io.write(crystal, path, format=)`
+  and `dc.io.formats()` (a table of every format, how it is read and
+  written, what it keeps) in `python/diffuse/io.py`;
+  `dc.read_structure` is `dc.io.read` without options. New readers:
+  DISCUS's `import` for SHELX (`.ins`/`.res`, `names=`), RMCProfile
+  (`.rmc6f`/`.rmc7`/`.cssr`, `sort=True` for unit cells), LAMMPS dumps
+  (`names=`) and CrystalMaker (`format="cmaker"`), run on a copy and the
+  `.cell`/`.stru` it writes read; VASP and any ASE format (`format="ase"`)
+  through ASE; xyz: extended xyz through ASE, plain xyz with our own
+  reader (DISCUS names kept; `lattice=` or `box="auto"`). The xyz writer
+  writes extended xyz with names, B, occupancy, tensors, unit cell, cells
+  and space group, so it reads back as the same crystal; vacancies are
+  left out unless `vacancies=True`. An imported `Crystal` keeps its format
+  and options (`Crystal._read_as`) and is imported again when reloaded.
+  `make_crystal` now takes `"VOID"` as a vacancy (type 0, property 0;
+  `dc_set_crystal` accepts type 0) and `to_ase(vacancies=)` leaves them
+  out or writes them as `X`. `export(version=7)` writes `.rmc7` (DISCUS's
+  name for it). WP3's "done when" is checked: `Crystal.save()` writes the
+  same bytes as the `discus_suite` binary's `save` for all nine golden
+  structures. Tests: `tests/python/test_io.py`; notebook
+  `python/examples/file_formats.ipynb`, gallery `file_formats.py`.
 
 **Next, in this order** (details in the sections below):
 1. ~~`crystal_from_sites`~~ and its stage B (done): `dc.Structure`
@@ -98,8 +120,12 @@ is finished.
    `symmetry`); notebook `python/examples/asymmetric_unit_and_symmetry.ipynb`.
 2. ~~`cut()`, `replace()`, `remove()`, `thermal_displacements()`,
    `transform()`, `snapshot()`~~ (done), then the chem analysis (section 3).
-3. The option E pilot with benchmarks (section 2).
-4. WP4: single-crystal Fourier as the first vertical slice.
+3. ~~File I/O, `dc.io`~~ (done); next the DISCUS crystal-I/O bugs in the
+   table below (prep_anis, rotated tensors on save, CIF `original`, SHELX
+   export, old `.cell` fractions, the LAMMPS, CrystalMaker and VASP
+   import/export bugs).
+4. The option E pilot with benchmarks (section 2).
+5. WP4: single-crystal Fourier as the first vertical slice.
 
 **Watch out for:**
 * `Crystal.atoms()` is cached: calling it does not load that crystal into
@@ -133,6 +159,12 @@ is finished.
   Changing an atom's type must also change its tensor entry:
   `dc_set_atom_types` does it for isotropic types, DISCUS's `replace`
   does not.
+* `dc.io.read` for DISCUS's `import` formats copies the file to
+  `session().workdir / "import"`, runs `import`, and reads the one
+  `.cell`/`.stru` file it wrote; `Crystal.path` is the original file and
+  `Crystal._read_as` the format and options, so `_ensure_loaded` imports
+  it again. Crystals from xyz, VASP or ASE are made by `make_crystal`
+  (reloaded from their arrays); their `path` is only their label.
 * Each new feature gets a notebook in `python/examples/` that shows it
   (Thomas, Dec 2026), committed without outputs.
 * Every behaviour change is checked against DISCUS doing the same from a
@@ -161,7 +193,11 @@ Every direction is checked against DISCUS reading the same data from a file:
 identical arrays in round trips, and identical powder patterns, Fourier maps
 and PDFs. `Crystal.save()` (`.stru`, `.h5`) and `Crystal.export()` (CIF,
 SHELX, RMCProfile, VASP, Scatty) are in place, each tested by reading back
-what it writes (`tests/python/test_crystal_save_export.py`).
+what it writes (`tests/python/test_crystal_save_export.py`); `save()`
+writes the same bytes as the `discus_suite` binary. `dc.io` reads and
+writes every format in one place, including DISCUS's imports (SHELX,
+RMCProfile, LAMMPS, CrystalMaker), VASP, xyz and any ASE format
+(`tests/python/test_io.py`).
 
 ### DISCUS bugs found so far (crystal I/O)
 
@@ -185,6 +221,10 @@ test that documents the current behaviour.
 | **Fixed** (Dec 2026, `chem.f90`): `chem_set_neig` grew the correlation arrays but never the arrays of distance definitions (`alloc_chem_dist`: `chem_rmin`, `chem_rmax`, `chem_cang` ...), nor `chem_dir` | a second `set neig, dis` (or `number:2`) wrote past their end: heap corruption and a crash some commands later | `test_many_distance_neighbourhoods` |
 | **Fixed** (Dec 2026, `chem.f90`): `corr disp` with `dir, all` divided by the displacement projected on the other atom's instead of the whole displacement (and used 1 for the first atom) | perfectly correlated displacements gave 0.92 instead of 1; not the correlation coefficient the help describes | `test_displacement_correlations_exact`, `test_thermal_snapshot_matches_numpy` |
 | **Fixed** (Dec 2026, `metric.f90`): `project` (`do_proj`) computed the part of u along v as `v / (u·v) / (v·v)` instead of `v (u·v) / (v·v)` (the commented-out old loop had it right) | `res[1..3]` of `project` were wrong; the perpendicular part and the angle were right | `test_discus_project_parallel_part` |
+| `import lammps` writes the title line of the `.stru` file from an uninitialised variable | garbage in the title: `read stru` fails (error -89) | `test_read_lammps_triclinic_box` |
+| `import lammps` handles only triclinic boxes (`BOX BOUNDS xy xz yz`) | an orthogonal box leaves the lattice parameters unset | `test_read_lammps_orthogonal_box` |
+| `import cmaker` reads the lengths a, b, c twice and never the angles; a line it cannot read stops the program (no `iostat`) | angles 0: `read cell` refuses the cell (error -93); a malformed file ends the Python process | `test_read_cmaker` |
+| `export vasp` writes the VASP 4 layout, without the line of element symbols | ASE and VASP 5+ cannot tell the elements (ASE guesses them from the title line, which works for CuO by luck) | `test_vasp_export_read_back` |
 | DISCUS `replace` changes an atom's type but not its displacement-tensor entry (worked around: `dc_set_atom_types` sets it for isotropic types) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors` |
 
 `dc.make_crystal` works around the first one. The first two together mean:
