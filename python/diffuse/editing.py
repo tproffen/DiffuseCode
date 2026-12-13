@@ -381,11 +381,11 @@ def replace(self, old, new, fraction: float = 1.0, *, atoms=None, site: int | No
     following DISCUS's rules: an atom that becomes a vacancy loses the
     property NORMAL, one that stops being one gains it.
 
-    A replaced atom of an isotropic type gets that type's B as its
-    displacement tensor (DISCUS's ``replace`` alone leaves it the tensor of
-    the atom it replaced, which :meth:`adps` and
-    :meth:`thermal_displacements` use). An atom replaced by an
-    anisotropic type keeps its old tensor.
+    A replaced atom gets the displacement tensor of its new type (used by
+    :meth:`adps` and :meth:`thermal_displacements`): that type's B for an
+    isotropic type; for an anisotropic one the tensor of the type and the
+    atom's symmetry operation. A new type made by the replacement (without
+    ``b_iso``) takes B and U_ij of the type it replaces.
 
     Examples
     --------
@@ -435,16 +435,8 @@ def replace(self, old, new, fraction: float = 1.0, *, atoms=None, site: int | No
                 s._c.clear_error()
                 if not s._c.set_atom_types(types):
                     raise s._error("DISCUS refused the atom types", "")
-            before = s._c.atoms()[1].astype(np.int32)
+            # (DISCUS's replace gives each replaced atom its new type's tensor)
             s.run(f"discus\n  replace {old}, {new}, {where}, {fraction!r}\nexit\n")
-            # DISCUS's replace leaves each atom its old displacement tensor; set
-            # the replaced atoms again through the C interface, which gives an
-            # atom of an isotropic type that type's B
-            after = s._c.atoms()[1].astype(np.int32)
-            if np.any(after != before):
-                s._c.clear_error()
-                if not (s._c.set_atom_types(before) and s._c.set_atom_types(after)):
-                    raise s._error("DISCUS refused the atom types", "")
         return _edit(self, change, inplace=inplace, seed=seed)
 
     def change():

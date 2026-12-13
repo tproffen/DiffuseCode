@@ -627,6 +627,13 @@ local_full = nw_name
 call do_cap(local_name)       ! Capitalized, pure atom name
 call do_cap(local_full)       ! Capitalized, full atom name
 !
+!  A vacancy is always type 0, whatever B and occupancy the file gives it
+!  (older saves wrote vacancies with B = 1, which made them a new type 'VOID')
+if(nscat_start == 0 .and. local_full == 'VOID') then
+   is_type = 0
+   return
+endif
+!
 do_search: do i=nscat_start, nscat
    k = len_trim(at_lis(i))
    if(at_lis(i)(k:k)=='+' .or. at_lis(i)(k:k)=='-')  k = k - 2 ! Shorten name

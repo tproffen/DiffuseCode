@@ -368,13 +368,15 @@ def test_read_cell_default_clears_occupancy(dc, tmp_path):
     assert dc.session()._c.atom_types()[2][1] == 1.0
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "DISCUS bug: 'read cell ..., occupancy:clear' given explicitly keeps the "
-    "occupancies; do_readcell clears them only when the option is absent "
-    "(occupancy == 0 .and. .not. l_occ)"))
 def test_read_cell_explicit_clear_clears_occupancy(dc, tmp_path):
+    """'occupancy:clear' given explicitly clears the occupancies too (before
+    the fix in readcell_supercell only a missing option did), and 'keep'
+    keeps them."""
     f = tmp_path / "cu_half.cell"
     f.write_text(CU_HALF)
     dc.run_macro("discus\n  read\n    cell cu_half.cell, 2, 2, 2, occupancy:clear\nexit\n",
                  cwd=tmp_path)
     assert dc.session()._c.atom_types()[2][1] == 1.0
+    dc.run_macro("discus\n  read\n    cell cu_half.cell, 2, 2, 2, occupancy:keep\nexit\n",
+                 cwd=tmp_path)
+    assert dc.session()._c.atom_types()[2][1] == 0.5
