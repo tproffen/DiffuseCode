@@ -13,6 +13,7 @@ public update_biso
 public uij_to_xx
 public xx_to_cart
 public calc_prin
+public set_replaced_adps
 !
 !public calc_prin
 !
@@ -275,10 +276,10 @@ loop_atoms:do klist=1,nlist
    if(lsuccess) then
 !     cr_dw(itype) = (cr_anis_full(1,j) + cr_anis_full(2,j) + cr_anis_full(3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
       if(lanis) then
-      cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
+      if(cr_iscat(1,iatom) > 0) cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
    else
       if(abs(cr_dw(cr_iscat(1,iatom)) - (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi)>TOL) then
-      cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
+      if(cr_iscat(1,iatom) > 0) cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
       endif
    endif
       cycle loop_atoms
@@ -294,10 +295,10 @@ loop_atoms:do klist=1,nlist
 !zeit(4) = zeit(4) + ss
 !  cr_dw(itype) = (cr_anis_full(1,j) + cr_anis_full(2,j) + cr_anis_full(3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
    if(lanis) then
-      cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
+      if(cr_iscat(1,iatom) > 0) cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
    else
       if(abs(cr_dw(cr_iscat(1,iatom)) - (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi)>TOL) then
-      cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
+      if(cr_iscat(1,iatom) > 0) cr_dw(cr_iscat(1,iatom)) = (cr_prin(4,   1,j) + cr_prin(4,   2,j) + cr_prin(4,   3,j))/3.0_PREC_DP*8.0_PREC_DP*pi*pi
       endif
    endif
    if(ier_num/=0) then
@@ -517,6 +518,116 @@ call lookup_anis_3x3(lold, cr_nanis, cr_anis_full, cr_prin, uij, ucij, lcopy, ie
 cr_prin(:,:,ientry) = prin(:,:)
 !
 end subroutine lookup_anis_6_prin
+!
+!*******************************************************************************
+!
+subroutine set_replaced_adps(natom, changed)
+!-
+!  Atoms whose type was changed ('replace', or dc_set_atom_types) get the
+!  displacement tensor of their new type; before, they kept the tensor of
+!  the atom they replaced (used by 'ther', 'save', Fourier with anisotropic
+!  ADPs, and by prep_anis to set B again when the crystal is read back).
+!  For each changed atom (changed(i)) of type t > 0 and operation s:
+!  * an isotropic type (cr_anis(2:6,t) zero) gets the tensor of B(t);
+!  * an anisotropic type gets the tensor of an unchanged atom with the same
+!    type and operation, or else cr_anis(:,t) turned by operation s, as
+!    prep_anis does.
+!  Vacancies keep whatever tensor they had.
+!+
+!
+use crystal_mod
+use wyckoff_mod
+use errlist_mod
+use precision_mod
+!
+implicit none
+!
+integer,                     intent(in) :: natom
+logical, dimension(1:natom), intent(in) :: changed
+!
+real(kind=PREC_DP), parameter :: TOL = 1.0D-6
+integer :: i, t, isym, j, j1, nsym
+integer, dimension(:,:), allocatable :: adp_of   ! ADP type by atom type and operation
+integer, dimension(:)  , allocatable :: iso_of   ! ADP type of an isotropic atom type
+logical :: lsuccess
+real(kind=PREC_DP), dimension(3)   :: ar_inv
+real(kind=PREC_DP), dimension(3,3) :: uij, uij_new, xx, ucij
+real(kind=PREC_DP), dimension(4,3) :: prin_new
+!
+if(natom < 1) return
+if(.not. any(changed)) return
+ar_inv = 1.0_PREC_DP / cr_ar
+nsym = max(1, maxval(cr_iscat(2,1:natom)))
+allocate(adp_of(0:cr_nscat, 0:nsym))
+allocate(iso_of(0:cr_nscat))
+adp_of = 0
+iso_of = 0
+do i = 1, natom
+   if(changed(i)) cycle
+   t = cr_iscat(1,i)
+   if(t < 1 .or. t > cr_nscat) cycle
+   isym = max(0, cr_iscat(2,i))
+   if(adp_of(t, isym) == 0 .and. cr_iscat(3,i) > 0) adp_of(t, isym) = cr_iscat(3,i)
+enddo
+!
+loop_atoms: do i = 1, natom
+   if(.not. changed(i)) cycle loop_atoms
+   t = cr_iscat(1,i)
+   if(t < 1) cycle loop_atoms
+   isym = max(0, cr_iscat(2,i))
+   if(.not. anisotropic(t)) then              ! Isotropic: the tensor of B, any operation
+      if(iso_of(t) == 0) then
+         call lookup_anis(.TRUE., cr_nanis, cr_anis_full, cr_prin, cr_dw(t), cr_emat, cr_ar, &
+                          iso_of(t), lsuccess)
+         if(ier_num /= 0) exit loop_atoms
+      endif
+      cr_iscat(3,i) = iso_of(t)
+      cycle loop_atoms
+   endif
+   if(adp_of(t, isym) > 0) then               ! As an unchanged atom of this type and operation
+      cr_iscat(3,i) = adp_of(t, isym)
+      cycle loop_atoms
+   endif
+!  The type's tensor, turned by the atom's operation (as in prep_anis)
+   uij(1,1) = cr_anis(1,t)
+   uij(2,2) = cr_anis(2,t)
+   uij(3,3) = cr_anis(3,t)
+   uij(2,3) = cr_anis(4,t)
+   uij(3,2) = cr_anis(4,t)
+   uij(1,3) = cr_anis(5,t)
+   uij(3,1) = cr_anis(5,t)
+   uij(1,2) = cr_anis(6,t)
+   uij(2,1) = cr_anis(6,t)
+   call uij_to_xx(uij, cr_ar, xx)
+   call xx_to_cart(xx, cr_eimat, ucij)
+   call lookup_anis(.TRUE., cr_nanis, cr_anis_full, cr_prin, uij, ucij, .TRUE., j1, lsuccess)
+   if(ier_num /= 0) exit loop_atoms
+   j = j1
+   if(isym > 1) then
+      call anis_symm(spc_mat(1:3,1:3,isym), xx, cr_prin(:,:,j1), cr_emat, cr_eimat, ar_inv, &
+                     uij_new, prin_new)
+      if(ier_num /= 0) exit loop_atoms
+      call lookup_anis(.TRUE., cr_nanis, cr_anis_full, cr_prin, uij_new, ucij, .FALSE., j, lsuccess)
+      if(ier_num /= 0) exit loop_atoms
+      if(.not. lsuccess) cr_prin(:,:,j) = prin_new
+   endif
+   cr_iscat(3,i) = j
+   adp_of(t, isym) = j
+   cr_is_anis = .TRUE.
+enddo loop_atoms
+deallocate(adp_of, iso_of)
+!
+contains
+!
+logical function anisotropic(itype)
+integer, intent(in) :: itype
+anisotropic = .FALSE.
+if(.not. allocated(cr_anis)) return
+if(itype < lbound(cr_anis, 2) .or. itype > ubound(cr_anis, 2)) return
+anisotropic = maxval(abs(cr_anis(2:6, itype))) > TOL
+end function anisotropic
+!
+end subroutine set_replaced_adps
 !
 !*******************************************************************************
 !

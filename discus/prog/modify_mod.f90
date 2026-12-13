@@ -19,6 +19,7 @@ USE modify_func_mod
 USE molecule_mod 
 USE prop_para_mod 
 USE update_cr_dim_mod
+use prep_anis_mod, only: set_replaced_adps
 USE ber_params_mod
 USE errlist_mod 
 use build_name_mod
@@ -49,6 +50,7 @@ REAL(KIND=PREC_DP) :: uerte (maxw)
 REAL(KIND=PREC_DP) :: verte (maxw) 
 REAL(KIND=PREC_DP) :: werte (maxw) 
 REAL(kind=PREC_DP) :: prob 
+LOGICAL, DIMENSION(:), ALLOCATABLE :: changed ! Atoms whose type was changed
 !                                                                       
 !                                                                       
 CALL get_params (zeile, ianz, cpara, lpara, maxw, lp) 
@@ -139,6 +141,7 @@ ELSE
                cr_at_lis (cr_nscat) = cpara (2) (1:lpara(2))
 !DBG                   cr_dw(cr_nscat)     = cr_dw(nint(uerte(i)))         
                cr_dw (cr_nscat) = cr_dw(nint(uerte(1)))  ! Use old B-value
+               cr_anis(:, cr_nscat) = cr_anis(:, nint(uerte(1)))  ! and old U_ij
                cr_occ(cr_nscat) = 1.00D0
                CALL no_error 
                verte (i) = REAL(cr_nscat) 
@@ -175,6 +178,8 @@ ELSE
          RETURN 
       ENDIF 
 !                                                                       
+      ALLOCATE(changed(cr_natoms))
+      changed = .false.
       DO ja = 1, cr_natoms 
          IF (isite.eq. - 1) then 
             jsite = - 1 
@@ -186,6 +191,7 @@ ELSE
                (jsite.eq.isite.or.isite.eq. - 1) .and. & 
                 ran1 (idum) .le.prob                   )  then                                                        
                IF (check_select_status (ja, .true., cr_prop (ja),  cr_sel_prop) ) THEN
+                  changed(ja) = cr_iscat(1,ja) /= nint(verte(i))
                   cr_iscat (1,ja) = nint (verte (i) ) 
                   IF (nint (verte (i) ) .gt.0) then 
                      cr_prop (ja) = IBSET (cr_prop (ja), PROP_NORMAL) 
@@ -293,6 +299,9 @@ ELSE
       ENDIF 
       IF (ier_num.ne.0) return 
 !                                                                       
+      ALLOCATE(changed(cr_natoms))
+      changed = .false.
+      changed(ja) = cr_iscat(1,ja) /= is1 .or. ianz == 3   ! with a B, set the tensor again
       cr_iscat (1,ja) = is1 
       IF (cr_iscat (1,ja) .gt.0) then 
          cr_prop (ja) = IBSET (cr_prop (ja), PROP_NORMAL) 
@@ -304,6 +313,13 @@ ELSE
       ier_num = - 6 
       ier_typ = ER_COMM 
    ENDIF 
+!
+!  A replaced atom gets the displacement tensor of its new type (before, it
+!  kept the tensor of the atom it replaced)
+   IF(ALLOCATED(changed)) THEN
+      IF(ier_num == 0) CALL set_replaced_adps(cr_natoms, changed)
+      DEALLOCATE(changed)
+   ENDIF
 endIF 
 !                                                                       
 END SUBROUTINE do_replace                     

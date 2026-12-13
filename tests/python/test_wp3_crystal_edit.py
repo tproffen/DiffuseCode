@@ -108,17 +108,35 @@ def test_snapshot_of_a_crystal_with_vacancies(dc):
     assert c.atom_types()[0].tolist() == ["NI"]
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "DISCUS bug: reading a .stru file with vacancies sets the B of type 0 to 1 and gives "
-    "it a displacement tensor; the next save writes the vacancies with Biso 1, and reading "
-    "that file makes them a new atom type 'VOID' (types VOID, NI, NI, VOID). Storage "
-    "(snapshot) is not affected after the reduce_atoms fix. Remove this mark once fixed."))
 def test_vacancies_survive_stru_files(dc, tmp_path):
+    """Vacancies stay vacancies through repeated .stru file round trips.
+    Before the fix in prep_anis, reading a file with vacancies set B of
+    type 0 to 1; the next save wrote the vacancies with Biso 1, and reading
+    that file made them a new atom type 'VOID' (types VOID, NI, VOID)."""
     cr = dc.read_structure(NICKEL, supercell=3).remove([0, 1, 2])
     once = dc.read_structure(cr.save(tmp_path / "a.stru"))
+    once.composition()
+    assert dc.session()._c.atom_types()[1].tolist() == [0.0, 0.2]   # B of type 0 stays 0
     twice = dc.read_structure(once.save(tmp_path / "b.stru"))
     assert twice.composition(include_vacancies=True) == {"VOID": 3, "NI": 105}
     assert dc.session()._c.atom_types()[0].tolist() == ["VOID", "NI"]
+    assert (tmp_path / "b.stru").read_text() == (tmp_path / "a.stru").read_text()
+
+
+def test_vacancies_with_b_in_old_stru_files(dc, tmp_path):
+    """A 'VOID' atom in a .stru file is a vacancy (type 0) whatever its B
+    and occupancy, so files saved before the prep_anis fix (vacancies with
+    Biso 1) read back right too (atom_get_type)."""
+    cr = dc.read_structure(NICKEL, supercell=3).remove([0, 1, 2])
+    text = cr.save(tmp_path / "a.stru").read_text()
+    lines = [ln.replace("0.000000,       0,", "1.000000,       0,", 1)
+             if ln.startswith("VOID") else ln for ln in text.splitlines(keepends=True)]
+    assert sum("1.000000,       0," in ln for ln in lines if ln.startswith("VOID")) == 3
+    (tmp_path / "old.stru").write_text("".join(lines))
+    old = dc.read_structure(tmp_path / "old.stru")
+    assert old.composition(include_vacancies=True) == {"VOID": 3, "NI": 105}
+    assert dc.session()._c.atom_types()[0].tolist() == ["VOID", "NI"]
+    assert np.array_equal(old.positions(), cr.positions())
 
 
 def test_snapshot_keeps_properties_set_from_python(dc):
@@ -335,9 +353,9 @@ def test_replace_b_iso_in_calculations(dc):
 
 
 def test_replace_b_iso_tensors(dc):
-    """Replaced atoms get the new type's tensor (DISCUS's replace alone keeps
-    the old atom's tensor, dc_set_atom_types sets it), so adps(), thermal
-    displacements and a reload from DISCUS's memory follow the new B."""
+    """Replaced atoms get the new type's tensor (set by DISCUS's replace and
+    by dc_set_atom_types), so adps(), thermal displacements and a reload
+    from DISCUS's memory follow the new B."""
     pt = dc.read_structure(NICKEL, supercell=6).replace("NI", "PT", 0.5, seed=3, b_iso=0.45)
     names = pt.atoms()[0]
     u = pt.adps()
@@ -350,6 +368,58 @@ def test_replace_b_iso_tensors(dc):
         np.testing.assert_allclose((du[names == name] ** 2).mean(), b / (8 * np.pi ** 2), rtol=0.1)
     shell = dc.read_structure(NICKEL, supercell=3).replace(None, "AU", atoms=[0, 1, 2], b_iso=0.8)
     np.testing.assert_allclose(shell.adps()[:3, :3], 0.8 / (8 * np.pi ** 2), rtol=1e-6)
+
+
+def _atom_tensors(dc):
+    uij, _prin, index = dc.session()._c.adps()
+    return uij[index - 1]
+
+
+def test_discus_replace_sets_tensors(dc):
+    """Fixed DISCUS bug (do_replace, set_replaced_adps): 'replace' changed an
+    atom's type but left it the displacement tensor of the atom it replaced.
+    Plain macros, no Python work-around: single atoms with a new B, and
+    replacement by name into an existing type."""
+    f = 8 * np.pi ** 2
+    dc.read_structure(NICKEL, supercell=3)
+    s = dc.session()
+    s.run("discus\n  replace 1, AU, 0.8\nexit\n")
+    u = _atom_tensors(dc)
+    np.testing.assert_allclose(u[0, :3] * f, 0.8, rtol=1e-6)
+    np.testing.assert_allclose(u[1:, :3] * f, 0.2, rtol=1e-6)
+    s.seed(3)
+    s.run("discus\n  replace NI, AU, all, 0.3\nexit\n")
+    types, u = s._c.atoms()[1], _atom_tensors(dc)
+    assert 10 < np.count_nonzero(types == 2) < 100
+    np.testing.assert_allclose(u[types == 2, :3] * f, 0.8, rtol=1e-6)
+    np.testing.assert_allclose(u[types == 1, :3] * f, 0.2, rtol=1e-6)
+    np.testing.assert_allclose(u[:, 3:], 0, atol=1e-12)
+    s.current_crystal = None
+
+
+def test_discus_replace_anisotropic_tensors(dc, tmp_path):
+    """Replaced atoms of an anisotropic type get that type's tensor, turned by
+    their own symmetry operation; a new type made by 'replace' takes B and
+    U_ij of the type it replaces (the rotated O tensors of anatase stay)."""
+    from test_wp3_adp_molecules import ANATASE_ANIS, U_TI
+    f = tmp_path / "anatase_anis.cell"
+    f.write_text(ANATASE_ANIS)
+    s = dc.session()
+    dc.read_structure(f, supercell=(4, 4, 2))
+    types0, u0 = s._c.atoms()[1], _atom_tensors(dc)
+    assert len(np.unique(np.round(u0[types0 == 2], 6), axis=0)) == 2   # rotated O tensors
+    s.run("discus\n  replace O, S, all, 1.0\nexit\n")
+    np.testing.assert_allclose(_atom_tensors(dc), u0, atol=1e-9)
+    assert s._c.atom_types()[0].tolist() == ["VOID", "TI", "O", "S"]
+    dc.read_structure(f, supercell=(4, 4, 2))
+    s.seed(5)
+    s.run("discus\n  replace O, TI, all, 0.5\nexit\n")
+    types, u = s._c.atoms()[1], _atom_tensors(dc)
+    now_ti = (types0 == 2) & (types == 1)
+    assert 50 < np.count_nonzero(now_ti) < 200
+    np.testing.assert_allclose(u[now_ti], np.broadcast_to(U_TI, u[now_ti].shape), atol=1e-9)
+    np.testing.assert_allclose(u[types == 2], u0[types == 2], atol=1e-12)
+    s.current_crystal = None
 
 
 def test_replace_selected_atoms(dc):

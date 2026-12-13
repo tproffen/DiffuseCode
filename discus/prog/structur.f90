@@ -643,8 +643,9 @@ ENDDO
 !
 !     ---------- Apply occupancy
 !
-IF(occupancy == 0 .and. .NOT.l_occ) THEN     ! Clear occupancies on read cell
-   if(any(cr_occ<1.0_PREC_DP)) then
+IF(occupancy == 0) THEN     ! Clear occupancies on read cell
+!  (also when 'occupancy:clear' is given explicitly; warn only for the default)
+   if(.not.l_occ .and. any(cr_occ<1.0_PREC_DP)) then
       ier_num = 8
       ier_typ = ER_APPL
       ier_msg(1) = 'By default occupancies have been set to 1'

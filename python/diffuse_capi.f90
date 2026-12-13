@@ -1210,22 +1210,20 @@ FUNCTION capi_set_atom_types(n, types) BIND(C, NAME='dc_set_atom_types') RESULT(
 !  an atom that stops being one gains it. Returns 0, or -1 (error
 !  recorded) for a wrong n or type; then nothing changed.
 !
-!  An atom that changes to an isotropic type (no anisotropic U for the
-!  type) also gets the displacement tensor of that type's B: DISCUS keeps
-!  a tensor per atom (cr_iscat(3,:)), and a replaced atom would otherwise
-!  keep the tensor of the atom it replaced (used by 'ther', and by prep_anis
-!  to set B again when the crystal is read back from internal storage).
+!  An atom that changes type gets the displacement tensor of its new type,
+!  as after 'replace' (set_replaced_adps in discus_prep_anis.f90): the
+!  type's B for an isotropic type, the tensor of the type and the atom's
+!  symmetry operation for an anisotropic one.
 !
-USE crystal_mod,   ONLY: cr_natoms, cr_nscat, cr_iscat, cr_prop, cr_dw, cr_anis, &
-                         cr_nanis, cr_anis_full, cr_prin, cr_emat, cr_ar
-USE prep_anis_mod, ONLY: lookup_anis
+USE crystal_mod,   ONLY: cr_natoms, cr_nscat, cr_iscat, cr_prop
+USE prep_anis_mod, ONLY: set_replaced_adps
 USE prop_para_mod, ONLY: PROP_NORMAL
 USE errlist_mod,   ONLY: ier_num, ier_typ, ier_msg, ER_APPL
 INTEGER(C_INT64_T),               VALUE      :: n
 INTEGER(C_INT),     DIMENSION(n), INTENT(IN) :: types
 INTEGER(C_INT) :: ok
-INTEGER :: i, t, ientry
-LOGICAL :: lsuccess
+INTEGER :: i, t
+LOGICAL, DIMENSION(:), ALLOCATABLE :: changed
 !
 ok = -1
 IF(n /= cr_natoms) THEN
@@ -1244,37 +1242,25 @@ IF(n > 0) THEN
       RETURN
    ENDIF
 ENDIF
+ALLOCATE(changed(MAX(1, cr_natoms)))
+changed = .FALSE.
 DO i = 1, cr_natoms
    t = types(i)
    IF(t == cr_iscat(1, i)) CYCLE
+   changed(i) = .TRUE.
    cr_iscat(1, i) = t
    IF(t > 0) THEN
       cr_prop(i) = IBSET(cr_prop(i), PROP_NORMAL)
-      IF(.NOT. anisotropic(t)) THEN
-         CALL lookup_anis(.TRUE., cr_nanis, cr_anis_full, cr_prin, cr_dw(t), cr_emat, cr_ar, &
-                          ientry, lsuccess)
-         IF(ier_num /= 0) THEN
-            CALL errlist_discus
-            RETURN
-         ENDIF
-         cr_iscat(2, i) = 1
-         cr_iscat(3, i) = ientry
-      ENDIF
    ELSE
       cr_prop(i) = IBCLR(cr_prop(i), PROP_NORMAL)
    ENDIF
 ENDDO
+CALL set_replaced_adps(cr_natoms, changed(1:cr_natoms))
+IF(ier_num /= 0) THEN
+   CALL errlist_discus
+   RETURN
+ENDIF
 ok = 0
-!
-CONTAINS
-!
-LOGICAL FUNCTION anisotropic(itype)
-INTEGER, INTENT(IN) :: itype
-anisotropic = .FALSE.
-IF(.NOT. ALLOCATED(cr_anis)) RETURN
-IF(itype < LBOUND(cr_anis, 2) .OR. itype > UBOUND(cr_anis, 2)) RETURN
-anisotropic = MAXVAL(ABS(cr_anis(2:6, itype))) > 1.0D-6
-END FUNCTION anisotropic
 !
 END FUNCTION capi_set_atom_types
 !
