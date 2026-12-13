@@ -2056,11 +2056,11 @@ property selection. With <code class="docutils literal notranslate"><span class=
 NumPy’s generator (seeded with <code class="docutils literal notranslate"><span class="pre">seed</span></code>) and set through the C interface,
 following DISCUS’s rules: an atom that becomes a vacancy loses the
 property NORMAL, one that stops being one gains it.</p>
-<p>A replaced atom of an isotropic type gets that type’s B as its
-displacement tensor (DISCUS’s <code class="docutils literal notranslate"><span class="pre">replace</span></code> alone leaves it the tensor of
-the atom it replaced, which <a class="reference internal" href="#diffuse.Crystal.adps" title="diffuse.Crystal.adps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adps()</span></code></a> and
-<a class="reference internal" href="#diffuse.Crystal.thermal_displacements" title="diffuse.Crystal.thermal_displacements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">thermal_displacements()</span></code></a> use). An atom replaced by an
-anisotropic type keeps its old tensor.</p>
+<p>A replaced atom gets the displacement tensor of its new type (used by
+<a class="reference internal" href="#diffuse.Crystal.adps" title="diffuse.Crystal.adps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adps()</span></code></a> and <a class="reference internal" href="#diffuse.Crystal.thermal_displacements" title="diffuse.Crystal.thermal_displacements"><code class="xref py py-meth docutils literal notranslate"><span class="pre">thermal_displacements()</span></code></a>): that type’s B for an
+isotropic type; for an anisotropic one the tensor of the type and the
+atom’s symmetry operation. A new type made by the replacement (without
+<code class="docutils literal notranslate"><span class="pre">b_iso</span></code>) takes B and U_ij of the type it replaces.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">alloy</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"NI"</span><span class="p">,</span> <span class="s2">"CU"</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doped</span> <span class="o">=</span> <span class="n">cr</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"NI"</span><span class="p">,</span> <span class="s2">"PT"</span><span class="p">,</span> <span class="n">atoms</span><span class="o">=</span><span class="n">cr</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">present</span><span class="o">=</span><span class="s2">"external"</span><span class="p">))</span>

@@ -130,9 +130,9 @@ is finished.
 * `Crystal.atoms()` is cached: calling it does not load that crystal into
   DISCUS again. Before a raw `run_macro` on a crystal, call a method that
   loads it (any analysis or editing method), as the chem tests do.
-* The open DISCUS bugs in the table below (crystal I/O). The nine I/O
-  bugs found up to Dec 2026 are fixed; still open: `occupancy:clear`,
-  vacancies in `.stru` files after two round trips, `replace` and tensors.
+* The DISCUS crystal-I/O bugs in the table below are all fixed (Dec 2026),
+  including `occupancy:clear`, vacancies in `.stru` files and `replace`
+  with displacement tensors.
 * `dc.session()._c` (the C interface) acts on whatever crystal DISCUS holds
   *now*; a `Crystal` method may load another crystal first. In tests, read
   what you need right after loading.
@@ -210,8 +210,8 @@ ones keep their test, which now checks the right behaviour.
 | **Fixed** (Dec 2026, `discus_plot_export.f90`): `export cif` with `spcgr:original` listed the whole unit cell with the space group's operations; it now lists the asymmetric unit (atoms of operation 1, first unit cell) | readers (DISCUS, gemmi) generate 80 atoms for anatase instead of 12 | `test_export_cif_original_space_group` |
 | **Fixed** (Dec 2026, `discus_export.f90`): `export shelx` wrote the whole unit cell with LATT/SYMM; it now writes the asymmetric unit (the 0.5 occupancies are SHELX's site factors, right for the asymmetric unit) | re-imported CuO has 32 atoms instead of 8 | `test_shelx_export_import_round_trip` |
 | **Fixed** (Dec 2026, `atom_line.f90`): `.cell` files in the old format read fractions such as 1/3 as 1. (list-directed input stops at `/`); a value that is not a plain number now goes through the expression evaluator | silently wrong positions | `test_cell_legacy_format_reads_fractions` |
-| `read cell ..., occupancy:clear` given explicitly keeps the occupancies (only a missing option clears them) | partial occupancies survive although clearing was asked for | `test_read_cell_explicit_clear_clears_occupancy` |
-| `read stru` of a `.stru` with vacancies sets B of type 0 to 1 and gives it a tensor; saved again and read, the vacancies become a new atom type `VOID` | vacancies turn into atoms named VOID after two file round trips | `test_vacancies_survive_stru_files` |
+| **Fixed** (Dec 2026, `structur.f90`, `readcell_supercell`): `read cell ..., occupancy:clear` given explicitly kept the occupancies (only a missing option cleared them); now both clear, the warning stays for the default only | partial occupancies survive although clearing was asked for | `test_read_cell_explicit_clear_clears_occupancy` |
+| **Fixed** (Dec 2026, `discus_prep_anis.f90`, `atom_line.f90`): `read stru` of a `.stru` with vacancies set B of type 0 to 1 (`prep_anis` set B of every atom's type from its tensor, vacancies included); saved again and read, the vacancies became a new atom type `VOID`. `prep_anis` no longer changes B of type 0, and `atom_get_type` reads an atom named `VOID` as a vacancy whatever its B (older files) | vacancies turn into atoms named VOID after two file round trips | `test_vacancies_survive_stru_files`, `test_vacancies_with_b_in_old_stru_files` |
 | **Fixed** (Dec 2026, `discus_reduce.f90`): `reduce_atoms` treated vacancies as atoms named VOID with B and occupancy of type 0 | after reading a crystal back from internal storage (or a file), the next save/read made vacancies a real atom type | `test_snapshot_of_a_crystal_with_vacancies` |
 | **Fixed** (Dec 2026, `transfrm.f90`): `tran` made the crystal P1 but kept each atom's symmetry-operation number (`cr_iscat(2,:)`) | a transformed crystal could not be read back from internal storage (`prep_anis`: singular matrix or "Uij do not comply with Wyckoff symmetry") | `test_transform_loads_again_with_the_same_powder_pattern` |
 | **Fixed** (Dec 2026, `do_find_mod.f90`): `do_find_env` sorted the neighbour list (`atom_env`, `atom_pos`, `atom_dis`) by distance but left `res[]` (the distances) in the old order | every caller reading `res_para(k)` with `atom_env(k)` paired a neighbour with another neighbour's distance: `chem blen` mixed up the atom-type pairs (wrong means and counts per pair; the total was right) | `test_bond_lengths_match_chem_blen` |
@@ -224,7 +224,7 @@ ones keep their test, which now checks the right behaviour.
 | **Fixed** (Dec 2026): `import lammps` handled only triclinic boxes (`BOX BOUNDS xy xz yz`) | an orthogonal box leaves the lattice parameters unset | `test_read_lammps_orthogonal_box` |
 | **Fixed** (Dec 2026): `import cmaker` read the lengths a, b, c twice and never the angles; a line it cannot read stops the program (no `iostat`) | angles 0: `read cell` refuses the cell (error -93); a malformed file ends the Python process | `test_read_cmaker` |
 | **Fixed** (Dec 2026, `discus_export.f90`): `export vasp` wrote the VASP 4 layout, without the line of element symbols, and atoms of several types with one name out of the order of the counts | ASE and VASP 5+ cannot tell the elements (ASE guesses them from the title line, which works for CuO by luck) | `test_vasp_export_read_back` |
-| DISCUS `replace` changes an atom's type but not its displacement-tensor entry (worked around: `dc_set_atom_types` sets it for isotropic types) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors` |
+| **Fixed** (Dec 2026, `modify_mod.f90`, new `set_replaced_adps` in `discus_prep_anis.f90`): DISCUS `replace` changed an atom's type but not its displacement-tensor entry. A replaced atom now gets its new type's tensor: B for an isotropic type; for an anisotropic one the tensor of an unchanged atom with the same type and operation, or the type's U_ij turned by the atom's operation. A type made by `replace NI, PT, all, ...` takes U_ij as well as B of the old type. `dc_set_atom_types` uses the same routine (no work-around in Python any more) | a replaced atom kept the old atom's tensor: wrong `adps()` and `ther`, and B reset on reading back | `test_replace_b_iso_tensors`, `test_discus_replace_sets_tensors`, `test_discus_replace_anisotropic_tensors` |
 
 Since the fixes to `prep_anis` and `save` (Dec 2026), saved `.stru` files
 with anisotropic supercells and symmetry-rotated tensors read back exactly;

@@ -636,9 +636,9 @@ fractions, LAMMPS, CrystalMaker and VASP; bug table below).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Crystal.atoms()</span></code> is cached: calling it does not load that crystal into
 DISCUS again. Before a raw <code class="docutils literal notranslate"><span class="pre">run_macro</span></code> on a crystal, call a method that
 loads it (any analysis or editing method), as the chem tests do.</p></li>
-<li><p>The open DISCUS bugs in the table below (crystal I/O). The nine I/O
-bugs found up to Dec 2026 are fixed; still open: <code class="docutils literal notranslate"><span class="pre">occupancy:clear</span></code>,
-vacancies in <code class="docutils literal notranslate"><span class="pre">.stru</span></code> files after two round trips, <code class="docutils literal notranslate"><span class="pre">replace</span></code> and tensors.</p></li>
+<li><p>The DISCUS crystal-I/O bugs in the table below are all fixed (Dec 2026),
+including <code class="docutils literal notranslate"><span class="pre">occupancy:clear</span></code>, vacancies in <code class="docutils literal notranslate"><span class="pre">.stru</span></code> files and <code class="docutils literal notranslate"><span class="pre">replace</span></code>
+with displacement tensors.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dc.session()._c</span></code> (the C interface) acts on whatever crystal DISCUS holds
 <em>now</em>; a <code class="docutils literal notranslate"><span class="pre">Crystal</span></code> method may load another crystal first. In tests, read
 what you need right after loading.</p></li>
@@ -757,13 +757,13 @@ ones keep their test, which now checks the right behaviour.</p>
 <td><p>silently wrong positions</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_cell_legacy_format_reads_fractions</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span> <span class="pre">...,</span> <span class="pre">occupancy:clear</span></code> given explicitly keeps the occupancies (only a missing option clears them)</p></td>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">structur.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">readcell_supercell</span></code>): <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">cell</span> <span class="pre">...,</span> <span class="pre">occupancy:clear</span></code> given explicitly kept the occupancies (only a missing option cleared them); now both clear, the warning stays for the default only</p></td>
 <td><p>partial occupancies survive although clearing was asked for</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_read_cell_explicit_clear_clears_occupancy</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> of a <code class="docutils literal notranslate"><span class="pre">.stru</span></code> with vacancies sets B of type 0 to 1 and gives it a tensor; saved again and read, the vacancies become a new atom type <code class="docutils literal notranslate"><span class="pre">VOID</span></code></p></td>
+<tr class="row-even"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_prep_anis.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">atom_line.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">read</span> <span class="pre">stru</span></code> of a <code class="docutils literal notranslate"><span class="pre">.stru</span></code> with vacancies set B of type 0 to 1 (<code class="docutils literal notranslate"><span class="pre">prep_anis</span></code> set B of every atom’s type from its tensor, vacancies included); saved again and read, the vacancies became a new atom type <code class="docutils literal notranslate"><span class="pre">VOID</span></code>. <code class="docutils literal notranslate"><span class="pre">prep_anis</span></code> no longer changes B of type 0, and <code class="docutils literal notranslate"><span class="pre">atom_get_type</span></code> reads an atom named <code class="docutils literal notranslate"><span class="pre">VOID</span></code> as a vacancy whatever its B (older files)</p></td>
 <td><p>vacancies turn into atoms named VOID after two file round trips</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">test_vacancies_survive_stru_files</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_vacancies_survive_stru_files</span></code>, <code class="docutils literal notranslate"><span class="pre">test_vacancies_with_b_in_old_stru_files</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">discus_reduce.f90</span></code>): <code class="docutils literal notranslate"><span class="pre">reduce_atoms</span></code> treated vacancies as atoms named VOID with B and occupancy of type 0</p></td>
 <td><p>after reading a crystal back from internal storage (or a file), the next save/read made vacancies a real atom type</p></td>
@@ -813,9 +813,9 @@ ones keep their test, which now checks the right behaviour.</p>
 <td><p>ASE and VASP 5+ cannot tell the elements (ASE guesses them from the title line, which works for CuO by luck)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_vasp_export_read_back</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>DISCUS <code class="docutils literal notranslate"><span class="pre">replace</span></code> changes an atom’s type but not its displacement-tensor entry (worked around: <code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code> sets it for isotropic types)</p></td>
+<tr class="row-odd"><td><p><strong>Fixed</strong> (Dec 2026, <code class="docutils literal notranslate"><span class="pre">modify_mod.f90</span></code>, new <code class="docutils literal notranslate"><span class="pre">set_replaced_adps</span></code> in <code class="docutils literal notranslate"><span class="pre">discus_prep_anis.f90</span></code>): DISCUS <code class="docutils literal notranslate"><span class="pre">replace</span></code> changed an atom’s type but not its displacement-tensor entry. A replaced atom now gets its new type’s tensor: B for an isotropic type; for an anisotropic one the tensor of an unchanged atom with the same type and operation, or the type’s U_ij turned by the atom’s operation. A type made by <code class="docutils literal notranslate"><span class="pre">replace</span> <span class="pre">NI,</span> <span class="pre">PT,</span> <span class="pre">all,</span> <span class="pre">...</span></code> takes U_ij as well as B of the old type. <code class="docutils literal notranslate"><span class="pre">dc_set_atom_types</span></code> uses the same routine (no work-around in Python any more)</p></td>
 <td><p>a replaced atom kept the old atom’s tensor: wrong <code class="docutils literal notranslate"><span class="pre">adps()</span></code> and <code class="docutils literal notranslate"><span class="pre">ther</span></code>, and B reset on reading back</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">test_replace_b_iso_tensors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_replace_b_iso_tensors</span></code>, <code class="docutils literal notranslate"><span class="pre">test_discus_replace_sets_tensors</span></code>, <code class="docutils literal notranslate"><span class="pre">test_discus_replace_anisotropic_tensors</span></code></p></td>
 </tr>
 </tbody>
 </table>
