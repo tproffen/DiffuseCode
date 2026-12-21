@@ -11,11 +11,12 @@
 >   fewer macro runs per REFINE fit, and opt-in `points:2` derivatives. See
 >   [refine/CHANGES.md](refine/CHANGES.md).
 >
-> It also carries a 1-line fix in `discus/prog/CMakeLists.txt` for `discus/prog/hdf_write.f90`
-> removed in upstream `de3fae9`. Only `perf/refine` #9 (`hdferr = 0` in
-> `lib_f90/hdf_write.f90`) is partially in upstream `master` (`ec310c1` fixed
-> `gen_hdf5_write`; `gen_hdf5_nexus_scattering` is still pending). Full list and upstream
-> status: [FORK_CHANGES.md](FORK_CHANGES.md).
+> It also carries two small upstream build fixes: commenting out `discus/prog/hdf_write.f90`
+> in `discus/prog/CMakeLists.txt` (removed in upstream `de3fae9`), and removing 10 trailing
+> commas in `lib_f90/element_data_mod.f90` (`per_ea1`–`per_eb5`, introduced in upstream
+> `e92f953`). Only `perf/refine` #9 (`hdferr = 0` in `lib_f90/hdf_write.f90`) is partially in
+> upstream `master` (`ec310c1` fixed `gen_hdf5_write`; `gen_hdf5_nexus_scattering` is still
+> pending). Full list and upstream status: [FORK_CHANGES.md](FORK_CHANGES.md).
 
 Diffuse program collection
 ================================================================

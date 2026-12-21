@@ -10,11 +10,13 @@ refinement—developed on separate branches and merged into `master`.
 | [`perf/refine`](https://github.com/jmsweng/DiffuseCode/tree/perf/refine) | REFINE, RMC, KUPLOT, HDF5 output | [refine/CHANGES.md](refine/CHANGES.md) | [19a214a…perf/refine](https://github.com/jmsweng/DiffuseCode/compare/19a214a...perf/refine) |
 
 `master` is synced with `tproffen/DiffuseCode:master` at `e92f953` (19 Dec 2026) and
-includes a 1-line fix in `discus/prog/CMakeLists.txt` commenting out
-`discus/prog/hdf_write.f90` after upstream commit `de3fae9` removed it (matching upstream's
-`claude-python-app` commit `413e10a`). Code commits on both feature branches are untouched;
-`perf/gemm-fourier` is based on `19a214a` (6.23.01) and `perf/refine` is based on `6fd5f33`
-(28 Oct 2026). The two branches modify disjoint source files (only `README.md` overlapped).
+includes two small upstream build fixes: commenting out `discus/prog/hdf_write.f90` in
+`discus/prog/CMakeLists.txt` after upstream commit `de3fae9` removed it (matching upstream's
+`claude-python-app` commit `413e10a`), and removing 10 trailing commas in
+`lib_f90/element_data_mod.f90` (`per_ea1`–`per_eb5`, introduced in upstream `e92f953`). Code
+commits on both feature branches are untouched; `perf/gemm-fourier` is based on `19a214a`
+(6.23.01) and `perf/refine` is based on `6fd5f33` (28 Oct 2026). The two branches modify
+disjoint source files (only `README.md` overlapped).
 
 ## 1. 3D diffuse scattering and 3D-ΔPDF (`perf/gemm-fourier`)
 
