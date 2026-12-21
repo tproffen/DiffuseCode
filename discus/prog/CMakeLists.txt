@@ -85,7 +85,8 @@ set( LIBS lib_f90 lib_f90c kuplot_all ${DIFFUSE_LIBS})
   if (DEFINED ENV{HDF5_INC_DIR})
     include_directories($ENV{HDF5_INC_DIR})
   endif ()
-  set (SOURCES_ALL ${SOURCES_ALL} hdf_write.f90)
+#  hdf_write.f90 moved to lib_f90 (built there), see commit de3fae9
+#  set (SOURCES_ALL ${SOURCES_ALL} hdf_write.f90)
   message (DISCUS " HDF5 is ON  ${DIFFUSE_HDF5} ")
 #else (DIFFUSE_HDF5)
 #  set (SOURCES_ALL ${SOURCES_ALL} hdf_write_no.f90)
@@ -105,6 +106,12 @@ else (NEXUS_FOUND)
   set (LIBS_OPT )
 
 endif (NEXUS_FOUND)
+
+# BLAS based Fourier kernel ?
+
+if (DISCUS_BLAS)
+  set (SOURCES_ALL ${SOURCES_ALL} four_strucf_gemm_mod.f90 four_blas_threads.c)
+endif (DISCUS_BLAS)
 
 # OpenMP ?
 

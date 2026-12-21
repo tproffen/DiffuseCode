@@ -407,6 +407,7 @@ character(len=PREC_STRING)             :: grp_name
 character(len=PREC_STRING)             :: attr_name
 !
 !
+hdferr = 0
 if(.not. hdf5_get_state()) then
    call H5open_f(hdferr)                                     ! Open access to HDF5 stream
    call hdf5_set_state
