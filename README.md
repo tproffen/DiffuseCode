@@ -1,10 +1,8 @@
-> **This fork (`jmsweng/DiffuseCode`, branch `perf/gemm-fourier`)** adds faster
-> 3D diffuse scattering and 3D-ΔPDF calculations in DISCUS (up to ~15× on one
-> thread) and fixes a NUFFT bug that gave wrong intensities on many grids.
-> Each fix is in its own commit (the GEMM kernel in three), so every change can be
-> reviewed on its own.
-> See **[discus/benchmarks/CHANGES.md](discus/benchmarks/CHANGES.md)** for the
-> changes, their commits, validation and timing benchmarks. The original project is
+> **Fork note (`jmsweng/DiffuseCode`, branch `perf/gemm-fourier`):** This branch speeds up
+> 3D diffuse scattering and 3D-ΔPDF calculations in DISCUS (up to ~15× on one thread with
+> `-DDISCUS_BLAS=ON`) and fixes a NUFFT coordinate-scaling bug that produced wrong
+> intensities on many grids. See [discus/benchmarks/CHANGES.md](discus/benchmarks/CHANGES.md)
+> for details, benchmarks, and test results. Upstream repository:
 > [tproffen/DiffuseCode](https://github.com/tproffen/DiffuseCode).
 
 Diffuse program collection
