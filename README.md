@@ -1,11 +1,8 @@
-> **This fork (`jmsweng/DiffuseCode`, branch `perf/refine`)** fixes six bugs in
-> structure refinement (REFINE, RMC, KUPLOT, HDF5 output) and makes REFINE need
-> fewer runs of the user macro, which dominate the cost of a real refinement.
-> Each fix and each speed-up is in its own commit on top of upstream `master`, so
-> they can be reviewed and merged one at a time.
-> See **[refine/CHANGES.md](refine/CHANGES.md)** for the changes, their commits,
-> validation and macro-run counts. The original project is
-> [tproffen/DiffuseCode](https://github.com/tproffen/DiffuseCode).
+> **Fork note (`jmsweng/DiffuseCode`, branch `perf/refine`):** This branch fixes six bugs
+> in structure refinement (REFINE, RMC, KUPLOT, and HDF5 output, including MPI), reduces the
+> number of macro runs per REFINE fit, and adds an opt-in `points:2` derivative mode. See
+> [refine/CHANGES.md](refine/CHANGES.md) for details, validation, and run counts. Upstream
+> repository: [tproffen/DiffuseCode](https://github.com/tproffen/DiffuseCode).
 
 Diffuse program collection
 ================================================================
