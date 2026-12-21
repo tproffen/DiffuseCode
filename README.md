@@ -1,25 +1,21 @@
-> **This fork (`jmsweng/DiffuseCode`)** adds two sets of changes to DiffuseCode,
-> both merged into `master` and synced with
-> [tproffen/DiffuseCode](https://github.com/tproffen/DiffuseCode) `master` (`54753e1`).
+> **Fork note (`jmsweng/DiffuseCode`):** This fork is synced with
+> [tproffen/DiffuseCode](https://github.com/tproffen/DiffuseCode) `master` (`e92f953`) and
+> merges two sets of changes into `master`:
 >
-> - **[`perf/gemm-fourier`](https://github.com/jmsweng/DiffuseCode/tree/perf/gemm-fourier)**:
+> - **[`perf/gemm-fourier`](https://github.com/jmsweng/DiffuseCode/tree/perf/gemm-fourier):**
 >   faster 3D diffuse scattering and 3D-ΔPDF in DISCUS (up to ~15× on one thread with
->   `-DDISCUS_BLAS=ON`), a fix for a NUFFT bug that gave wrong intensities on many grids,
->   and a full-volume regression suite. Details: [discus/benchmarks/CHANGES.md](discus/benchmarks/CHANGES.md).
-> - **[`perf/refine`](https://github.com/jmsweng/DiffuseCode/tree/perf/refine)**: six bug
->   fixes in structure refinement (REFINE, RMC, KUPLOT, HDF5 output, including MPI) and
->   fewer macro runs per REFINE fit. Details: [refine/CHANGES.md](refine/CHANGES.md).
+>   `-DDISCUS_BLAS=ON`), a fix for the NUFFT coordinate-scaling bug, and a full-volume
+>   regression suite. See [discus/benchmarks/CHANGES.md](discus/benchmarks/CHANGES.md).
+> - **[`perf/refine`](https://github.com/jmsweng/DiffuseCode/tree/perf/refine):** six bug
+>   fixes in structure refinement (REFINE, RMC, KUPLOT, and HDF5 output, including MPI),
+>   fewer macro runs per REFINE fit, and opt-in `points:2` derivatives. See
+>   [refine/CHANGES.md](refine/CHANGES.md).
 >
-> **Upstream sync status:** `master` is synced with `tproffen/DiffuseCode:master` (`54753e1`)
-> so it can be merged cleanly (including a 1-line `discus/prog/CMakeLists.txt` build fix
-> for `discus/prog/hdf_write.f90` removed by upstream `de3fae9`). Of the fork's changes,
-> only `perf/refine` #9 (`hdferr = 0` in `lib_f90/hdf_write.f90`) has been partially
-> merged into upstream `master` (`ec310c1` fixed `gen_hdf5_write`;
-> `gen_hdf5_nexus_scattering` is still pending). All other items on `perf/gemm-fourier`
-> and `perf/refine` are not yet in upstream `master`.
->
-> Both feature branches are kept as they were, so every change can be seen there commit by commit.
-> **List of all changes and upstream status: [FORK_CHANGES.md](FORK_CHANGES.md).**
+> It also carries a 1-line fix in `discus/prog/CMakeLists.txt` for `discus/prog/hdf_write.f90`
+> removed in upstream `de3fae9`. Only `perf/refine` #9 (`hdferr = 0` in
+> `lib_f90/hdf_write.f90`) is partially in upstream `master` (`ec310c1` fixed
+> `gen_hdf5_write`; `gen_hdf5_nexus_scattering` is still pending). Full list and upstream
+> status: [FORK_CHANGES.md](FORK_CHANGES.md).
 
 Diffuse program collection
 ================================================================
